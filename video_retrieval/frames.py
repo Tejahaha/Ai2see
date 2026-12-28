@@ -101,11 +101,18 @@ def timed_frames(path: Path, *, strict: bool = False) -> Iterator[tuple[Fraction
                 raise ValueError(f"video ended {float(end - last):.2f} s before the declared stream end")
 
 
+def upright(frame: av.VideoFrame) -> Image.Image:
+    """Turn the picture the way a player shows it. Phones store portrait video sideways with a rotation mark."""
+    turn = {90: Image.Transpose.ROTATE_90, 180: Image.Transpose.ROTATE_180, 270: Image.Transpose.ROTATE_270}
+    image, angle = frame.to_image(), round(frame.rotation) % 360
+    return image.transpose(turn[angle]) if angle in turn else image
+
+
 def sampled_frames(path: Path, rate: int, *, strict: bool = False) -> Iterator[tuple[float, Image.Image]]:
     """Take the first frame at or after each boundary, once per frame."""
     next_sample = 0
     for timestamp, frame in timed_frames(path, strict=strict):
         position = timestamp * rate
         if position >= next_sample:
-            yield float(timestamp), frame.to_image()
+            yield float(timestamp), upright(frame)
             next_sample = position.numerator // position.denominator + 1

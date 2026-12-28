@@ -15,7 +15,7 @@ from video_retrieval import indexing, search
 from video_retrieval.appearance import find_across_frames, split_looks
 from video_retrieval.clip import FRAME_EMBEDDING_SIZE
 from video_retrieval.evidence import Evidence, EvidenceReader
-from video_retrieval.frames import end_squares
+from video_retrieval.frames import end_squares, upright
 from video_retrieval.profiles import STAGE4
 from video_retrieval.ranking import Interval, Moment, Proposal, Timeline
 from video_retrieval.relations import InFront, RelationFinder, covers, in_front_of
@@ -271,6 +271,16 @@ class PositionTest(TestCase):
         self.assertEqual(finder.frames_left, 5)
         finder.visible = lambda *_: 0.1
         self.assertIsNone(finder.settle(InFront("the van", "the gate"), Moment(1, (0,), "clip", 0.5, 0.2), []))
+
+
+class RotationTest(TestCase):
+    def test_a_sideways_phone_video_is_turned_upright(self):
+        stored = Image.new("RGB", (4, 2), "white")
+        stored.putpixel((3, 0), (255, 0, 0))  # The top right corner.
+        for angle, size, corner in ((0, (4, 2), (3, 0)), (90, (2, 4), (0, 0)), (-90, (2, 4), (1, 3)), (-180, (4, 2), (0, 1))):
+            image = upright(SimpleNamespace(rotation=angle, to_image=lambda: stored))
+            self.assertEqual(image.size, size)
+            self.assertEqual(image.getpixel(corner), (255, 0, 0))
 
 
 class AppearanceTest(TestCase):

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from main import write_json
+from video_retrieval.retrieval import FrameIndex
 
 
 FORMATS = (
@@ -26,6 +27,19 @@ FORMATS = (
     ("parking at noon.mpeg", "V2", "mpeg2video", "mpeg"),
     ("waiting area benches.mpg", "V1", "mpeg2video", "mpeg"),
     ("hall and lockers.wmv", "V4", "wmv2", "asf"),
+)
+
+# Each request can be answered by one of these clips only.
+PHONE = (
+    ("portrait phone.mp4", "V1", ["-vf", "crop=ih*9/16:ih,scale=720:1280,fps=30"], "Find black benches in a waiting room."),
+    ("turned phone.MP4", "V2", ["-vf", "transpose=clock,scale=720:1280,fps=30"], "Find cars parked outdoors beside grass."),
+    ("four k.mp4", "V3", ["-vf", "scale=3840:2160,fps=30"], "Find rows of chairs on a wooden gym floor."),
+    ("uneven frame rate.mp4", "V4", ["-vf", "select='not(mod(n,7))+lt(mod(n,90),30)'", "-fps_mode", "vfr"],
+     "Find metal lockers along a hallway wall."),
+)
+ABSENT = (
+    "Find a dog on a leash.", "Find a person riding a horse.", "Find a red double-decker bus.",
+    "Find a sailing boat on a lake.", "Find a person playing a piano.",
 )
 
 
@@ -44,8 +58,8 @@ def main() -> None:
     args = parser.parse_args()
     videos, out = args.videos.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    mixed, long = out / "mixed", out / "long"
-    for directory in (mixed, long):
+    mixed, long, phone = out / "mixed", out / "long", out / "phone"
+    for directory in (mixed, long, phone):
         directory.mkdir()
 
     def transcode(source: str, path: Path, encoder: str, container: str, *, start: int, duration: int) -> None:
@@ -67,6 +81,14 @@ def main() -> None:
     long_clip = long / "ten minute loop [á] #1.MP4"
     transcode("V1", long_clip, "libx264", "mp4", start=0, duration=600)
 
+    for name, source, filters, _ in PHONE:
+        upright = phone / name if name != "turned phone.MP4" else out / "sideways.mp4"
+        run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "12", "-i", str(videos / f"{source}.mp4"), "-t", "6", "-an",
+             *filters, "-c:v", "libx264", str(upright)], check=True, timeout=180)
+    # Stored sideways with a rotation mark, as phones do.
+    run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-display_rotation", "90", "-i", str(out / "sideways.mp4"),
+         "-c", "copy", str(phone / "turned phone.MP4")], check=True, timeout=60)
+
     env = {
         name: value for name, value in os.environ.items()
         if name.upper() not in ("PYTHONPATH", "PYTHONHOME", "PYTHONUSERBASE")
@@ -87,11 +109,24 @@ def main() -> None:
         job_seconds[name] = perf_counter() - started
         gpu_state(f"{name}.after")
 
-    for group, source in (("mixed", mixed), ("long", long)):
+    for group, source in (("phone", phone), ("mixed", mixed), ("long", long)):
         cli(f"{group}-index", "index", "--videos", str(source), "--out", str(out / f"{group}-index"),
             "--metrics", str(out / f"{group}-index.json"), "--device", args.device)
     read = lambda name: json.loads((out / name).read_text(encoding="utf-8"))
     mixed_index, long_index = read("mixed-index.json"), read("long-index.json")
+    phone_index = FrameIndex.load(out / "phone-index")
+    videos_of_frames = [str(video) for video in phone_index.video_ids[phone_index.frame_rows()]]
+    phone_sizes = {video: tuple(map(int, size)) for video, size in zip(videos_of_frames, phone_index.sizes, strict=True)}
+    phone_frames = {video: videos_of_frames.count(video) for video in phone_sizes}
+    assert phone_sizes == {
+        "portrait phone": (720, 1280), "turned phone": (1280, 720), "four k": (3840, 2160), "uneven frame rate": (1920, 1072),
+    } and set(phone_frames.values()) == {12}, (phone_sizes, phone_frames)
+    write_json(out / "phone-queries.json", [
+        {"id": f"Y{number:02}", "text": text} for number, text in enumerate([row[3] for row in PHONE] + list(ABSENT), 1)
+    ])
+    cli("phone-search", "search", "--index", str(out / "phone-index"), "--queries", str(out / "phone-queries.json"),
+        "--out", str(out / "phone-answers.json"), "--device", args.device)
+    phone_answers = read("phone-answers.json")
     assert mixed_index["videos"] == len(FORMATS) and mixed_index["frames_indexed"] == len(FORMATS) * 12, mixed_index
     assert {row["video_id"] for row in mixed_index["videos_skipped"]} == {"broken bytes", "truncated midway"}, mixed_index
     assert long_index["frames_indexed"] == 1200, long_index
@@ -121,6 +156,9 @@ def main() -> None:
     assert found["status"] == "FOUND" and found["video_id"] == long_clip.stem and 0 <= found["time_s"] < 600, found
     assert absent["status"] == "NOT_FOUND", absent
     write_json(out / "summary.json", {
+        "phone_sizes": phone_sizes, "phone_answers": phone_answers,
+        "phone_right": [answer.get("video_id") == Path(row[0]).stem for answer, row in zip(phone_answers, PHONE)],
+        "absent_rejected": [answer["status"] == "NOT_FOUND" for answer in phone_answers[len(PHONE):]],
         "formats": [Path(row[0]).suffix.lower() for row in FORMATS], "mixed_frames": mixed_index["frames_indexed"],
         "frames_by_video": {stem: len(times) for stem, times in mixed_times.items()},
         "intentionally_damaged_inputs_discarded": len(mixed_index["videos_skipped"]),

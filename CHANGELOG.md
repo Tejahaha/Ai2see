@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 3
+
+- Search returns `NOT_FOUND` when the best frame scores below 0.1085. The index and the `FOUND` answers are unchanged.
+- Chose the cutoff on 28 separate calibration requests. Two other signals were tested and not clearly better.
+- The rule rejects 4 of 14 absent calibration requests, but none of the four absent requests in Q14–Q20. It loses no genuine match.
+- The contact sheet labels rejected queries, and new tests cover the rule without a video or model.
+
 ## Stage 2
 
 - Ran the frozen Stage 1 code on all four videos and 13 queries before any change.

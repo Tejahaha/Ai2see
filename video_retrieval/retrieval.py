@@ -12,7 +12,9 @@ import numpy as np
 from PIL import Image
 
 from .checker import MIN_YES, MIN_YES_THREE_CLOSE_UPS, Checker
-from .clip import EMBEDDING_SIZE, MODEL, WEIGHT_REVISION, WEIGHTS, ClipEncoder
+from .clip import (
+    EMBEDDING_SIZE, FRAME_EMBEDDING_SIZE, FRAME_MODEL, FRAME_WEIGHT_REVISION, MODEL, WEIGHT_REVISION, WEIGHTS, ClipEncoder,
+)
 from .frames import sampled_frames, stored_jpeg, video_paths, view_boxes
 
 
@@ -30,6 +32,7 @@ class FrameIndex:
 
     `jpegs` holds one image per frame, back to back, and `jpeg_ends` says where each one ends.
     `sizes` holds the original width and height of each frame.
+    `squares` holds two embeddings per frame from the frame model. An index without them is ranked by its views only.
     """
 
     video_ids: np.ndarray
@@ -40,18 +43,23 @@ class FrameIndex:
     jpeg_ends: np.ndarray
     sizes: np.ndarray
     sample_hz: int
+    squares: np.ndarray | None = None
 
     def save(self, directory: Path) -> Path:
         directory.mkdir(parents=True, exist_ok=True)
         target = directory / INDEX_FILE
         with NamedTemporaryFile(dir=directory, suffix=".npz", delete=False) as pending:
             temporary_path = Path(pending.name)
+        frame_model = {} if self.squares is None else {
+            "squares": self.squares, "frame_model": FRAME_MODEL, "frame_weight_revision": FRAME_WEIGHT_REVISION,
+        }
         try:
             np.savez(
                 temporary_path, version=INDEX_VERSION, model=MODEL, weights=WEIGHTS,
                 weight_revision=WEIGHT_REVISION,
                 video_ids=self.video_ids, times=self.times, embeddings=self.embeddings,
                 jpegs=self.jpegs, jpeg_ends=self.jpeg_ends, sizes=self.sizes, sample_hz=self.sample_hz,
+                **frame_model,
             )
             temporary_path.replace(target)
         finally:
@@ -69,9 +77,15 @@ class FrameIndex:
                 )
                 if identifiers != (INDEX_VERSION, MODEL, WEIGHTS, WEIGHT_REVISION):
                     raise ValueError("unsupported index format or model; rebuild the index")
+                has_squares = "squares" in saved
+                if has_squares and (saved["frame_model"].item(), saved["frame_weight_revision"].item()) != (
+                    FRAME_MODEL, FRAME_WEIGHT_REVISION,
+                ):
+                    raise ValueError("unsupported frame model; rebuild the index")
                 index = cls(
                     saved["video_ids"], saved["times"], saved["embeddings"],
                     saved["jpegs"], saved["jpeg_ends"], saved["sizes"], int(saved["sample_hz"].item()),
+                    saved["squares"] if has_squares else None,
                 )
         except (BadZipFile, KeyError, TypeError, ValueError) as exc:
             raise ValueError(f"invalid index {path}: {exc}") from exc
@@ -93,6 +107,11 @@ class FrameIndex:
             or np.any(np.diff(index.jpeg_ends, prepend=0) <= 0) or index.jpeg_ends[-1] != index.jpegs.size
         ):
             raise ValueError(f"invalid stored images in {path}")
+        if index.squares is not None and (
+            index.squares.shape != (frames, 2, FRAME_EMBEDDING_SIZE) or index.squares.dtype != np.float32
+            or not np.isfinite(index.squares).all()
+        ):
+            raise ValueError(f"invalid frame embeddings in {path}")
         return index
 
     def frame_rows(self) -> np.ndarray:

@@ -50,11 +50,11 @@ class RelationFinder:
         self.frames_left = frames  # Locating objects is slow, so one request may only open so many frames.
         self.holds: dict[int, bool] = {}
 
-    def settle(self, relation: InFront, moment: Moment, log: list[dict]) -> Moment | None:
-        """Return the moment, or the nearest one around it, where the relation holds."""
+    def settle(self, relation: InFront, moment: Moment, log: list[dict], nearby: bool = True) -> Moment | None:
+        """Return the moment, or the nearest one around it if `nearby`, where the relation holds."""
         frames = self.timeline.by_video[moment.video_id]
         times = self.timeline.times[frames]
-        targets = [moment.time_s + sign * step for step in range(int(self.reach_s) + 1) for sign in ((1,) if not step else (-1, 1))]
+        targets = [moment.time_s + sign * step for step in range(int(self.reach_s) * nearby + 1) for sign in ((1,) if not step else (-1, 1))]
         tried = set()
         for target in targets:
             place = int(abs(times - target).argmin())

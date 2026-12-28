@@ -12,7 +12,9 @@ import torch
 from PIL import Image, ImageDraw
 
 from video_retrieval import indexing, search
+from video_retrieval.clip import FRAME_EMBEDDING_SIZE
 from video_retrieval.evidence import Evidence, EvidenceReader
+from video_retrieval.frames import end_squares
 from video_retrieval.profiles import STAGE4
 from video_retrieval.ranking import Interval, Moment, Proposal, Timeline
 from video_retrieval.relations import InFront, RelationFinder, covers, in_front_of
@@ -143,6 +145,17 @@ class RequestTest(TestCase):
         self.assertIsNone(verifier.verify(parse_request("Show the van after a cyclist appears."), [main], reverse))
         self.assertEqual(reverse.result, "order wrong")
 
+    def test_a_confirmed_main_event_rules_out_the_extra_moments(self):
+        main, extra = Moment(5, (0,), "A", 5.0, 0.4), Moment(9, (0,), "A", 9.0, 0.3)
+        witness = Proposal(Moment(7, (0,), "A", 7.0, 0.3), Interval("A", 6.5, 7.5))
+        request = parse_request("Show the van after a cyclist appears.")
+        for passes, expected in (([0.99], None), ([0.1, 0.99, 0.99], extra)):
+            ranking = Mock(**{"propose.return_value": [witness]})
+            scores = iter(passes)
+            verifier = TemporalVerifier(
+                Mock(), Mock(), STAGE4, lambda text: ranking, lambda checks: [next(scores, 0.99)], Telemetry(False))
+            self.assertEqual(verifier.verify(request, [main, extra], TemporalState(), 1), expected)
+
     def test_reversed_same_subject_needs_identity_and_uses_image_order(self):
         main = Confirmed(Moment(2, (0,), "A", 2.0, 0.4), Interval("A", 2.0, 2.0))
         hit = Confirmed(Moment(8, (0,), "A", 8.0, 0.3), Interval("A", 8.0, 8.0))
@@ -241,6 +254,10 @@ class IndexTest(TestCase):
             def encode_images(self, images):
                 return np.zeros((len(images), EMBEDDING_SIZE), dtype=np.float32)
 
+        class SquareEncoder(Encoder):
+            def encode_images(self, images):
+                return np.stack([np.full(FRAME_EMBEDDING_SIZE, image.width, np.float32) for image in images])
+
         def decode(path, rate, *, strict):
             yield 0.0, Image.new("RGB", (24, 18))
             if path.suffix == ".avi":
@@ -253,6 +270,7 @@ class IndexTest(TestCase):
             (root / "good clip #1.MKV").touch()
             with (
                 patch.object(indexing, "ClipEncoder", Encoder),
+                patch.object(indexing, "FrameEncoder", SquareEncoder),
                 patch.object(indexing, "sampled_frames", decode),
                 redirect_stderr(StringIO()),
             ):
@@ -266,6 +284,25 @@ class IndexTest(TestCase):
             self.assertEqual(third["cache_hits"], 0)
             timeline = Timeline(FrameIndex.load(root / "idx"))
             self.assertEqual(list(timeline.by_video), ["good clip #1"])
+            self.assertEqual(timeline.index.squares.shape, (2, 2, FRAME_EMBEDDING_SIZE))
+            self.assertTrue((timeline.index.squares == 18).all())
+
+    def test_the_second_ranking_adds_moments_but_not_close_ups_or_scores(self):
+        rows = np.eye(2, dtype=np.float32)
+        index = SimpleNamespace(
+            embeddings=np.array([[0.1, 0], [0.4, 0], [0.3, 0], [0.2, 0]], np.float32), times=np.array([0.0, 0.0, 2.0, 2.0]),
+            video_ids=np.array(["clip"] * 4), frame_rows=lambda: np.array([0, 2]),
+            squares=np.array([[[0.1, 0], [0.2, 0]], [[0, 0], [0.8, 0]]], np.float32),
+        )
+        timeline = Timeline(index)
+        self.assertEqual([moment.frame for moment in timeline.rank(rows[0]).peaks(2)], [0, 1])
+        extra = timeline.second_opinion(rows[0], timeline.rank(rows[0]), 1)
+        self.assertEqual([(moment.frame, moment.views) for moment in extra], [(1, (0, 1))])
+        self.assertAlmostEqual(extra[0].score, 0.3, places=6)
+
+    def test_end_squares_cover_landscape_and_portrait_frames(self):
+        self.assertEqual(end_squares(160, 90), [(0, 0, 90, 90), (70, 0, 160, 90)])
+        self.assertEqual(end_squares(90, 160), [(0, 0, 90, 90), (0, 70, 90, 160)])
 
     def test_downscaling_the_full_frame_keeps_the_close_up(self):
         index = SimpleNamespace(sizes=[(192, 108)], frame_image=lambda frame: Image.new("RGB", (192, 108), "red"))
@@ -283,6 +320,7 @@ class SearchTest(TestCase):
         self.engine.profile = replace(STAGE4, improvement="off")
         self.engine.encoder = SimpleNamespace(device="cpu")
         self.engine.checker = Mock(device="cpu")
+        self.engine.frame_encoder = None
         self.engine.reader = Mock()
         self.engine.reader.pair.return_value = Evidence((Image.new("RGB", (8, 8)),))
         self.first = Moment(0, (0, 1, 2), "A", 1, 0.4)
@@ -301,6 +339,19 @@ class SearchTest(TestCase):
         answer, row = self.run_query()
         self.assertEqual(answer["time_s"], self.first.time_s)
         self.assertTrue(row["unchecked"])
+
+    def test_moments_of_the_second_ranking_are_checked_only_after_the_first_five_fail(self):
+        third = Moment(9, (0, 1), "clip", 30.0, 0.1)
+        self.engine.frame_encoder = Mock()
+        self.engine.timeline = Mock(**{"second_opinion.return_value": [self.first, third]})
+        with patch.object(search, "CHECKED_MOMENTS", 2):
+            self.engine.checker.score.side_effect = [[0.1], [0.95]]
+            answer, row = self.run_query()
+            self.assertEqual((answer["time_s"], self.engine.checker.score.call_count), (self.second.time_s, 2))
+            self.assertEqual(len(row["matches"]), 3)
+            self.engine.checker.score.side_effect = [[0.1], [0.2], [0.95]]
+            answer, _ = self.run_query()
+            self.assertEqual(answer["time_s"], 30.0)
 
     def test_first_look_failure_keeps_the_best_pass_already_observed(self):
         self.engine.checker.score.side_effect = [[0.97], OSError("failed"), [0.95], [0.99]]

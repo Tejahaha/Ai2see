@@ -120,13 +120,20 @@ def verify_moments(
     score: Callable[[list[Check]], list[float]], telemetry: Telemetry,
     state: Verification, *, first_threshold: float, second_threshold: float,
     side: int = 1280, batch: int = 1, stop_above: float = 2.0,
-    settle: Callable[[Moment], Moment | None] | None = None,
+    settle: Callable[[Moment, bool], Moment | None] | None = None, first: int | None = None,
 ) -> Moment | None:
-    """Return the best passing moment. `settle` may move it to a nearby frame or turn it down."""
-    for pass_number, threshold, views in (
-        (1, first_threshold, slice(0, 1)), (2, second_threshold, slice(1, None)),
+    """Return the best passing moment. `settle` may move it to a nearby frame or turn it down.
+
+    The moments after the `first` ones get their first look only when none of those passes.
+    """
+    everything = range(len(moments))
+    turned_down: list[int] = []
+    for pass_number, threshold, views, positions in (
+        (1, first_threshold, slice(0, 1), everything[:first]),
+        (1, first_threshold, slice(0, 1), everything[first:] if first else ()),
+        (2, second_threshold, slice(1, None), everything),
     ):
-        jobs = [(position, moment, view) for position, moment in enumerate(moments) for view in moment.views[views]]
+        jobs = [(position, moments[position], view) for position in positions for view in moments[position].views[views]]
         with telemetry.step(f"checker_pass_{pass_number}"):
             for offset in range(0, len(jobs), batch):
                 group = jobs[offset:offset + batch]
@@ -143,10 +150,17 @@ def verify_moments(
                 return state.best_passing
             continue
         passing = sorted(((max(chances), position) for position, chances in enumerate(state.chances)
-                          if max(chances) >= threshold), key=lambda item: (-item[0], item[1]))
+                          if chances and max(chances) >= threshold), key=lambda item: (-item[0], item[1]))
         for _, position in passing:
-            settled = settle(moments[position])
-            if settled is not None:
-                return settled
+            if position not in turned_down:
+                settled = settle(moments[position], False)
+                if settled is not None:
+                    return settled
+                turned_down.append(position)
         state.best_passing, state.best_score = None, -1.0
+    # Every passing frame itself comes before the frames around them.
+    for position in turned_down:
+        settled = settle(moments[position], True)
+        if settled is not None:
+            return settled
     return None

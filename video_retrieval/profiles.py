@@ -15,6 +15,7 @@ class SearchProfile:
     condition_threshold: float = 0.88
     motion_threshold: float = 0.86
     absence_threshold: float = 0.5  # Not visible: the checker answers no. Presence keeps its higher bar.
+    extra_moments: int = 0  # From the frame model, checked only when the first five fail.
     front_share: float = 0.5  # Part of the narrower box that must overlap for "in front of".
     front_reach_s: float = 3
     front_frames: int = 8
@@ -23,5 +24,5 @@ class SearchProfile:
 
 STAGE3 = SearchProfile("stage3", temporal=False)
 STAGE4_IMPROVEMENT = "reuse"
-STAGE4 = SearchProfile("stage4", temporal=True, improvement=STAGE4_IMPROVEMENT)
+STAGE4 = SearchProfile("stage4", temporal=True, extra_moments=3, improvement=STAGE4_IMPROVEMENT)
 PROFILES = {profile.name: profile for profile in (STAGE3, STAGE4)}

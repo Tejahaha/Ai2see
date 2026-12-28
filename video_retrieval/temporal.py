@@ -211,10 +211,15 @@ class TemporalVerifier:
                 return "order wrong"
         return "condition not found"
 
-    def verify(self, request: Request, moments: list[Moment], state: TemporalState) -> Moment | None:
+    def verify(
+        self, request: Request, moments: list[Moment], state: TemporalState, first: int | None = None,
+    ) -> Moment | None:
+        """The moments after the `first` ones count only when the main event is in none of those."""
         hits: dict[tuple[Condition, str], list[Confirmed]] = {}
         checked_orders = []
-        for moment in moments:
+        for position, moment in enumerate(moments):
+            if position == first and state.independently_passing is not None:
+                break
             with self.telemetry.step("main_event"):
                 main, diagnostic = self._main(request, moment)
             state.checked_main = True

@@ -31,6 +31,13 @@ def view_boxes(width: int, height: int) -> list[tuple[int, int, int, int]]:
     return [(left, top, left + short, top + short), *tiles]
 
 
+def end_squares(width: int, height: int) -> list[tuple[int, int, int, int]]:
+    """Return the two largest squares, one at each end of the frame."""
+    # ponytail: frames wider than 2:1 leave a gap in the middle, which only the smaller tiles cover.
+    short = min(width, height)
+    return [(0, 0, short, short), (width - short, height - short, width, height)]
+
+
 def stored_jpeg(image: Image.Image) -> bytes:
     """Return a frame for the index, shrunk if it is very large, so that search can look at it without the video."""
     small = image.copy()

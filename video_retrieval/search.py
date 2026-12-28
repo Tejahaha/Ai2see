@@ -5,7 +5,7 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from .clip import ClipEncoder
+from .clip import ClipEncoder, FrameEncoder
 from .evidence import EvidenceReader
 from .profiles import STAGE4, SearchProfile
 from .ranking import Moment, Ranking, Timeline
@@ -51,6 +51,12 @@ class SearchEngine:
                 self.encoder = ClipEncoder("cpu")
         # Search only encodes text. Release the vision tower before loading the verifier.
         self.encoder.model.visual = None
+        self.frame_encoder: FrameEncoder | None = None
+        if self.index.squares is not None and self.profile.extra_moments:
+            with self.setup.step("load_frame_encoder"):
+                # Text takes under 0.1 s on the CPU, and the checker needs the GPU memory.
+                self.frame_encoder = FrameEncoder("cpu")
+                self.frame_encoder.model.visual = None
         if self.cuda:
             torch.cuda.empty_cache()
         try:
@@ -135,7 +141,14 @@ class SearchEngine:
         with telemetry.step("parse"):
             request = parse_request(query["text"]) if self.profile.temporal else Request(query["text"])
         try:
-            ranked = self._rank(request.main, telemetry).peaks(CHECKED_MOMENTS)
+            ranking = self._rank(request.main, telemetry)
+            ranked = ranking.peaks(CHECKED_MOMENTS)
+            if self.frame_encoder is not None and self.checker is not None:
+                with telemetry.step("second_ranking"):
+                    extra = self.timeline.second_opinion(
+                        self.frame_encoder.encode_text(request.main), ranking, self.profile.extra_moments)
+                known = {moment.frame for moment in ranked}
+                ranked += [moment for moment in extra if moment.frame not in known]
         except (OSError, RuntimeError) as exc:
             show_progress(f"WARNING: ranking failed on query {query['id']}: {exc}")
             telemetry.sync()
@@ -157,7 +170,7 @@ class SearchEngine:
                 share=self.profile.front_share, reach_s=self.profile.front_reach_s,
                 threshold=self.profile.condition_threshold, frames=self.profile.front_frames,
             )
-            settle = lambda moment: finder.settle(relation, moment, positions)
+            settle = lambda moment, nearby=True: finder.settle(relation, moment, positions, nearby)
         try:
             if self.checker is None:
                 selected = ranked[0]
@@ -168,12 +181,12 @@ class SearchEngine:
                     settle,
                 )
                 with telemetry.step("temporal_verification"):
-                    selected = verifier.verify(request, ranked, temporal)
+                    selected = verifier.verify(request, ranked, temporal, CHECKED_MOMENTS)
             else:
                 selected = verify_moments(
                     request.main, ranked, self.reader, score, telemetry, ordinary,
                     first_threshold=self.profile.first_threshold, second_threshold=self.profile.second_threshold,
-                    side=self.profile.full_side, settle=settle,
+                    side=self.profile.full_side, settle=settle, first=CHECKED_MOMENTS,
                 )
         except Exception as exc:
             diagnostic["checker_error"] = f"{type(exc).__name__}: {exc}"

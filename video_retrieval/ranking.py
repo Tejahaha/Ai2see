@@ -45,6 +45,11 @@ class Timeline:
         view_scores = self.index.embeddings @ vector
         return Ranking(self, view_scores, np.maximum.reduceat(view_scores, self.starts))
 
+    def second_opinion(self, frame_vector: np.ndarray, ranking: "Ranking", limit: int) -> list[Moment]:
+        """Return the best moments of the frame model, with the close-ups and scores of the first ranking."""
+        squares = Ranking(self, ranking.view_scores, (self.index.squares @ frame_vector).max(axis=1))
+        return [ranking.moment(moment.frame) for moment in squares.peaks(limit)]
+
     def nearby(self, moment: Moment, stride_s: float = 0.65) -> tuple[int, ...]:
         frames = self.by_video[moment.video_id]
         stamps = self.times[frames]

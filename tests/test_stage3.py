@@ -7,9 +7,11 @@ import unittest
 from unittest.mock import patch
 
 import numpy as np
+from PIL import Image
 
 from video_retrieval import retrieval
 from video_retrieval.contact_sheet import render_contact_sheet
+from video_retrieval.frames import stored_jpeg
 
 
 class StandInEncoder:
@@ -31,7 +33,12 @@ class NotFoundTest(unittest.TestCase):
         self.folder = Path(folder.name)
         embeddings = np.zeros((3, retrieval.EMBEDDING_SIZE), np.float32)
         embeddings[1, 0] = 1
-        retrieval.FrameIndex(np.array(["A", "B", "B"]), np.array([0.0, 1.5, 2.0]), embeddings, 2).save(self.folder)
+        jpegs = [stored_jpeg(Image.new("RGB", (1920, 1080), color)) for color in ("red", "green", "blue")]
+        retrieval.FrameIndex(
+            np.array(["A", "B", "B"]), np.array([0.0, 1.5, 2.0]), embeddings,
+            np.frombuffer(b"".join(jpegs), np.uint8), np.cumsum([len(jpeg) for jpeg in jpegs]),
+            np.array([(1920, 1080)] * 3), 2,
+        ).save(self.folder)
 
     def search(self, *scores):
         queries = [{"id": f"X{place}", "text": str(score)} for place, score in enumerate(scores)]
@@ -46,6 +53,12 @@ class NotFoundTest(unittest.TestCase):
             self.assertEqual(list(answer), ["id", "status", "video_id", "time_s", "score"])
             self.assertEqual((answer["status"], answer["video_id"], answer["time_s"]), ("FOUND", "B", 1.5))
         self.assertEqual(top_matches[0]["matches"][0]["video_id"], "B")
+
+    def test_the_index_returns_a_small_copy_of_the_right_frame_and_view(self):
+        frame, view = retrieval.FrameIndex.load(self.folder).frame_and_view(1, 0)
+        self.assertEqual((frame.size, view.size), ((1280, 720), (720, 720)))
+        red, green, blue = frame.getpixel((640, 360))
+        self.assertTrue(green > 100 and red < 20 and blue < 20)
 
     def test_the_contact_sheet_accepts_not_found(self):
         (self.folder / "A.mp4").touch()

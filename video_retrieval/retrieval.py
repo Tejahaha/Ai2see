@@ -1,29 +1,39 @@
 import json
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter
 from zipfile import BadZipFile
 
 import numpy as np
+from PIL import Image
 
 from .clip import EMBEDDING_SIZE, MODEL, WEIGHT_REVISION, WEIGHTS, ClipEncoder
-from .frames import sampled_frames, video_paths, view_boxes
+from .frames import sampled_frames, stored_jpeg, video_paths, view_boxes
 
 
 INDEX_FILE = "frames.npz"
-INDEX_VERSION = 2
+INDEX_VERSION = 3
 # A best frame below this score means NOT_FOUND. Chosen on the Stage 3 calibration queries for this model only.
 MIN_SCORE = 0.1085
 
 
 @dataclass
 class FrameIndex:
-    """One row per view. The views of a frame are adjacent and share its video ID and time."""
+    """One row per view. The views of a frame are adjacent and share its video ID and time.
+
+    `jpegs` holds one shrunken image per frame, back to back, and `jpeg_ends` says where each one ends.
+    `sizes` holds the original width and height of each frame.
+    """
 
     video_ids: np.ndarray
     times: np.ndarray
     embeddings: np.ndarray
+    # ponytail: search reads all images into memory; use separate files if an archive grows to hours.
+    jpegs: np.ndarray
+    jpeg_ends: np.ndarray
+    sizes: np.ndarray
     sample_hz: int
 
     def save(self, directory: Path) -> Path:
@@ -36,7 +46,7 @@ class FrameIndex:
                 temporary_path, version=INDEX_VERSION, model=MODEL, weights=WEIGHTS,
                 weight_revision=WEIGHT_REVISION,
                 video_ids=self.video_ids, times=self.times, embeddings=self.embeddings,
-                sample_hz=self.sample_hz,
+                jpegs=self.jpegs, jpeg_ends=self.jpeg_ends, sizes=self.sizes, sample_hz=self.sample_hz,
             )
             temporary_path.replace(target)
         finally:
@@ -56,7 +66,7 @@ class FrameIndex:
                     raise ValueError("unsupported index format or model; rebuild the index")
                 index = cls(
                     saved["video_ids"], saved["times"], saved["embeddings"],
-                    int(saved["sample_hz"].item()),
+                    saved["jpegs"], saved["jpeg_ends"], saved["sizes"], int(saved["sample_hz"].item()),
                 )
         except (BadZipFile, KeyError, TypeError, ValueError) as exc:
             raise ValueError(f"invalid index {path}: {exc}") from exc
@@ -70,12 +80,28 @@ class FrameIndex:
             or not np.isfinite(index.embeddings).all() or index.sample_hz < 1
         ):
             raise ValueError(f"invalid frame data in {path}")
+        frames = index.frame_rows().size
+        if (
+            index.jpegs.dtype != np.uint8 or index.jpegs.ndim != 1
+            or index.jpeg_ends.shape != (frames,) or index.jpeg_ends.dtype.kind != "i"
+            or index.sizes.shape != (frames, 2) or index.sizes.dtype.kind != "i" or np.any(index.sizes < 1)
+            or np.any(np.diff(index.jpeg_ends, prepend=0) <= 0) or index.jpeg_ends[-1] != index.jpegs.size
+        ):
+            raise ValueError(f"invalid stored images in {path}")
         return index
 
     def frame_rows(self) -> np.ndarray:
         """Return the first row of each frame."""
         changed = (self.video_ids[1:] != self.video_ids[:-1]) | (self.times[1:] != self.times[:-1])
         return np.flatnonzero(np.concatenate(([True], changed)))
+
+    def frame_and_view(self, frame: int, view: int) -> tuple[Image.Image, Image.Image]:
+        """Return a stored frame and the part of it that one of its views covers."""
+        start = self.jpeg_ends[frame - 1] if frame else 0
+        image = Image.open(BytesIO(self.jpegs[start:self.jpeg_ends[frame]].tobytes())).convert("RGB")
+        width, height = map(int, self.sizes[frame])
+        box = view_boxes(width, height)[view]
+        return image, image.crop(tuple(round(edge * image.width / width) for edge in box))
 
     def match(self, row: int, score: float) -> dict:
         return {
@@ -92,11 +118,12 @@ def build_index(videos: Path, output: Path, rate: int, batch_size: int, device: 
     setup_seconds = perf_counter() - setup_start
     start = perf_counter()
     video_ids, times, images, vectors = [], [], [], []
-    frames = 0
+    jpegs, sizes = [], []
     for path in paths:
         first_row = len(times)
         for timestamp, image in sampled_frames(path, rate):
-            frames += 1
+            jpegs.append(stored_jpeg(image))
+            sizes.append(image.size)
             for box in view_boxes(image.width, image.height):
                 video_ids.append(path.stem)
                 times.append(timestamp)
@@ -109,7 +136,10 @@ def build_index(videos: Path, output: Path, rate: int, batch_size: int, device: 
     if images:
         vectors.append(encoder.encode_images(images))
 
-    index = FrameIndex(np.asarray(video_ids), np.asarray(times), np.concatenate(vectors), rate)
+    index = FrameIndex(
+        np.asarray(video_ids), np.asarray(times), np.concatenate(vectors),
+        np.frombuffer(b"".join(jpegs), np.uint8), np.cumsum([len(jpeg) for jpeg in jpegs]), np.asarray(sizes), rate,
+    )
     target = index.save(output)
     return {
         "model": MODEL,
@@ -120,7 +150,7 @@ def build_index(videos: Path, output: Path, rate: int, batch_size: int, device: 
         "sample_hz": rate,
         "batch_size": batch_size,
         "videos": len(paths),
-        "frames_indexed": frames,
+        "frames_indexed": len(jpegs),
         "embeddings": len(times),
         "index_bytes": target.stat().st_size,
         "index_seconds": perf_counter() - start,

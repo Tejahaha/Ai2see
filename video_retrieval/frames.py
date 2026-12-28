@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 from fractions import Fraction
+from io import BytesIO
 from math import ceil
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from PIL import Image
 
 TILE_SCALE = 2 / 3
 MIN_OVERLAP = 0.15
+STORED_SIDE = 1280
 
 
 def view_boxes(width: int, height: int) -> list[tuple[int, int, int, int]]:
@@ -23,6 +25,15 @@ def view_boxes(width: int, height: int) -> list[tuple[int, int, int, int]]:
 
     tiles = [(x, y, x + side, y + side) for y in starts(height) for x in starts(width)]
     return [(left, top, left + short, top + short), *tiles]
+
+
+def stored_jpeg(image: Image.Image) -> bytes:
+    """Shrink a frame for the index, so that search can look at it without the video."""
+    small = image.copy()
+    small.thumbnail((STORED_SIDE, STORED_SIDE))
+    buffer = BytesIO()
+    small.save(buffer, "JPEG", quality=85)
+    return buffer.getvalue()
 
 
 def video_paths(directory: Path) -> list[Path]:

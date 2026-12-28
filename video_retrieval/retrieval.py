@@ -18,8 +18,6 @@ from .frames import sampled_frames, stored_jpeg, video_paths, view_boxes
 INDEX_FILE = "frames.npz"
 INDEX_VERSION = 3
 CHECKED_FRAMES = 3
-# A best frame below this score means NOT_FOUND. Chosen on the Stage 3 calibration queries for this model only.
-MIN_SCORE = 0.1085
 
 
 @dataclass
@@ -198,7 +196,7 @@ def search_index(
         return [], {"queries": 0, "query_ms_median": None, "query_ms_p95": None}, []
 
     encoder = ClipEncoder(device)
-    device_name = encoder.device_name
+    ranking_device, device_name = encoder.device, encoder.device_name
     encoder.encode_text(queries[0]["text"])
     ranked, ranking_ms = [], []
     for query in queries:
@@ -207,7 +205,7 @@ def search_index(
         ranking_ms.append((perf_counter() - start) * 1000)
     del encoder  # Leave the memory to the checker.
 
-    show_progress(f"Ranked the frames for {len(queries)} queries. Loading the checker (4.3 GB download on first use).")
+    show_progress(f"Ranked the frames for {len(queries)} queries. Loading the checker.")
     start = perf_counter()
     checker = Checker(device)
     setup_seconds = perf_counter() - start
@@ -216,7 +214,7 @@ def search_index(
     for place, (query, best) in enumerate(zip(queries, ranked), start=1):
         start = perf_counter()
         answer, chances = {"id": query["id"], "status": "NOT_FOUND"}, []
-        for frame, view, match in best[:CHECKED_FRAMES] if best[0][2]["score"] >= MIN_SCORE else []:
+        for frame, view, match in best[:CHECKED_FRAMES]:
             chances.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
             if chances[-1] >= MIN_YES:
                 answer = {"id": query["id"], "status": "FOUND", **match}
@@ -232,8 +230,10 @@ def search_index(
             top_matches.append({"id": query["id"], "matches": matches})
 
     metrics = {
-        "device": checker.device,
+        "device": ranking_device,
         "device_name": device_name,
+        "checker_device": checker.device,
+        "checker_peak_gpu_gb": checker.peak_gpu_gb,
         "queries": len(queries),
         "frames_checked": checked,
         "checker_setup_seconds": setup_seconds,

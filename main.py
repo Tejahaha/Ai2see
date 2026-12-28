@@ -29,7 +29,7 @@ def main() -> None:
     search.add_argument("--index", type=Path, required=True)
     search.add_argument("--queries", type=Path, required=True)
     search.add_argument("--out", type=Path, required=True)
-    search.add_argument("--top-matches", type=Path, help="Optional JSON with the top five frames per query.")
+    search.add_argument("--top-matches", type=Path, help="Optional JSON with the top five frames per query and the checker's scores.")
 
     for command in (index, search):
         command.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")

@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 
 from huggingface_hub import snapshot_download
 from PIL import Image
@@ -30,16 +31,23 @@ class Checker:
             device = "cuda" if fits else "cpu"
         self.device = device
         if not all((CACHE / name).is_file() for name in ("model.safetensors", "tokenizer.json")):
+            print("Downloading the checker, 4.3 GB. This happens once.", file=sys.stderr, flush=True)
             snapshot_download(
                 REPO, revision=REVISION, local_dir=CACHE, allow_patterns=["*.json", "merges.txt", "model.safetensors"],
             )
         self.processor = AutoProcessor.from_pretrained(CACHE)
         self.model = Qwen3VLForConditionalGeneration.from_pretrained(CACHE, dtype=torch.bfloat16).to(device).eval()
+        if device == "cuda":
+            torch.cuda.reset_peak_memory_stats()
         encode = self.processor.tokenizer.encode
         self.yes, self.no = (
             [encode(form, add_special_tokens=False)[0] for form in (word, word.lower(), f" {word}", f" {word.lower()}")]
             for word in ("Yes", "No")
         )
+
+    @property
+    def peak_gpu_gb(self) -> float | None:
+        return torch.cuda.max_memory_reserved() / 1e9 if self.device == "cuda" else None
 
     @torch.inference_mode()
     def chance_of_yes(self, request: str, frame: Image.Image, view: Image.Image) -> float:

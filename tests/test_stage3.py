@@ -21,7 +21,7 @@ SCORES = {"red": 0.8, "lime": 1.0, "blue": 0.9, "black": 0.7}
 
 
 class StandInEncoder:
-    """Ranks the frames lime, blue, red, black. A text with "weak" scores below the cutoff."""
+    """Ranks the frames lime, blue, red, black."""
 
     device = device_name = "cpu"
 
@@ -29,14 +29,14 @@ class StandInEncoder:
         pass
 
     def encode_text(self, text):
-        strength = retrieval.MIN_SCORE - 0.001 if "weak" in text else 1
-        return strength * np.eye(1, retrieval.EMBEDDING_SIZE, dtype=np.float32)[0]
+        return np.eye(1, retrieval.EMBEDDING_SIZE, dtype=np.float32)[0]
 
 
 class StandInChecker:
     """Accepts a frame if the request names its color."""
 
     device = "cpu"
+    peak_gpu_gb = None
 
     def __init__(self, device):
         pass
@@ -80,10 +80,6 @@ class NotFoundTest(unittest.TestCase):
         self.assertEqual(answers, [{"id": "X0", "status": "NOT_FOUND"}, {"id": "X1", "status": "NOT_FOUND"}])
         self.assertEqual(metrics["frames_checked"], 6)
         self.assertEqual(["chance_of_yes" in match for match in top_matches[0]["matches"]], [True] * 3 + [False])
-
-    def test_a_score_below_the_cutoff_is_rejected_without_a_check(self):
-        answers, metrics, _ = self.search("weak lime")
-        self.assertEqual((answers, metrics["frames_checked"]), ([{"id": "X0", "status": "NOT_FOUND"}], 0))
 
     def test_the_index_returns_a_small_copy_of_the_right_frame_and_view(self):
         frame, view = retrieval.FrameIndex.load(self.folder).frame_and_view(1, 0)

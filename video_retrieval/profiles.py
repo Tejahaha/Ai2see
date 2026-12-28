@@ -15,6 +15,9 @@ class SearchProfile:
     condition_threshold: float = 0.88
     motion_threshold: float = 0.86
     absence_threshold: float = 0.5  # Not visible: the checker answers no. Presence keeps its higher bar.
+    front_share: float = 0.5  # Part of the narrower box that must overlap for "in front of".
+    front_reach_s: float = 3
+    front_frames: int = 8
     improvement: str = "off"
 
 

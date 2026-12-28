@@ -1,0 +1,6 @@
+{
+  "Q05": {"frames": [["V2", 50.0, "correct"]], "judged_by": "user"},
+  "Q21": {"frames": [["V2", 47.5, "correct"]], "judged_by": "user"},
+  "Q22": {"frames": [["V2", 22.0, "wrong"]], "judged_by": "user", "note": "At 22.0 s the bus is already completely to the right of the lift. The right frame must show the bus overlapping the lift."},
+  "Q24": {"frames": [["V3", 54.5, "correct"]], "judged_by": "user"}
+}

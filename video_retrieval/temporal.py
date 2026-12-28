@@ -43,10 +43,10 @@ class TemporalVerifier:
     def __init__(
         self, timeline: Timeline, reader: EvidenceReader, profile: SearchProfile,
         rank: Callable[[str], Ranking], score: Callable[[list[Check]], list[float]],
-        telemetry: Telemetry,
+        telemetry: Telemetry, settle: Callable[[Moment], Moment | None] | None = None,
     ):
         self.timeline, self.reader, self.profile = timeline, reader, profile
-        self.rank, self.score, self.telemetry = rank, score, telemetry
+        self.rank, self.score, self.telemetry, self.settle = rank, score, telemetry, settle
 
     def _frame_probability(self, text: str, moment: Moment) -> float:
         with self.telemetry.step("read_and_prepare_frames"):
@@ -219,8 +219,15 @@ class TemporalVerifier:
                 main, diagnostic = self._main(request, moment)
             state.checked_main = True
             state.candidates.append(diagnostic)
+            if main is not None and self.settle is not None:
+                settled = self.settle(main.moment)
+                diagnostic["settled_at"] = settled.time_s if settled else None
+                shift = settled.time_s - main.moment.time_s if settled else 0.0
+                main = replace(main, moment=settled, span=replace(
+                    main.span, start=main.span.start + shift, end=main.span.end + shift)) if settled else None
             if main is None:
                 continue
+            moment = main.moment
             if state.independently_passing is None:
                 state.independently_passing = moment
             outcomes = []

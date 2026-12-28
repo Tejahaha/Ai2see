@@ -1,0 +1,10 @@
+[
+  {"id": "P01", "text": "Show the red SUV in front of the bus.", "kind": "true", "ranges": [["V2", 18.5, 23]]},
+  {"id": "P02", "text": "Show the bus in front of the red SUV.", "kind": "reversed", "ranges": []},
+  {"id": "P03", "text": "Find the bus driving in front of the silver sedan.", "kind": "true", "ranges": [["V2", 17, 20]]},
+  {"id": "P04", "text": "Show the cyclist riding in front of the red SUV.", "kind": "reversed", "ranges": []},
+  {"id": "P05", "text": "Find the blue SUV in front of the bus.", "kind": "true", "ranges": [["V2", 13.5, 18.5]]},
+  {"id": "P06", "text": "Show the cyclist in front of the bus.", "kind": "missing", "ranges": []},
+  {"id": "P07", "text": "Show a person in dark clothes in front of the rows of chairs.", "kind": "true", "ranges": [["V3", 48.5, 53]]},
+  {"id": "P08", "text": "Show the red SUV in front of the blue SUV.", "kind": "reversed", "ranges": []}
+]

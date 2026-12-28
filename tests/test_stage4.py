@@ -15,6 +15,7 @@ from video_retrieval import indexing, search
 from video_retrieval.evidence import Evidence, EvidenceReader
 from video_retrieval.profiles import STAGE4
 from video_retrieval.ranking import Interval, Moment, Proposal, Timeline
+from video_retrieval.relations import InFront, RelationFinder, covers, in_front_of
 from video_retrieval.requests import Condition, Request, parse_request
 from video_retrieval.retrieval import EMBEDDING_SIZE, FrameIndex
 from video_retrieval.telemetry import Telemetry
@@ -199,6 +200,34 @@ class RequestTest(TestCase):
         positions = [x for x, _ in left[0].positions]
         self.assertEqual(positions, sorted(positions, reverse=True))
         self.assertEqual(reader.tracks(timeline, moment, (4, 5, 6), "right"), [])
+
+
+class PositionTest(TestCase):
+    def test_in_front_of_names_both_objects(self):
+        self.assertEqual(in_front_of("Show the van stopping in front of the blue gate"), InFront("the van", "the blue gate"))
+        self.assertEqual(in_front_of("Find a guard in front of a desk while the lights are off."), InFront("a guard", "a desk"))
+        self.assertIsNone(in_front_of("Show the van beside the blue gate"))
+
+    def test_the_nearer_object_must_overlap_the_other_one(self):
+        gate = (400, 300, 600, 500)
+        self.assertTrue(covers((450, 250, 900, 700), gate, 0.5))
+        self.assertFalse(covers((610, 250, 900, 700), gate, 0.5))  # Already past the gate.
+        self.assertFalse(covers((450, 250, 900, 450), gate, 0.5))  # Behind the gate.
+        self.assertFalse(covers((590, 250, 900, 700), gate, 0.5))  # Only touches it.
+
+    def test_the_nearest_frame_where_the_relation_holds_is_returned(self):
+        times = np.arange(7) / 2
+        timeline = SimpleNamespace(by_video={"clip": np.arange(7)}, times=times)
+        van = lambda frame: (900 - 200 * abs(frame - 1), 200, 1000, 800)
+        finder = RelationFinder(
+            timeline, lambda what, frame: van(frame) if what == "the van" else (300, 300, 760, 500), lambda *_: 0.95,
+            share=0.5, reach_s=3, threshold=0.88, frames=8,
+        )
+        found = finder.settle(InFront("the van", "the gate"), Moment(1, (0,), "clip", 0.5, 0.2), [])
+        self.assertEqual((found.frame, found.time_s), (3, 1.5))
+        self.assertEqual(finder.frames_left, 5)
+        finder.visible = lambda *_: 0.1
+        self.assertIsNone(finder.settle(InFront("the van", "the gate"), Moment(1, (0,), "clip", 0.5, 0.2), []))
 
 
 class IndexTest(TestCase):

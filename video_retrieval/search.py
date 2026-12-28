@@ -9,6 +9,7 @@ from .clip import ClipEncoder
 from .evidence import EvidenceReader
 from .profiles import STAGE4, SearchProfile
 from .ranking import Moment, Ranking, Timeline
+from .relations import Box, RelationFinder, in_front_of
 from .requests import Answer, Query, Request, parse_request
 from .retrieval import CHECKED_MOMENTS, FrameIndex, show_progress
 from .telemetry import Telemetry, is_cuda_oom
@@ -94,12 +95,21 @@ class SearchEngine:
             return self.timeline.rank(vector)
 
     def _score(self, checks: list[Check], telemetry: Telemetry, diagnostic: dict) -> list[float]:
+        reuse = self.profile.improvement == "reuse"
+        return self._on_checker(lambda checker: checker.score(checks, telemetry, reuse=reuse), telemetry, diagnostic)
+
+    def _locate(self, what: str, frame: int, telemetry: Telemetry, diagnostic: dict) -> Box | None:
+        with telemetry.step("locate_objects"):
+            image = self.index.frame_image(frame)
+            image.thumbnail((self.profile.motion_side, self.profile.motion_side))
+            return self._on_checker(lambda checker: checker.locate(what, image), telemetry, diagnostic)
+
+    def _on_checker[T](self, work: Callable[[Verifier], T], telemetry: Telemetry, diagnostic: dict) -> T:
         checker = self.checker
         if checker is None:
             raise RuntimeError("checker is unavailable")
-        reuse = self.profile.improvement == "reuse"
         try:
-            return checker.score(checks, telemetry, reuse=reuse)
+            return work(checker)
         except RuntimeError as exc:
             if checker.device != "cuda" or not is_cuda_oom(exc):
                 raise
@@ -110,7 +120,7 @@ class SearchEngine:
         checker.device = "cpu"
         torch.cuda.empty_cache()
         with telemetry.step("checker_cpu_retry"):
-            return checker.score(checks, telemetry, reuse=reuse)
+            return work(checker)
 
     def answer(self, query: Query) -> tuple[Answer, dict]:
         telemetry = Telemetry(self.cuda)
@@ -137,6 +147,17 @@ class SearchEngine:
         temporal = TemporalState()
         selected = None
         score = lambda checks: self._score(checks, telemetry, diagnostic)
+        settle, relation = None, in_front_of(request.main) if self.profile.temporal else None
+        if relation is not None:
+            positions = diagnostic["positions"] = []
+            finder = RelationFinder(
+                self.timeline, lambda what, frame: self._locate(what, frame, telemetry, diagnostic),
+                lambda what, moment: score([Check.frame(
+                    what, self.reader.pair(moment.frame, moment.views[0], self.profile.full_side))])[0],
+                share=self.profile.front_share, reach_s=self.profile.front_reach_s,
+                threshold=self.profile.condition_threshold, frames=self.profile.front_frames,
+            )
+            settle = lambda moment: finder.settle(relation, moment, positions)
         try:
             if self.checker is None:
                 selected = ranked[0]
@@ -144,6 +165,7 @@ class SearchEngine:
             elif request.conditions:
                 verifier = TemporalVerifier(
                     self.timeline, self.reader, self.profile, lambda text: self._rank(text, telemetry), score, telemetry,
+                    settle,
                 )
                 with telemetry.step("temporal_verification"):
                     selected = verifier.verify(request, ranked, temporal)
@@ -151,7 +173,7 @@ class SearchEngine:
                 selected = verify_moments(
                     request.main, ranked, self.reader, score, telemetry, ordinary,
                     first_threshold=self.profile.first_threshold, second_threshold=self.profile.second_threshold,
-                    side=self.profile.full_side,
+                    side=self.profile.full_side, settle=settle,
                 )
         except Exception as exc:
             diagnostic["checker_error"] = f"{type(exc).__name__}: {exc}"

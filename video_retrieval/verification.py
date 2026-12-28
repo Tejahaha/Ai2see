@@ -2,8 +2,10 @@ from dataclasses import dataclass
 from collections.abc import Callable
 from functools import partial
 from math import isfinite
+import re
 from unittest.mock import patch
 
+from PIL import Image
 import torch
 
 from .checker import QUESTION, Checker
@@ -80,6 +82,25 @@ class Verifier(Checker):
         return [a / (a + b) if isfinite(a + b) and a + b > 0 else 0.0 for a, b in zip(yes, no)]
 
 
+    @torch.inference_mode()
+    def locate(self, what: str, image: Image.Image) -> tuple[int, int, int, int] | None:
+        """Return the box of an object in thousandths of the image width and height."""
+        start = '{"bbox_2d": ['
+        text = self.processor.apply_chat_template([{"role": "user", "content": [
+            {"type": "image", "image": image},
+            {"type": "text", "text": f"Locate {what} in the image. Output the bounding box in JSON format like "
+                                     '{"bbox_2d": [x1, y1, x2, y2]}.'},
+        ]}], tokenize=False, add_generation_prompt=True) + start
+        inputs = self.processor(text=[text], images=[image], return_tensors="pt").to(self.device)
+        output = self.model.generate(**inputs, max_new_tokens=24, do_sample=False)
+        reply = self.processor.tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        match = re.match(r"\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)", reply)
+        if match is None:
+            return None
+        left, top, right, bottom = map(int, match.groups())
+        return (left, top, right, bottom) if left < right <= 1000 and top < bottom <= 1000 else None
+
+
 @dataclass
 class Verification:
     chances: list[list[float]]
@@ -99,7 +120,9 @@ def verify_moments(
     score: Callable[[list[Check]], list[float]], telemetry: Telemetry,
     state: Verification, *, first_threshold: float, second_threshold: float,
     side: int = 1280, batch: int = 1, stop_above: float = 2.0,
+    settle: Callable[[Moment], Moment | None] | None = None,
 ) -> Moment | None:
+    """Return the best passing moment. `settle` may move it to a nearby frame or turn it down."""
     for pass_number, threshold, views in (
         (1, first_threshold, slice(0, 1)), (2, second_threshold, slice(1, None)),
     ):
@@ -115,6 +138,15 @@ def verify_moments(
                 if state.best_passing is not None and state.best_score >= stop_above:
                     return state.best_passing
         state.first_complete = True
-        if state.best_passing is not None:
-            return state.best_passing
+        if settle is None:
+            if state.best_passing is not None:
+                return state.best_passing
+            continue
+        passing = sorted(((max(chances), position) for position, chances in enumerate(state.chances)
+                          if max(chances) >= threshold), key=lambda item: (-item[0], item[1]))
+        for _, position in passing:
+            settled = settle(moments[position])
+            if settled is not None:
+                return settled
+        state.best_passing, state.best_score = None, -1.0
     return None

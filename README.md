@@ -4,7 +4,7 @@ Search a collection of MP4 clips for the frame that best matches a natural-langu
 
 On the 13 Stage 2 queries, this ranking alone is about level with that baseline: 8 correct for each, plus one borderline answer for the new ranking. It fixes Q05 and Q08 and breaks Q10. Details are in the [Stage 2 notes](submission/stage2/notes.md).
 
-A small vision model, [Qwen3-VL-2B](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/tree/89644892e4d85e24eaac8bacfd4f463576704203), then checks the top three frames. Search returns the best-ranked frame that passes, or `NOT_FOUND`. On 16 unseen requests it rejected 7 of 8 false ones and found 6 of 8 real ones. It also costs some correct answers: on the 13 Stage 2 queries, three became `NOT_FOUND`. Details are in the [Stage 3 notes](submission/stage3/notes.md).
+A small vision model, [Qwen3-VL-2B](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/tree/89644892e4d85e24eaac8bacfd4f463576704203), then checks the top three frames. Search returns the best-ranked frame that passes, or `NOT_FOUND`. It replaced a score cutoff that rejected none of the four near-matches in the Stage 3 queries. On 16 unseen requests, scored once, it found 6 of 8 real ones, rejected 7 of 8 false ones and got 5 of 8 pairs right. It also costs some correct answers: on the 13 Stage 2 queries, three (Q05, Q06 and Q07) became `NOT_FOUND`. Details are in the [Stage 3 notes](submission/stage3/notes.md).
 
 [Stage 1 reviewer notebook](stage1-review.ipynb) contains the complete Stage 1 code, recorded answers, contact sheet, and reproducible experiments in one file.
 
@@ -12,9 +12,9 @@ A small vision model, [Qwen3-VL-2B](https://huggingface.co/Qwen/Qwen3-VL-2B-Inst
 
 Use Python 3.12 or newer. The review script needs 3.12 for `itertools.batched`. The `index` and `search` commands alone need 3.11, because of the pinned NumPy. Only Python 3.13 on Windows has been tested (3.13.0 and 3.13.11).
 
-On a fresh checkout, create a virtual environment with `python -m venv .venv`, activate it, and install the dependencies. On Windows, `requirements.txt` installs the CPU build of PyTorch, which indexed the four assessment clips in 91 s on the test laptop. Its GPU took 44 s. For GPU use, install matching PyTorch and torchvision builds from the PyTorch wheel index. The commands select CUDA when available and accept `--device cpu` for CPU runs. The first `index` run downloads about 1.5 GB of pretrained weights, and the first `search` run another 4.3 GB.
+On a fresh checkout, create a virtual environment with `python -m venv .venv`, activate it, and install the dependencies. On Windows, `requirements.txt` installs the CPU build of PyTorch, which indexed the four assessment clips in 91 s on the test laptop. Its GPU took 44 s. For GPU use, install matching PyTorch and torchvision builds from the PyTorch wheel index. The commands select CUDA when available and accept `--device cpu` for CPU runs. The first `index` run downloads about 1.5 GB of pretrained weights, and the first `search` run another 4.3 GB, 5.8 GB in total.
 
-Search works without a GPU, but slowly: 8 to 17 s if the first frame passes and up to 43 s for `NOT_FOUND`. The test laptop's GPU takes at most 2.7 s and 4.9 s. The checker needs about 5.5 GB of GPU memory. With `--device auto`, the default, it runs on the CPU if less than 6 GB is free.
+Search takes seconds per query, not milliseconds, because of the checker. It works without a GPU, but slowly: 8 to 17 s if the first frame passes and up to 43 s for `NOT_FOUND`. The test laptop's GPU takes at most 2.7 s and 4.9 s. The checker needs about 5.5 GB of GPU memory. With `--device auto`, the default, it runs on the CPU if less than 6 GB is free. GPU and CPU can give different answers near the threshold, as they do for Q12.
 
 **If the checker cannot be loaded**, for example because the download fails, search prints a warning on stderr and still answers every query. Each answer is then the top-ranked frame, unchecked, and nothing is `NOT_FOUND`.
 

@@ -4,12 +4,12 @@
       "always_found": {
         "absent, found": 8,
         "correct": 7,
-        "needs my check": 1
+        "wrong": 1
       },
       "cutoff": {
         "absent, found": 8,
         "correct": 7,
-        "needs my check": 1
+        "wrong": 1
       },
       "first_checker": {
         "absent, found": 1,
@@ -26,11 +26,11 @@
       "evidence_exists_but_cutoff_says_not_found": {},
       "evidence_exists_but_first_checker_says_not_found": {
         "S01": "correct",
-        "S11": "needs my check"
+        "S11": "wrong"
       },
       "evidence_exists_but_checker_says_not_found": {
         "S01": "correct",
-        "S11": "needs my check"
+        "S11": "wrong"
       },
       "pairs_right": {
         "always_found": [],
@@ -256,12 +256,12 @@
         "always_found": {
           "video_id": "V4",
           "time_s": 13.0,
-          "outcome": "needs my check"
+          "outcome": "wrong"
         },
         "cutoff": {
           "video_id": "V4",
           "time_s": 13.0,
-          "outcome": "needs my check"
+          "outcome": "wrong"
         },
         "first_checker": {
           "outcome": "not found"

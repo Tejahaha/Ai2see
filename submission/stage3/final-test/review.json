@@ -9,7 +9,7 @@
   "S08": {"evidence": "absent"},
   "S09": {"ranges": [["V3", 0, 60]]},
   "S10": {"evidence": "absent"},
-  "S11": {"ranges": [["V4", 16.5, 36], ["V4", 40, 46.5]]},
+  "S11": {"ranges": [["V4", 16.5, 36], ["V4", 40, 46.5]], "elsewhere": "wrong"},
   "S12": {"evidence": "absent"},
   "S13": {"ranges": [["V3", 0, 60]]},
   "S14": {"evidence": "absent"},

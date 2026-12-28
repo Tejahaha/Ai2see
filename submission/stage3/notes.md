@@ -1,8 +1,8 @@
 # Stage 3 · When should search return nothing?
 
-Search ranks frames as in Stage 2. A small vision model, the checker, then looks at the top three and answers yes or no. Search returns the best-ranked frame that passes, or `NOT_FOUND` if none does.
+Search ranks frames as in Stage 2. A small vision model, the checker, then looks at the top three and answers yes or no. Search returns the best-ranked frame that passes, or `NOT_FOUND` if none does. I added the checker because my first rule, a score cutoff, rejected 0 of the 4 near-matches in Q14–Q20.
 
-**It rejects most false requests, but it also rejects some real matches.** On 16 unseen requests, S01–S16, it rejected 7 of 8 false requests and found 6 of 8 real ones. On the 20 supplied queries, accepted false requests fall from 4 to 0, and right frames fall from 10 to 7.
+**It rejects most false requests, but it also rejects some real matches.** On 16 unseen requests, S01–S16, scored once after the settings were fixed, it found 6 of 8 real requests, rejected 7 of 8 false ones and got 5 of 8 pairs right. On the 20 supplied queries, accepted false requests fall from 4 to 0, and right frames fall from 10 to 7.
 
 ## Results
 
@@ -75,13 +75,13 @@ I tuned on 40 separate calibration requests. A match is genuine if a right frame
 
 I had decided to use (c) only if it got at least two more requests right than the others, because it is slower. It got fewer.
 
-**The last round gained very little.** The final settings get one more calibration request right than the first version. On S01–S16 both give the same verdicts. On T01–T10 the final settings are worse by one: T03 now returns a frame in which the magazine is closed. I kept them because I had decided to go by calibration, and I tuned no further.
+**The last round gave no real gain.** The final settings get one more calibration request right than the first version, and the same S pairs. T03 is worse: it now returns a frame in which the magazine is closed. Each checked frame takes 1.0 s instead of 0.7 s, and the index grows from 100 to 184 MB. I kept the final settings because the rule for choosing them was fixed beforehand, and I tuned no further.
 
 **Earlier rules.** My first rule returned `NOT_FOUND` below a ranking score of 0.1085. It rejected none of the four false requests in Q14–Q20, so I replaced it. Two other signals from the ranking model were no better, as [signals.json](calibration/signals.json) shows. The checker's first threshold, 0.8982, was chosen on 28 of the 40 requests with a stricter rule: lose at most one genuine match.
 
 ## Cost
 
-Measured on the test laptop, an RTX 5050 with 8 GB.
+**Search now takes seconds per query, not milliseconds, and the models are a 5.8 GB download.** Measured on the test laptop, an RTX 5050 with 8 GB.
 
 | | Stage 2 | Now, GPU | Now, CPU |
 | --- | ---: | ---: | ---: |
@@ -108,7 +108,7 @@ Measured on the test laptop, an RTX 5050 with 8 GB.
 - It can only pick from three frames. If the search ranks the right frame lower, the best result is `NOT_FOUND`.
 - The groups are small, and all requests come from the same four videos. The threshold fits only this model, question and image size.
 - C14, a person talking on a phone in the gym, is unclear and was left out.
-- I confirmed the first-ranked calibration frames by eye. The agent judged most of the lower-ranked ones, before any checker score. For S01–S16 I supplied the labels and the agent found the time ranges. I have not yet confirmed the returned S frames by eye.
+- I confirmed the first-ranked calibration frames by eye. The agent judged most of the lower-ranked ones, before any checker score. For S01–S16 I supplied the labels and the agent found the time ranges. I then confirmed the returned S frames by eye.
 - Absence was judged from sampled frames, one to six seconds apart. A very short event could have been missed.
 
 ## Reproduce
@@ -142,7 +142,7 @@ The three inputs were compared with [stage3_input_trial.py](../../scripts/stage3
 
 **Instruction 3:** one last round to balance finding and rejecting, with three inputs and a new threshold rule, then score S01–S16 once. **Decision:** use the sharper close-up at 0.8797, and stop tuning.
 
-**My checks:** I confirmed the calibration and test labels by eye. I corrected T03 from a newspaper to a magazine, marked C14 and Q10 at 31.0 s unclear, and marked T08 at 7.5 s wrong. The agent had left T08 open.
+**My checks:** I confirmed the calibration and test labels and the S frames by eye. I corrected T03 from a newspaper to a magazine, marked C14 and Q10 at 31.0 s unclear, and marked T08 at 7.5 s wrong. The agent had left T08 open.
 
 **The agent's checks:**
 - Git history shows the order: S01–S16 with labels in `c38e2ab`, the rule in `238cb06`, the chosen settings in `d4ff9e9`, and the only scores for S01–S16 in `16c7105`. The search code has not changed since `c81bc13`, the commit before those scores.

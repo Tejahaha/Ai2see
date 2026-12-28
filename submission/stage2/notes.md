@@ -10,10 +10,13 @@ in that frame, but he is bending near the chairs, not reaching toward the table.
 The right moment is V3 from 43.0 s to 46.5 s.
 
 **Why I think it missed.** At about 7 s he is near the middle of the frame, where
-the center crop sees him clearly. At the table he is only about 25 to 28% across,
-just inside the crop's left edge, and part of the table is cut off. He is also
-only about 30 pixels tall after resizing. The baseline found the right person
-where he was easiest to see, not where the action happens.
+the center crop sees him clearly. At the table he is only about 22 to 26% across,
+just inside the crop's left edge, and part of the table is cut off. Only about
+22 pixels of him are visible after resizing during the reach. The baseline found
+the right person where he was easiest to see, not where the action happens.
+
+*Corrected after measuring and before any code change: the first version said
+25 to 28% across and about 30 pixels tall.*
 
 **The change.** Keep the same model and the center crop, and add six overlapping
 720-pixel tiles per frame. One tile holds both him and the whole table, and makes
@@ -29,7 +32,7 @@ and indexing should take about 42 s instead of 26 s.
 
 ## Baseline rank and evidence measurements
 
-Measured by the coding agent on the baseline index and the original footage. Awaiting confirmation.
+Measured by the coding agent on the baseline index and the original footage, then confirmed by me.
 
 **Rank.** The best baseline frame between 43.0 s and 46.5 s is V3 at 43.5 s. It ranks **91st of 480** for Q12 with a score of 0.272. The baseline winner, V3 at 8.0 s, scored 0.282.
 

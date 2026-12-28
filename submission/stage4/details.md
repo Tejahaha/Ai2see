@@ -73,16 +73,18 @@ The average looked best but lost Q06 and Q19 in the full run, so the two end squ
 
 ## My labeled requests
 
-| Set | Right | What fails |
-| --- | --- | --- |
-| [Event order](event-order/requests.json), E01 to E27 | 24 of 27 | E16 wrong moment, E21 and E26 missed |
-| [First six](event-order/first-six.json), D01 to D06 | 6 of 6 | |
-| ["In front of"](positions/requests.json), P01 to P08 | 7 of 8 | P03 missed |
-| [Posture](posture/requests.json), R01 to R10 | 7 of 10 | R02 false match, R05 and R09 missed |
-| [Clothing](clothing/requests.json), W01 to W10 | 6 of 10 | W01, W02 and W06 false matches, W10 missed |
-| Stage 3 development, C, S and T | 55 of 65 | T02 and S06 false matches, 8 missed |
+| Set | Stage 3 | Now | What fails now |
+| --- | ---: | ---: | --- |
+| [Event order](event-order/requests.json), E01 to E27 | 17 | 24 of 27 | E16 wrong moment, E21 and E26 missed |
+| [First six](event-order/first-six.json), D01 to D06 | 4 | 6 of 6 | |
+| ["In front of"](positions/requests.json), P01 to P08 | 3 | 7 of 8 | P03 missed |
+| [Posture](posture/requests.json), R01 to R10 | 7 | 7 of 10 | R02 false match, R05 and R09 missed |
+| [Clothing](clothing/requests.json), W01 to W10 | 8 | 6 of 10 | W01, W02 and W06 false matches, W10 missed |
+| Stage 3 development, C, S and T | 53 | 55 of 65 | T02 and S06 false matches, 8 missed |
 
-I and the agent wrote these from the same four videos and used them while building. W01 and W06 are accepted on moments that PE-Core-L added, so the extra candidates also add some risk.
+I labeled the Stage 3 development requests. The agent wrote and labeled the others from the same four videos. All were used while building. Both versions ran on the same index.
+
+Compared with Stage 3, 17 requests became right and 4 became wrong: E16, R02, W01 and W06. W01 and W06 are accepted on moments that PE-Core-L added. E16 and R02 return V4 at 39.0 s, where a standing person is accepted as sitting.
 
 ## Other videos
 
@@ -96,11 +98,17 @@ I and the agent wrote these from the same four videos and used them while buildi
 | Ten-minute clip | 1200 frames, last one at 599.5 s |
 | Portrait, 4K, uneven frame rate | Right size, 12 frames each, the matching request found the right clip |
 | Portrait stored sideways with a rotation mark | Was indexed sideways. Fixed, and now identical to what ffmpeg shows |
+| Five requests for things that are in no clip, such as a dog or a piano | All rejected |
 
 The rotated clip ranked first for its request, but the checker gave it 0.90 in the second look against a pass mark of 0.94, so search returned `NOT_FOUND`. A simpler request for the same clip was found. The upright original scores about the same at that point (0.89 at V2 14.5 s), so this is the strict pass mark and not the rotation. I did not change it.
 
+## Fresh clone
+
+Commit `daee071` was cloned into a new folder and run with a new Python 3.13.0 environment, installed only from `requirements.txt` with the CUDA index. Only the videos and the model weights came from outside. It built its own index and returned all 24 answers with identical scores.
+
 ## Not tested
 
+- Speed on a very long collection. The longest clip was 10 minutes.
 - Any video that does not come from the four public clips.
 - The locked requests, because I did not label them in time.
 - Linux, macOS and other GPUs.

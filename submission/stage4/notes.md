@@ -10,12 +10,14 @@ The supplied queries guided these fixes, so 24 of 24 says little about new video
 | --- | ---: | ---: |
 | Supplied queries Q01 to Q20 | 16 of 20 | 20 of 20 |
 | New supplied queries Q21 to Q24 | Not run | 4 of 4 |
-| Event order: right, of 27 | Not run | 24 |
-| Event order: false requests rejected | Not run | 17 of 17 |
-| Earlier development requests: right, of 65 | Being measured | 55 |
-| "In front of", posture and clothing: right, of 28 | Not run | 20 |
+| Event order | 17 of 27 | 24 of 27 |
+| Of these, false requests rejected | 15 of 17 | 17 of 17 |
+| Earlier development requests | 53 of 65 | 55 of 65 |
+| "In front of" | 3 of 8 | 7 of 8 |
+| Posture | 7 of 10 | 7 of 10 |
+| Clothing on the right person | 8 of 10 | **6 of 10** |
 
-The last three rows are requests that I and the agent wrote and labeled from the footage. They were used while building, so they are not an unseen test. I prepared 16 more as a locked test, but did not label them in time. **The locked test was not scored.**
+I labeled the 65 development requests. The agent wrote and labeled the event-order requests and the last three rows from the footage. All were used while building, so they are not an unseen test. I prepared 16 more as a locked test, but did not label them in time. **The locked test was not scored.**
 
 ## What changed
 
@@ -24,11 +26,11 @@ The last three rows are requests that I and the agent wrote and labeled from the
 3. **Three more candidates.** A second ranking model, PE-Core-L, adds three moments when none of the first five passes. This found Q11 and Q19.
 4. **Two frames instead of one.** For "upright again", the checker sees the earlier frame and the later one together (Q23). If clothing is clear in one frame and the action in another, code follows the person between them (Q12).
 
-I never lowered a pass mark.
+I never lowered a pass mark. **Clothing got worse:** the three extra candidates give the checker more chances to accept the wrong person. I found this after my deadline for accuracy work, so I report it instead of fixing it.
 
 ## The measured improvement: reuse image features
 
-Most of the search time goes into turning images into features. A second look at a moment showed the checker the same full frame again and computed it again. Now those features are kept for the length of one request.
+Turning images into features took about 40% of the checking time. A second look at a moment showed the checker the same full frame and computed its features again. Now those features are kept for the length of one request.
 
 Same code, index, device, 24 queries and image sizes. Only the switch differs.
 
@@ -54,8 +56,8 @@ Warm means three full passes after one warm-up, each query timed on its own, wit
 
 ## Two failures
 
-- **V4, 39.0 s: standing accepted as sitting.** I asked for the woman in blue sitting behind the snack table before the man in gray walks away. She sits from 0 to 9.5 s. Search returned 39.0 s, where she stands behind the table. The chair is next to her, and the checker gave the frame 0.93. Order was right, posture was wrong. The checker judges the scene more than the pose.
-- **V4, 26.5 s: the wrong person's clothes.** I asked for a woman in a blue shirt bending over a bag on the floor. The person bending wears black. The woman in blue stands on the other side of the table. The checker gave this 0.99, because both parts of the request are in the picture. Two similar requests fail the same way. The next step would be to find one box for the person and check clothes and action inside it.
+- **V4, 39.0 s: standing accepted as sitting.** I asked for the woman in blue sitting behind the snack table before the man in gray walks away. She sits from 0 to 9.5 s. Search returned 39.0 s, where she stands behind the table. The chair is next to her, and the checker gave the frame 0.95. Order was right, posture was wrong. The checker judges the scene more than the pose.
+- **V4, 26.5 s: the wrong person's clothes.** I asked for a woman in a blue shirt bending over a bag on the floor. The person bending wears black. The woman in blue stands on the other side of the table. The checker gave this 0.99, because both parts of the request are in the picture. Stage 3 made this mistake too. Two similar requests, W01 and W06, fail only now, on moments that PE-Core-L added. The next step would be to find one box for the person and check clothes and action inside it.
 
 ## Tried and rejected
 

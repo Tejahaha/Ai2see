@@ -145,6 +145,35 @@ class RequestTest(TestCase):
         self.assertIsNone(verifier.verify(parse_request("Show the van after a cyclist appears."), [main], reverse))
         self.assertEqual(reverse.result, "order wrong")
 
+    def test_a_named_place_is_not_joined_by_the_place_of_the_main_event(self):
+        request = parse_request("After lying on the red mat, show the climber standing at the ladder.")
+        self.assertEqual(request.conditions[0].text, "the climber lying on the red mat")
+        request = parse_request("After kneeling, show the climber lying at the ladder.")
+        self.assertEqual(request.conditions[0].text, "the climber kneeling at the ladder")
+
+    def test_an_unclear_frame_is_compared_with_the_confirmed_condition(self):
+        before, after, unlikely = (Moment(t, (0,), "A", float(t), 0.4) for t in (2, 9, 11))
+        witness = Proposal(Moment(5, (0,), "A", 5.0, 0.3), Interval("A", 4.5, 5.5))
+        text = "After kneeling by a box, show the worker upright at the door."
+        for last, expected in ((0.95, after), (0.7, None)):
+            prompts = []
+
+            def score(checks):
+                prompts.append(checks[0].question)
+                if "earlier than the second" in prompts[-1]:
+                    return [last]
+                single = {1: 0.8, 2: 0.7, 3: 0.2}  # The three candidates, then the condition and its subject.
+                return [single.get(len(prompts), 0.95)]
+
+            verifier = TemporalVerifier(
+                Mock(), Mock(**{"pair.return_value": Evidence((None, "close"))}), STAGE4,
+                lambda _: Mock(**{"propose.return_value": [witness]}), score, Telemetry(False))
+            state = TemporalState()
+            self.assertEqual(verifier.verify(parse_request(text), [before, after, unlikely], state, 5), expected)
+            compared = [prompt for prompt in prompts if "earlier than the second" in prompt]
+            self.assertEqual(len(compared), 1)  # Not the frame before the condition, and not the unlikely one.
+            self.assertIn(text, compared[0])
+
     def test_a_confirmed_main_event_rules_out_the_extra_moments(self):
         main, extra = Moment(5, (0,), "A", 5.0, 0.4), Moment(9, (0,), "A", 9.0, 0.3)
         witness = Proposal(Moment(7, (0,), "A", 7.0, 0.3), Interval("A", 6.5, 7.5))

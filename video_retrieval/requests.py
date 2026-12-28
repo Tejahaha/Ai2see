@@ -39,6 +39,7 @@ class Request:
     conditions: tuple[Condition, ...] = ()
     motion: bool = False
     direction: Direction | None = None
+    text: str = ""  # The whole request, when it has conditions.
 
 
 ORDER = re.compile(
@@ -63,7 +64,7 @@ VECTOR = re.compile(
 )
 PASSAGE = re.compile(r"\s+(?:the |a |an )?(?:hall(?:way)?|corridor|road|street|path|aisle|driveway|lane)\b", re.I)
 SUBJECT_VERB = re.compile(
-    rf"\s+(?:{ACTION}|standing|upright|seated|sitting|appears?|arriv(?:es|ed)|"
+    rf"\s+(?:{ACTION}|standing|upright|seated|sitting|lying|kneeling|crouching|leaning|appears?|arriv(?:es|ed)|"
     r"is|are|was|were|has|have|had)\b", re.I,
 )
 OMITTED = re.compile(r"^(?:bending|crouching|leaning|kneeling|sitting|standing|walking|running|reaching|leaving|"
@@ -129,7 +130,7 @@ def condition_parts(text: str, order: Order, main: str) -> list[Condition]:
         subject = re.split(r"\s+(?:on|at|near|behind|beside|by|next to|in front of)\s", subject, maxsplit=1)[0]
         action = PRONOUN.sub("", text)
         text = f"{subject} {action}"
-        if place and not GONE.search(text) and not re.search(r"\b(?:at|near|beside|towards?|from|into|onto|through)\b", action, re.I):
+        if place and not GONE.search(text) and not re.search(r"\b(?:at|near|beside|behind|on|in|inside|under|towards?|from|into|onto|through)\b", action, re.I):
             if not re.match(r"^(?:entering|leaving|approaching|exiting)\b", action, re.I):
                 text += f" at {place[1]}"
     gone = GONE.search(text)
@@ -185,4 +186,4 @@ def parse_request(text: str) -> Request:
     if not body or not conditions or not LEAD.sub("", body):
         return Request(text)
     motion, direction = motion_features(body)
-    return Request(body, tuple(conditions), motion, direction)
+    return Request(body, tuple(conditions), motion, direction, stripped)

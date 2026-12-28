@@ -211,14 +211,56 @@ class TemporalVerifier:
                 return "order wrong"
         return "condition not found"
 
+    def _compare_with_condition(
+        self, request: Request, candidates: list[tuple[float, Moment]],
+        hits: dict[tuple[Condition, str], list[Confirmed]], state: TemporalState,
+    ) -> Moment | None:
+        """Show a candidate next to the confirmed condition, for a change that one frame alone does not show.
+
+        "Upright again" is clearer beside the frame where the same person bends down.
+        """
+        if len(request.conditions) != 1 or not request.conditions[0].same_subject or request.conditions[0].gone:
+            return None
+        condition = request.conditions[0]
+        likely = sorted((item for item in candidates if item[0] >= 0.5), key=lambda item: -item[0])
+        best, best_chance = None, self.profile.motion_threshold
+        for _, moment in likely[:self.profile.pair_checks]:
+            key = (condition, moment.video_id)
+            if key not in hits:
+                hits[key] = self._find_condition(condition, moment.video_id, state)
+            main = Confirmed(moment, Interval(moment.video_id, moment.time_s, moment.time_s))
+            ordered = [hit for hit in hits[key] if compare_intervals(main.span, hit.span, condition.order) == "order correct"]
+            if not ordered or self._compare(request, main, condition, ordered, state) != "order correct":
+                continue
+            witness = min(ordered, key=lambda hit: hit.proposal_rank or 0).moment
+            after = condition.order == "after"
+            with self.telemetry.step("read_and_prepare_frames"):
+                images = tuple(self.reader.pair(shown.frame, shown.views[0], self.profile.motion_side).images[1]
+                               for shown in ((witness, moment) if after else (moment, witness)))
+            prompt = (
+                "The two images show the same place in one video, the first one earlier than the second one.\n"
+                f"Request: {request.text}\n"
+                f"The {'first' if after else 'second'} image shows what came {'before' if after else 'after'}. "
+                f"Does the {'second' if after else 'first'} image clearly show every object, color, action and place "
+                "that the request asks for? Answer yes or no."
+            )
+            chance = self.score([Check(prompt, Evidence(images))])[0]
+            state.conditions.append({"condition": condition.text, "pair_score": chance,
+                                     "ordered_frames_s": sorted((witness.time_s, moment.time_s))})
+            if chance >= best_chance:
+                best, best_chance = moment, chance
+        return best
+
     def verify(
         self, request: Request, moments: list[Moment], state: TemporalState, first: int | None = None,
     ) -> Moment | None:
         """The moments after the `first` ones count only when the main event is in none of those."""
         hits: dict[tuple[Condition, str], list[Confirmed]] = {}
         checked_orders = []
+        unconvincing: list[tuple[float, Moment]] = []
+        confirmed_early = False
         for position, moment in enumerate(moments):
-            if position == first and state.independently_passing is not None:
+            if position == first and confirmed_early:
                 break
             with self.telemetry.step("main_event"):
                 main, diagnostic = self._main(request, moment)
@@ -231,7 +273,10 @@ class TemporalVerifier:
                 main = replace(main, moment=settled, span=replace(
                     main.span, start=main.span.start + shift, end=main.span.end + shift)) if settled else None
             if main is None:
+                if diagnostic["checker_scores"]:
+                    unconvincing.append((max(diagnostic["checker_scores"]), moment))
                 continue
+            confirmed_early = confirmed_early or first is None or position < first
             moment = main.moment
             if state.independently_passing is None:
                 state.independently_passing = moment
@@ -246,6 +291,11 @@ class TemporalVerifier:
                 state.result = "order correct"
                 return moment
             checked_orders.append(outcomes)
+        if not confirmed_early and not request.motion:
+            found = self._compare_with_condition(request, unconvincing, hits, state)
+            if found is not None:
+                state.result = "order correct"
+                return found
         if any("order wrong" in outcomes for outcomes in checked_orders):
             state.result = "order wrong"
         return None

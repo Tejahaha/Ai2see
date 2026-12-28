@@ -1,4 +1,5 @@
 import json
+import sys
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
@@ -9,12 +10,14 @@ from zipfile import BadZipFile
 import numpy as np
 from PIL import Image
 
+from .checker import MIN_YES, Checker
 from .clip import EMBEDDING_SIZE, MODEL, WEIGHT_REVISION, WEIGHTS, ClipEncoder
 from .frames import sampled_frames, stored_jpeg, video_paths, view_boxes
 
 
 INDEX_FILE = "frames.npz"
 INDEX_VERSION = 3
+CHECKED_FRAMES = 3
 # A best frame below this score means NOT_FOUND. Chosen on the Stage 3 calibration queries for this model only.
 MIN_SCORE = 0.1085
 
@@ -103,12 +106,26 @@ class FrameIndex:
         box = view_boxes(width, height)[view]
         return image, image.crop(tuple(round(edge * image.width / width) for edge in box))
 
-    def match(self, row: int, score: float) -> dict:
-        return {
-            "video_id": str(self.video_ids[row]),
-            "time_s": float(self.times[row]),
-            "score": float(score),
-        }
+    def best_frames(self, query: np.ndarray) -> list[tuple[int, int, dict]]:
+        """Return the five best frames, best first: the frame, its best view and the match to report."""
+        starts = self.frame_rows()
+        view_scores = self.embeddings @ query
+        # A frame scores as well as its best view.
+        scores = np.maximum.reduceat(view_scores, starts)
+        ends = np.append(starts[1:], view_scores.size)
+        # Frames are in video ID and timestamp order, so a stable sort breaks ties consistently.
+        return [
+            (int(frame), int(np.argmax(view_scores[starts[frame]:ends[frame]])), {
+                "video_id": str(self.video_ids[starts[frame]]),
+                "time_s": float(self.times[starts[frame]]),
+                "score": float(scores[frame]),
+            })
+            for frame in np.argsort(-scores, kind="stable")[:5]
+        ]
+
+
+def show_progress(text: str) -> None:
+    print(text, file=sys.stderr, flush=True)
 
 
 def build_index(videos: Path, output: Path, rate: int, batch_size: int, device: str) -> dict:
@@ -119,7 +136,8 @@ def build_index(videos: Path, output: Path, rate: int, batch_size: int, device: 
     start = perf_counter()
     video_ids, times, images, vectors = [], [], [], []
     jpegs, sizes = [], []
-    for path in paths:
+    for place, path in enumerate(paths, start=1):
+        show_progress(f"[{place}/{len(paths)}] indexing {path.name} on {encoder.device_name}")
         first_row = len(times)
         for timestamp, image in sampled_frames(path, rate):
             jpegs.append(stored_jpeg(image))
@@ -177,38 +195,51 @@ def search_index(
 ) -> tuple[list[dict], dict, list[dict]]:
     index = FrameIndex.load(directory)
     if not queries:
-        return [], {"queries": 0, "warm_query_ms_median": None, "warm_query_ms_p95": None}, []
+        return [], {"queries": 0, "query_ms_median": None, "query_ms_p95": None}, []
 
     encoder = ClipEncoder(device)
-    frame_rows = index.frame_rows()
-    index.embeddings @ encoder.encode_text(queries[0]["text"])
-    answers, timings, top_matches = [], [], []
+    device_name = encoder.device_name
+    encoder.encode_text(queries[0]["text"])
+    ranked, ranking_ms = [], []
     for query in queries:
         start = perf_counter()
-        view_scores = index.embeddings @ encoder.encode_text(query["text"])
-        # A frame scores as well as its best view.
-        scores = np.maximum.reduceat(view_scores, frame_rows)
-        # Frames are in video ID and timestamp order, so argmax breaks ties consistently.
-        winner = int(np.argmax(scores))
-        if scores[winner] < MIN_SCORE:
-            answers.append({"id": query["id"], "status": "NOT_FOUND"})
-        else:
-            answers.append({
-                "id": query["id"], "status": "FOUND", **index.match(frame_rows[winner], scores[winner]),
-            })
-        timings.append((perf_counter() - start) * 1000)
+        ranked.append(index.best_frames(encoder.encode_text(query["text"])))
+        ranking_ms.append((perf_counter() - start) * 1000)
+    del encoder  # Leave the memory to the checker.
+
+    show_progress(f"Ranked the frames for {len(queries)} queries. Loading the checker (4.3 GB download on first use).")
+    start = perf_counter()
+    checker = Checker(device)
+    setup_seconds = perf_counter() - start
+    show_progress(f"Checking up to {CHECKED_FRAMES} frames per query on the {checker.device.upper()}.")
+    answers, timings, top_matches, checked = [], [], [], 0
+    for place, (query, best) in enumerate(zip(queries, ranked), start=1):
+        start = perf_counter()
+        answer, chances = {"id": query["id"], "status": "NOT_FOUND"}, []
+        for frame, view, match in best[:CHECKED_FRAMES] if best[0][2]["score"] >= MIN_SCORE else []:
+            chances.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
+            if chances[-1] >= MIN_YES:
+                answer = {"id": query["id"], "status": "FOUND", **match}
+                break
+        answers.append(answer)
+        checked += len(chances)
+        timings.append(ranking_ms[place - 1] + (perf_counter() - start) * 1000)
+        show_progress(f"[{place}/{len(queries)}] {query['id']}: {answer['status']} ({timings[-1] / 1000:.1f} s)")
         if include_top_matches:
-            best = np.argsort(-scores, kind="stable")[:5]
-            top_matches.append({
-                "id": query["id"],
-                "matches": [index.match(frame_rows[frame], scores[frame]) for frame in best],
-            })
+            matches = [dict(match) for _, _, match in best]
+            for match, chance in zip(matches, chances):
+                match["chance_of_yes"] = chance
+            top_matches.append({"id": query["id"], "matches": matches})
 
     metrics = {
-        "device": encoder.device,
-        "device_name": encoder.device_name,
+        "device": checker.device,
+        "device_name": device_name,
         "queries": len(queries),
-        "warm_query_ms_median": float(np.median(timings)),
-        "warm_query_ms_p95": float(np.percentile(timings, 95)),
+        "frames_checked": checked,
+        "checker_setup_seconds": setup_seconds,
+        "ranking_ms_median": float(np.median(ranking_ms)),
+        "query_ms_median": float(np.median(timings)),
+        "query_ms_p95": float(np.percentile(timings, 95)),
+        "query_ms_max": float(np.max(timings)),
     }
     return answers, metrics, top_matches

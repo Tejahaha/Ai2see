@@ -1,5 +1,7 @@
-"""Checks for the NOT_FOUND rule. Needs no video, model weights or GPU."""
+"""Checks for the stored frames and the NOT_FOUND rule. Needs no video, model weights or GPU."""
 
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -14,8 +16,12 @@ from video_retrieval.contact_sheet import render_contact_sheet
 from video_retrieval.frames import stored_jpeg
 
 
+COLORS = {"red": (255, 0, 0), "lime": (0, 255, 0), "blue": (0, 0, 255), "black": (0, 0, 0)}
+SCORES = {"red": 0.8, "lime": 1.0, "blue": 0.9, "black": 0.7}
+
+
 class StandInEncoder:
-    """Gives the best frame a score equal to the number in the query text."""
+    """Ranks the frames lime, blue, red, black. A text with "weak" scores below the cutoff."""
 
     device = device_name = "cpu"
 
@@ -23,7 +29,22 @@ class StandInEncoder:
         pass
 
     def encode_text(self, text):
-        return float(text) * np.eye(1, retrieval.EMBEDDING_SIZE, dtype=np.float32)[0]
+        strength = retrieval.MIN_SCORE - 0.001 if "weak" in text else 1
+        return strength * np.eye(1, retrieval.EMBEDDING_SIZE, dtype=np.float32)[0]
+
+
+class StandInChecker:
+    """Accepts a frame if the request names its color."""
+
+    device = "cpu"
+
+    def __init__(self, device):
+        pass
+
+    def chance_of_yes(self, request, frame, view):
+        pixel = np.array(view.getpixel((view.width // 2, view.height // 2)))
+        color = min(COLORS, key=lambda name: np.abs(pixel - COLORS[name]).sum())
+        return retrieval.MIN_YES if color in request else retrieval.MIN_YES - 0.001
 
 
 class NotFoundTest(unittest.TestCase):
@@ -31,39 +52,49 @@ class NotFoundTest(unittest.TestCase):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
-        embeddings = np.zeros((3, retrieval.EMBEDDING_SIZE), np.float32)
-        embeddings[1, 0] = 1
-        jpegs = [stored_jpeg(Image.new("RGB", (1920, 1080), color)) for color in ("red", "green", "blue")]
+        embeddings = np.zeros((4, retrieval.EMBEDDING_SIZE), np.float32)
+        embeddings[:, 0] = list(SCORES.values())
+        jpegs = [stored_jpeg(Image.new("RGB", (1920, 1080), color)) for color in SCORES]
         retrieval.FrameIndex(
-            np.array(["A", "B", "B"]), np.array([0.0, 1.5, 2.0]), embeddings,
+            np.array(["A", "B", "B", "B"]), np.array([0.0, 1.5, 2.0, 2.5]), embeddings,
             np.frombuffer(b"".join(jpegs), np.uint8), np.cumsum([len(jpeg) for jpeg in jpegs]),
-            np.array([(1920, 1080)] * 3), 2,
+            np.array([(1920, 1080)] * 4), 2,
         ).save(self.folder)
 
-    def search(self, *scores):
-        queries = [{"id": f"X{place}", "text": str(score)} for place, score in enumerate(scores)]
-        with patch.object(retrieval, "ClipEncoder", StandInEncoder):
+    def search(self, *texts):
+        queries = [{"id": f"X{place}", "text": text} for place, text in enumerate(texts)]
+        with (
+            patch.object(retrieval, "ClipEncoder", StandInEncoder), patch.object(retrieval, "Checker", StandInChecker),
+            redirect_stderr(StringIO()),
+        ):
             return retrieval.search_index(self.folder, queries, "cpu", True)
 
-    def test_only_scores_below_the_cutoff_are_rejected(self):
-        cutoff = retrieval.MIN_SCORE
-        answers, _, top_matches = self.search(cutoff - 0.001, cutoff, cutoff + 0.001)
-        self.assertEqual(answers[0], {"id": "X0", "status": "NOT_FOUND"})
-        for answer in answers[1:]:
+    def test_the_best_ranked_frame_that_passes_is_returned(self):
+        answers, _, _ = self.search("lime", "red or blue", "red")
+        for answer, expected in zip(answers, (("B", 1.5), ("B", 2.0), ("A", 0.0))):
             self.assertEqual(list(answer), ["id", "status", "video_id", "time_s", "score"])
-            self.assertEqual((answer["status"], answer["video_id"], answer["time_s"]), ("FOUND", "B", 1.5))
-        self.assertEqual(top_matches[0]["matches"][0]["video_id"], "B")
+            self.assertEqual((answer["status"], answer["video_id"], answer["time_s"]), ("FOUND", *expected))
+
+    def test_nothing_is_returned_when_no_checked_frame_passes(self):
+        answers, metrics, top_matches = self.search("purple", "black")  # The black frame ranks fourth.
+        self.assertEqual(answers, [{"id": "X0", "status": "NOT_FOUND"}, {"id": "X1", "status": "NOT_FOUND"}])
+        self.assertEqual(metrics["frames_checked"], 6)
+        self.assertEqual(["chance_of_yes" in match for match in top_matches[0]["matches"]], [True] * 3 + [False])
+
+    def test_a_score_below_the_cutoff_is_rejected_without_a_check(self):
+        answers, metrics, _ = self.search("weak lime")
+        self.assertEqual((answers, metrics["frames_checked"]), ([{"id": "X0", "status": "NOT_FOUND"}], 0))
 
     def test_the_index_returns_a_small_copy_of_the_right_frame_and_view(self):
         frame, view = retrieval.FrameIndex.load(self.folder).frame_and_view(1, 0)
         self.assertEqual((frame.size, view.size), ((1280, 720), (720, 720)))
         red, green, blue = frame.getpixel((640, 360))
-        self.assertTrue(green > 100 and red < 20 and blue < 20)
+        self.assertTrue(green > 200 and red < 20 and blue < 20)
 
     def test_the_contact_sheet_accepts_not_found(self):
         (self.folder / "A.mp4").touch()
         answers = self.folder / "answers.json"
-        answers.write_text(json.dumps(self.search(0.0)[0]), encoding="utf-8")
+        answers.write_text(json.dumps(self.search("purple")[0]), encoding="utf-8")
         render_contact_sheet(self.folder, answers, self.folder / "sheet.png")
         self.assertTrue((self.folder / "sheet.png").is_file())
 

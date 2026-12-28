@@ -1,25 +1,35 @@
 # CLIP video retrieval assessment
 
-Python starter for searching videos with natural-language queries. The scaffold includes Stage 0 reading notes, a checkpoint plan, and a command to verify local video decoding. Stage 1 begins with frame sampling, CLIP embeddings, and a measured retrieval baseline.
+Search a collection of MP4 clips for the frame that best matches a natural-language query. The Stage 1 baseline uses OpenCLIP ViT-B/32 with OpenAI weights.
 
-## Run the starter
+## Setup
 
-Use Python 3.13. The commands below use the existing Windows virtual environment. On a fresh checkout, first create it with `python -m venv .venv`.
+Use Python 3.13. On a fresh checkout, create a virtual environment with `python -m venv .venv`, activate it, and install the dependencies. Use matching PyTorch and torchvision builds from the PyTorch wheel index if you need a specific CUDA runtime. The commands select CUDA when available and accept `--device cpu` for CPU runs. The first model load downloads pretrained weights.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m video_retrieval --help
-.\.venv\Scripts\python.exe -m video_retrieval inspect 'C:\path\outside\this\repo\videos'
+python -m pip install -r requirements.txt
 ```
 
-`inspect` accepts one file or a directory. It verifies that the first frame decodes and prints JSON with dimensions, FPS, reported frame count, and estimated duration. It writes video errors to stderr and exits with a nonzero status if any file fails. Duration is derived from container metadata and can be approximate for variable frame rate video.
+## Index, search, and review
+
+Run these commands from the repository root. Replace `videos` and `queries.json` with paths to your local MP4 directory and query file.
+
+```powershell
+python main.py index --videos videos --out index
+python main.py search --index index --queries queries.json --out answers.json
+python main.py contact-sheet --videos videos --answers answers.json --out contact-sheet.jpg
+```
+
+The index samples at two frames per second by default and records the presentation timestamp of each selected frame relative to the start of the clip. Search reads the saved embeddings once the model weights are cached, even if the source MP4s are unavailable. It returns one answer per input query in the same order. The score is the cosine similarity between the unit-normalized frame and query embeddings. Stage 1 always returns the highest-scoring frame.
+
+Both required commands print metrics and accept `--metrics PATH` to save them. Use `index --sample-hz 4` for a denser index or `search --top-matches PATH` to capture diagnostics for the top five matches per query. The contact-sheet command reads the local clips to render the exact selected timestamps.
 
 ## Assessment checkpoints
 
 | Stage | Work | Evidence to retain |
 | --- | --- | --- |
-| 0 | Review the CLIP paper and supporting material. | [Research notes](docs/clip-notes.md) |
-| 1 | Sample timestamped frames, index image embeddings, and rank against text embeddings. | Baseline settings, measured retrieval quality, and examples. |
+| 0 | Review the CLIP paper and supporting material. | [CLIP paper](docs/clip.pdf) |
+| 1 | Sample timestamped frames, index image embeddings, and rank against text embeddings. | [Baseline results and review](submission/stage1/notes.md) |
 | 2 | Inspect failures involving small objects and interactions, then evaluate a targeted change. | Before-and-after results on the same queries and representative failures. |
 | 3 | Evaluate when to return no match. | The rejection rule and false accept and false reject counts on held-out queries. |
 | 4 | Score ordered events and measure optimization trade-offs. | Order-sensitive examples, quality, indexing throughput, and query latency. |

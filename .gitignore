@@ -6,7 +6,9 @@ __pycache__/
 .pytest_cache/
 
 /artifacts/
+/AI2SEE_Stage_1/
 /data/
+/index/
 /models/
 /outputs/
 /videos/

@@ -90,7 +90,8 @@ class NotFoundTest(unittest.TestCase):
             [answer], metrics, _ = retrieval.search_index(self.folder, queries, "cpu", False)
         self.assertEqual((answer["status"], answer["video_id"], answer["time_s"]), ("FOUND", "B", 1.5))
         self.assertEqual((metrics["checker_device"], metrics["frames_checked"]), (None, 0))
-        self.assertIn("WARNING: the checker could not be loaded (OSError: no network)", stderr.getvalue())
+        for text in ("WARNING: the checker could not be loaded.", "OSError: no network", "X0: FOUND, unchecked"):
+            self.assertIn(text, stderr.getvalue())
 
     def test_the_index_returns_the_right_frame_and_a_sharp_view(self):
         frame, view = retrieval.FrameIndex.load(self.folder).frame_and_view(1, 0)

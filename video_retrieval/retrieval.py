@@ -215,8 +215,8 @@ def search_index(
     except Exception as exc:  # Download, file and memory errors have no common base class.
         checker = None
         warning = (
-            f"WARNING: the checker could not be loaded ({type(exc).__name__}: {str(exc).strip().split(chr(10))[0]}). "
-            "Every answer is the top-ranked frame, unchecked, and nothing is NOT_FOUND."
+            "WARNING: the checker could not be loaded. Every answer is the top-ranked frame, unchecked, "
+            f"and nothing is NOT_FOUND.\nReason: {type(exc).__name__}: {str(exc)[:200]}"
         )
         show_progress(warning)
     setup_seconds = perf_counter() - start
@@ -236,7 +236,8 @@ def search_index(
         answers.append(answer)
         checked += len(chances)
         timings.append(ranking_ms[place - 1] + (perf_counter() - start) * 1000)
-        show_progress(f"[{place}/{len(queries)}] {query['id']}: {answer['status']} ({timings[-1] / 1000:.1f} s)")
+        note = "" if checker else ", unchecked"
+        show_progress(f"[{place}/{len(queries)}] {query['id']}: {answer['status']}{note} ({timings[-1] / 1000:.1f} s)")
         if include_top_matches:
             matches = [dict(match) for _, _, match in best]
             for match, chance in zip(matches, chances):

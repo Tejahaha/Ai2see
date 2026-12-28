@@ -2,6 +2,8 @@
 
 Search a collection of MP4 clips for the frame that best matches a natural-language query. The Stage 1 baseline uses OpenCLIP ViT-B/32 with OpenAI weights.
 
+[Stage 1 reviewer notebook](stage1-review.ipynb) contains the complete code, recorded answers, contact sheet, and reproducible experiments in one file.
+
 ## Setup
 
 Use Python 3.13. On a fresh checkout, create a virtual environment with `python -m venv .venv`, activate it, and install the dependencies. Use matching PyTorch and torchvision builds from the PyTorch wheel index if you need a specific CUDA runtime. The commands select CUDA when available and accept `--device cpu` for CPU runs. The first model load downloads pretrained weights.

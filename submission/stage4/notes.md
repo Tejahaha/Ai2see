@@ -1,81 +1,89 @@
-# Stage 4 · Repeated search and event order
+# Stage 4 · Event order and repeated search
 
-**Search now answers requests that depend on event order. All 24 supplied queries have the answer I expect, against 16 of the first 20 in Stage 3. I have checked 18 of them myself. Six new or changed answers were read by the coding agent and still wait for my check: Q06, Q11, Q12, Q19, Q22 and Q23.**
+**All 24 supplied queries now have the right answer. Stage 3 had 16 of the first 20. On 14 questions I never tuned for, both versions got 12.** I checked every new or changed supplied answer myself, with help from a second AI assistant.
 
-The supplied queries guided these fixes, so 24 of 24 says little about new videos. My own labeled requests below are the better guide.
+The program takes a folder of silent videos and a plain-language request. It returns the video and time of one matching frame, or `NOT_FOUND`. New in Stage 4: requests about event order, about what stands in front of what, and about evidence that is spread over several frames.
 
 ## Results
 
-| Requests | Stage 3 | Now |
+| Requests | Stage 3 | Final |
 | --- | ---: | ---: |
-| Supplied queries Q01 to Q20 | 16 of 20 | 20 of 20 |
-| New supplied queries Q21 to Q24 | Not run | 4 of 4 |
+| Supplied queries | 16 of 20 | 24 of 24 |
+| Development requests from Stage 3 | 53 of 65 | 55 of 65 |
 | Event order | 17 of 27 | 24 of 27 |
-| Of these, false requests rejected | 15 of 17 | 17 of 17 |
-| Earlier development requests | 53 of 65 | 55 of 65 |
-| "In front of" | 3 of 8 | 7 of 8 |
-| Posture | 7 of 10 | 7 of 10 |
 | Clothing on the right person | 8 of 10 | **6 of 10** |
+| **14 questions I never tuned for**, scored once at the end | **12 of 14** | **12 of 14** |
 
-I labeled the 65 development requests. The agent wrote and labeled the event-order requests and the last three rows from the footage. All were used while building, so they are not an unseen test. I prepared 16 more as a locked test, but did not label them in time. **The locked test was not scored.**
+I labeled the development requests and the 14 questions. The coding agent wrote and labeled the event-order and clothing requests from the footage.
 
-## What changed
+**The 14 questions show no gain from Stage 4.** Both versions reject all 6 false ones and miss the same 2 true ones. Those 2 are the only true ones about event order. So event order works better on requests I used while building, but this is not shown on new ones.
 
-1. **Event order.** The request is split into the main event and its conditions. Each is confirmed in its own frames of the same video, and code compares the times. The answer is the time of the main event.
-2. **"In front of".** The checker finds both objects, and code compares their boxes. The nearer one must overlap the other and reach lower. This moved Q22 from 22.0 s to 21.0 s.
-3. **Three more candidates.** A second ranking model, PE-Core-L, adds three moments when none of the first five passes. This found Q11 and Q19.
-4. **Two frames instead of one.** For "upright again", the checker sees the earlier frame and the later one together (Q23). If clothing is clear in one frame and the action in another, code follows the person between them (Q12).
+## What I tried first and what I built
 
-I never lowered a pass mark. **Clothing got worse:** the three extra candidates give the checker more chances to accept the wrong person. I found this after my deadline for accuracy work, so I report it instead of fixing it.
+| Problem | Tried first | Built |
+| --- | --- | --- |
+| **Event order** | One frame and the whole request. It cannot show "before" or "after". | Each event is confirmed in its own frames, and code compares the times. |
+| **Position**, "in front of" | A yes or no question. Reversed requests got 0.91 to 0.99. | The checker finds both objects, and code compares their boxes (Q22). |
+| **Ranking** | A second model, PE-Core-L, averaged with the first. It lost Q06 and Q19. | It adds three moments, only when the first five fail (Q11, Q19). |
+| **Small details** | One question per detail. It accepted a wrong frame for Q12. | Two frames are compared. For Q23 the checker sees both. For Q12 code follows the person between them. |
 
-## The measured improvement: reuse image features
+I never lowered a pass mark.
 
-Turning images into features took about 40% of the checking time. A second look at a moment showed the checker the same full frame and computed its features again. Now those features are kept for the length of one request.
+## The one measured improvement
 
-Same code, index, device, 24 queries and image sizes. Only the switch differs.
+A second look at a moment showed the checker the same full frame again, and its image features were computed again. Now they are kept for the length of one request.
 
-| GPU, RTX 5050 Laptop | Off | On |
+| RTX 5050 Laptop GPU | Baseline | Final |
 | --- | ---: | ---: |
+| Indexed frames | 480 | 480 |
+| Index time, plus 13.9 s to load the models | 75.9 s | 75.9 s |
+| Index size | 187.9 MB | 187.9 MB |
 | Cold start to first answer | 39.6 s | 42.2 s |
 | Warm median | 8.55 s | 8.29 s |
-| Warm p95 | 30.8 s | **25.8 s** |
-| Peak GPU memory | 6.64 GB | 6.77 GB |
+| Warm p95 | 30.7 s | **25.8 s** |
 
-**No answer changed, and all 233 checker scores are identical.** Requests that need a second look became 14 to 20% faster (Q06, Q07, Q12, Q14, Q16, Q18 and Q20). The other 17 never check the same frame twice, or only once, so they and the median barely change. The cold start is one reading per setting, so 2.6 s more is likely noise.
+**No answer changed, and all 233 checker scores are identical.** Both runs used the same code, index, 24 queries and image sizes. Warm means three passes after one warm-up, 72 searches timed one by one, with the GPU synchronized. The models and the index stay loaded. No answer or feature is kept from one request to the next.
 
-Warm means three full passes after one warm-up, each query timed on its own, with the GPU synchronized before every reading. That is 72 timed searches per setting on the GPU.
+Only requests that need a second look gain, 14 to 20%. The median hardly moves. The cold start is one reading each, so the difference may be noise.
 
-**CPU search was not benchmarked.** The run was stopped before its first answer because the laptop ran low on memory. The only CPU evidence is an earlier trial of the switch, before PE-Core-L was added: one false request went from 154 to 119 s, and one easy match stayed at 48 s.
+**CPU search was not measured.** The laptop did not have enough free memory.
 
-**Index:** 480 frames, 188 MB. It takes 75.9 s on the GPU and 7.3 minutes on the CPU, plus 14 s to load the models. A first run downloads 8.5 GB of models.
+## Costs
 
-**The trade-off:** reuse costs nothing in evidence quality. The accuracy changes do cost time. A false request now takes 18 to 25 s, against 14 to 18 s in Stage 3, because eight moments are checked instead of five.
-
-## Two failures
-
-- **V4, 39.0 s: standing accepted as sitting.** I asked for the woman in blue sitting behind the snack table before the man in gray walks away. She sits from 0 to 9.5 s. Search returned 39.0 s, where she stands behind the table. The chair is next to her, and the checker gave the frame 0.95. Order was right, posture was wrong. The checker judges the scene more than the pose.
-- **V4, 26.5 s: the wrong person's clothes.** I asked for a woman in a blue shirt bending over a bag on the floor. The person bending wears black. The woman in blue stands on the other side of the table. The checker gave this 0.99, because both parts of the request are in the picture. Stage 3 made this mistake too. Two similar requests, W01 and W06, fail only now, on moments that PE-Core-L added. The next step would be to find one box for the person and check clothes and action inside it.
-
-## Tried and rejected
-
-- **A larger checker, Qwen3-VL-4B.** It is 8.9 GB alone, over my 9 GB limit for all models together. I never scored it.
-- **PE-Core-L as the only ranker.** The best ranking in the trial, but 17 to 31 minutes of indexing on a CPU. The version I kept needs 7.3 minutes.
-- **Averaging both rankers.** It lost Q06 and Q19.
-- **Asking about each detail separately.** It accepted a wrong frame for Q12.
+- **False requests are slower than in Stage 3:** 18 to 25 s, against 14 to 18 s, because eight moments are checked instead of five. Q12 takes 30 s. A match in the first look still takes 5 to 9 s.
+- **Indexing** takes 76 s on the GPU, against 44 s, and 7.3 minutes on the CPU. A first run downloads 8.5 GB of models, against 5.8 GB.
+- **Clothing is a known weakness.** It dropped from 8 to 6 of 10. I did not finish testing the cause.
 
 ## Limits
 
-- Without a GPU, search takes minutes for some requests and needs roughly 8.5 GB of free memory, estimated from the model sizes.
+- **The supplied queries guided the fixes,** so 24 of 24 does not show how search will do on new videos. The 14 questions are new, but use the same four videos.
+- **Q05 is right only for the foreground.** From about 47 s a similar bus is visible in the far background of V2. The bus is gone from the foreground, not from the whole picture.
 - Two frames per second can miss short actions.
-- Requests with more than one condition or unusual wording are less tested.
-- All evaluation videos are the same four clips. I also tested portrait, rotated, 4K and uneven frame rates, nine file formats, damaged files and a 10-minute clip. This found one bug: rotated phone videos were indexed sideways. It is fixed.
 
-## Agent log
+## Two failures
 
-Claude Code did the earlier work, Codex started Stage 4 and Claude Code finished it.
+**1. V2, 19.5 s and 33.0 s: the bicycle was not confirmed.**
 
-- **Suggestion:** average the scores of both ranking models. In the trial it put the right moment in the top five for 19 of 21 development and 13 of 13 supplied requests.
-- **Evidence:** the full run lost Q06 and moved Q19 to a wrong moment.
-- **Decision:** changed. The second model now only adds candidates when the first five fail. This kept every correct answer and all 17 false event-order requests stayed rejected.
+- **Request:** the bus while it overlaps the right side of the driveway, before a bicycle enters from the left. This is one of the 14 questions.
+- **Returned:** `NOT_FOUND`. The right answer is the bus at 17 to 23 s.
+- **Failed part:** checking the condition. The bus passed at 19.5 s with 0.930.
+- **Evidence:** the bicycle got 0.377 at 33.0 s and needed 0.86. The rider is already in view at 30.5 s, so the checked frames, 32.5 to 33.5 s, show them crossing and not entering.
+- **Possible fix:** for "enters", go back to the first frame that shows the object.
 
-All answers: [answers.json](answers.json) · Tables: [measurements.md](measurements.md) · Method: [details.md](details.md), [architecture.md](architecture.md)
+**2. V4, 32.5 s: the wrong person's clothes.**
+
+- **Request:** a man in a gray sweatshirt bending over a bag on the floor. Nobody does this.
+- **Returned:** `FOUND`, V4 at 32.5 s.
+- **Failed part:** the checker. It gave 0.995.
+- **Evidence:** the person bending over the bag wears black. The man in the gray sweatshirt stands next to them. Both parts of the request are in the picture, but not on one person.
+- **Possible fix:** find one box for the person, then check clothes and action inside it.
+
+## AI log
+
+Claude Code did Stages 1 to 3. Codex started Stage 4 and Claude Code finished it. A second AI assistant helped me plan and review frames.
+
+- **Instruction:** "Fix the cause, not the query: no query IDs, times, video names, or words copied from a query in the search code."
+- **Check:** I compared the answers with the videos. For Q22 the bus at 22.0 s had already passed the lift, so I marked it wrong. Search now returns 21.0 s.
+- **Suggestion I changed:** the plan returned `NOT_FOUND` whenever evidence could not be verified. If the checker cannot load, that would reject every request. Now search warns and returns its best frame. The test is `test_a_checker_that_cannot_load_warns_and_returns_the_best_frame` in [test_stage4.py](../../tests/test_stage4.py).
+
+[Answers](answers.json) · [Measurements](measurements.md) · [Method and trials](details.md) · [Architecture](architecture.md)

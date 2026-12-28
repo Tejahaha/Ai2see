@@ -57,7 +57,6 @@ def main() -> None:
             "present": sum(row["choice"] == "A" for row in labels.values()),
             "absent": sum(row["choice"] == "B" for row in labels.values()),
             "stage3": old, "candidate": new,
-            "selected": "candidate" if new["correct"] > old["correct"] else "fallback",
         })
 
 

@@ -14,6 +14,9 @@
 - If clothing is clear in one frame and the action in another, search follows the person between them. Finds Q12.
 - Rotated phone videos are turned upright when indexed.
 - Search now needs Python 3.12 or newer.
+- Results: 24 of 24 supplied queries, against 16 of the first 20 in Stage 3. On 14 questions that were never used for tuning, both versions get 12.
+- Known weakness: requests about clothing on the right person dropped from 8 to 6 of 10.
+- Added a test that a checker that cannot load gives a warning and the best frame.
 
 ## Stage 3
 

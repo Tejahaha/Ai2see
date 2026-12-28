@@ -1,6 +1,11 @@
 {
-  "Q05": {"frames": [["V2", 50.0, "correct"]], "judged_by": "user"},
+  "Q05": {"frames": [["V2", 50.0, "correct"]], "judged_by": "user", "note": "From about 47 s a similar bus is visible in the far background. The bus is gone from the foreground, not from the whole picture."},
+  "Q06": {"frames": [["V1", 59.0, "correct"]], "judged_by": "user, with help from a second AI assistant"},
+  "Q11": {"frames": [["V4", 33.0, "correct"]], "judged_by": "user, with help from a second AI assistant"},
+  "Q12": {"frames": [["V3", 43.0, "correct"]], "judged_by": "user, with help from a second AI assistant"},
+  "Q19": {"frames": [["V4", 51.5, "correct"]], "judged_by": "user, with help from a second AI assistant"},
   "Q21": {"frames": [["V2", 47.5, "correct"]], "judged_by": "user"},
-  "Q22": {"frames": [["V2", 22.0, "wrong"]], "judged_by": "user", "note": "At 22.0 s the bus is already completely to the right of the lift. The right frame must show the bus overlapping the lift."},
+  "Q22": {"frames": [["V2", 22.0, "wrong"], ["V2", 21.0, "correct"]], "judged_by": "user, with help from a second AI assistant", "note": "At 22.0 s the bus is already completely to the right of the lift. The right frame must show the bus overlapping the lift."},
+  "Q23": {"frames": [["V4", 49.5, "correct"]], "judged_by": "user, with help from a second AI assistant"},
   "Q24": {"frames": [["V3", 54.5, "correct"]], "judged_by": "user"}
 }

@@ -19,7 +19,7 @@ Use Python 3.12 or newer. Only Python 3.13 on Windows has been tested (3.13.0 an
 
 On a fresh checkout, create an environment inside the checkout with `python -m venv .venv`. Install the pinned dependencies with one of the commands below. The commands select CUDA when available and accept `--device cpu` for CPU runs. The first `index` run downloads about 4.2 GB of pretrained weights, and the first `search` run another 4.3 GB.
 
-Search takes seconds per query, not milliseconds, because of the checker. On the test laptop's GPU, a match found by the first look takes 5 to 9 s, one that needs more looks 19 to 30 s, a request with event order 5 to 16 s, and one that finds nothing 18 to 25 s. Without a GPU it needs roughly 8.5 GB of free memory and takes minutes for some requests. The final version was not timed on a CPU. Building the index for four one-minute clips takes 76 s on the GPU and 7.3 minutes on the CPU. See the [measurements](submission/stage4/measurements.md). The checker needs about 5.5 GB of GPU memory. With `--device auto`, the default, it runs on the CPU if less than 6 GB is free. GPU and CPU can give different answers near a threshold.
+Search takes seconds per query, not milliseconds, because of the checker. On the test laptop's GPU, a match found by the first look takes 5 to 9 s, one that needs more looks 19 to 30 s, a request with event order 5 to 16 s, and one that finds nothing 18 to 25 s. Without a GPU it needs roughly 8.5 GB of free memory and takes minutes for some requests. CPU search was not measured. Building the index for four one-minute clips takes 76 s on the GPU and 7.3 minutes on the CPU. See the [measurements](submission/stage4/measurements.md). The checker needs about 5.5 GB of GPU memory. With `--device auto`, the default, it runs on the CPU if less than 6 GB is free. GPU and CPU can give different answers near a threshold.
 
 If the checker cannot load, search warns on stderr and returns each top-ranked frame unchecked. If a check fails during a query, Stage 4 keeps the best passing frame it already has. It returns `NOT_FOUND` after a completed first look, or warns and returns the top-ranked unchecked frame if the first look was interrupted. Later queries continue. An empty request list returns `[]`.
 
@@ -56,7 +56,7 @@ The index records both ranking models and their revisions. Search asks for a reb
 python -m unittest discover -s tests -v
 ```
 
-The Stage 3 and Stage 4 unit tests need no video or model weights. They cover stored frames, checker thresholds and failures, reading and comparing event order, "in front of", clothing across frames, rotated video, damaged videos, the index cache and the retry on the CPU.
+The Stage 3 and Stage 4 unit tests need no video or model weights. They cover stored frames, checker thresholds, a checker that cannot load or fails, reading and comparing event order, "in front of", clothing across frames, rotated video, damaged videos, the index cache and the retry on the CPU.
 
 Stage 2 has two checks. One needs no video. It confirms that the Stage 1 crop cuts the evidence for the investigated miss, Q12, and that a tile now holds all of it. The other searches `videos/V3.mp4` and is skipped if the file is missing. It is marked as an expected failure because the ranking alone still misses Q12. Stage 4 finds it with an extra step after the ranking.
 

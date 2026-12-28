@@ -9,7 +9,7 @@ The short report is in [notes.md](notes.md). This file has the method, the trial
 - **Warm** is one process that answers all requests once as a warm-up and then three more times. Median and p95 are taken over all timed requests. For the GPU that is 72.
 - Each time covers parsing, text encoding, ranking, reading images, feature extraction and checking. The GPU is synchronized at every reading.
 - **What is cached:** the loaded index, the models and the file system cache stay warm. With reuse on, full-frame features are kept within one request and then dropped. No answer, score or feature is carried from one request or pass to the next.
-- **The CPU pair was not measured.** It was planned for Q01, Q06, Q09, Q18 and Q22. At 02:56 on 29 December it was stopped before the first answer, because the laptop ran low on memory. The three models need roughly 8.5 GB and 6.4 GB was free. I did not repeat it, because swapping to disk would distort the times. The CPU index build had already finished: 436.9 s, plus 13.9 s to load the models.
+- **CPU search was not measured.** It was planned for Q01, Q06, Q09, Q18 and Q22. At 02:56 on 29 December it was stopped before the first answer, because the laptop ran low on memory. The three models need roughly 8.5 GB and 6.4 GB was free. I did not repeat it, because swapping to disk would distort the times. The CPU index build had already finished: 436.9 s, plus 13.9 s to load the models.
 - GPU memory is what PyTorch reserved. Host memory is the peak of the process.
 
 Machine: AMD Ryzen 9 8940HX, about 15 GB of RAM, NVIDIA GeForce RTX 5050 Laptop with 8 GB, Windows 11, Python 3.13, PyTorch 2.10.0 with CUDA 12.8, Transformers 4.57.3.
@@ -84,7 +84,25 @@ The average looked best but lost Q06 and Q19 in the full run, so the two end squ
 
 I labeled the Stage 3 development requests. The agent wrote and labeled the others from the same four videos. All were used while building. Both versions ran on the same index.
 
-Compared with Stage 3, 17 requests became right and 4 became wrong: E16, R02, W01 and W06. W01 and W06 are accepted on moments that PE-Core-L added. E16 and R02 return V4 at 39.0 s, where a standing person is accepted as sitting.
+Compared with Stage 3, 17 requests became right and 4 became wrong: E16, R02, W01 and W06. W01 and W06 are accepted on moments that PE-Core-L added. I did not finish testing the cause. I stopped a run that switches each change on and off before it had tried search without PE-Core-L. E16 and R02 return V4 at 39.0 s, where a standing person is accepted as sitting.
+
+## 14 questions I never tuned for
+
+[Questions and labels](extra-questions/requests.json) · [Answers of both versions](extra-questions/result.json)
+
+An agent wrote 16 questions and the right time ranges before the last accuracy changes. I labeled them after the search code was final. L06 and L14 were unclear and are left out. L12 was reworded before scoring, because it pointed back to another question. Each version answered the 14 questions once, on the GPU, with the same index.
+
+| | Stage 3 | Final |
+| --- | ---: | ---: |
+| True questions found, of 8 | 6 | 6 |
+| False questions rejected, of 6 | 6 | 6 |
+| **Total, of 14** | **12** | **12** |
+
+- **L05** was missed by both. The final version confirms the bus but not the bicycle. See the first failure in [notes.md](notes.md).
+- **L11** was missed by both. It asks for a light-blue person near the table before a dark figure crosses. The right frame, V3 at 42.5 s, got 0.436 in the final version and needed 0.88. The person is small and far away.
+- **L12** is right, but does not test event order. The final version never confirmed the crossing itself, so it did not compare any times.
+
+I changed nothing in the search code after this.
 
 ## Other videos
 
@@ -110,7 +128,6 @@ Commit `daee071` was cloned into a new folder and run with a new Python 3.13.0 e
 
 - Speed on a very long collection. The longest clip was 10 minutes.
 - Any video that does not come from the four public clips.
-- The locked requests, because I did not label them in time.
 - Linux, macOS and other GPUs.
 - The speed of the final search on a CPU, and all 24 answers on a CPU.
 

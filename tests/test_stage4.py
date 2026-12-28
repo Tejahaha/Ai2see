@@ -429,6 +429,21 @@ class SearchTest(TestCase):
         self.assertEqual(answer["time_s"], self.first.time_s)
         self.assertTrue(row["unchecked"])
 
+    def test_a_checker_that_cannot_load_warns_and_returns_the_best_frame(self):
+        ranking = Mock(**{"peaks.return_value": [self.first, self.second]})
+        stderr = StringIO()
+        with (
+            patch.object(search.FrameIndex, "load", return_value=Mock(squares=None)),
+            patch.object(search, "Timeline", return_value=Mock(**{"rank.return_value": ranking})),
+            patch.object(search, "ClipEncoder", return_value=Mock(device="cpu", device_name="cpu")),
+            patch.object(search, "Verifier", side_effect=OSError("no weights")), redirect_stderr(stderr),
+        ):
+            [answer], metrics, _ = search.search_index(Path("index"), [{"id": 10, "text": "Find the blue truck."}], "cpu", False)
+        self.assertEqual((answer["status"], answer["video_id"], answer["time_s"]), ("FOUND", self.first.video_id, self.first.time_s))
+        self.assertEqual((metrics["checker_device"], metrics["unchecked_queries"]), (None, 1))
+        for text in ("WARNING: the checker could not be loaded.", "OSError: no weights", "10: FOUND, unchecked"):
+            self.assertIn(text, stderr.getvalue())
+
     def test_moments_of_the_second_ranking_are_checked_only_after_the_first_five_fail(self):
         third = Moment(9, (0, 1), "clip", 30.0, 0.1)
         self.engine.frame_encoder = Mock()

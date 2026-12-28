@@ -1,0 +1,18 @@
+[
+  {"id": "L01", "text": "Find the empty black bench that is closest to the camera in the waiting room.", "label": "present", "ranges": [["V1", 0, 59.5]]},
+  {"id": "L02", "text": "Find the empty white bench that is closest to the camera in the waiting room.", "label": "absent", "ranges": []},
+  {"id": "L03", "text": "Show an indoor room with seating and a large dark rectangular screen on the right wall.", "label": "present", "ranges": [["V1", 0, 59.5]]},
+  {"id": "L04", "text": "Show an indoor room with seating and a bright red rectangular screen on the right wall.", "label": "absent", "ranges": []},
+  {"id": "L05", "text": "Show the bus while it overlaps the right side of the parking-lot driveway, before a bicycle enters from the left.", "label": "present", "ranges": [["V2", 17, 23]]},
+  {"id": "L06", "text": "Show the bus while it overlaps the right side of the parking-lot driveway, after a bicycle enters from the left.", "label": "unclear", "ranges": []},
+  {"id": "L07", "text": "Find a dark blue SUV parked at an angle in the near foreground, with grass behind it.", "label": "present", "ranges": [["V2", 0, 59.5]]},
+  {"id": "L08", "text": "Find a bright purple SUV parked at an angle in the near foreground, with grass behind it.", "label": "absent", "ranges": []},
+  {"id": "L09", "text": "Show the empty red bleacher rows on the left side of the basketball floor.", "label": "present", "ranges": [["V3", 0, 59.5]]},
+  {"id": "L10", "text": "Show the empty yellow bleacher rows on the left side of the basketball floor.", "label": "absent", "ranges": []},
+  {"id": "L11", "text": "Show a light-blue person near the table before a dark figure crosses in front of the chair rows toward the left bleachers.", "label": "present", "ranges": [["V3", 42, 46]]},
+  {"id": "L12", "text": "Show a dark figure crossing in front of the chair rows toward the left bleachers, before a person in light blue arrives at the table.", "label": "absent", "ranges": []},
+  {"id": "L13", "text": "Show a corridor with lockers along the right wall and a table along the left.", "label": "present", "ranges": [["V4", 0, 59.5]]},
+  {"id": "L14", "text": "Show a corridor with lockers along both walls and a table in the middle of the aisle.", "label": "unclear", "ranges": []},
+  {"id": "L15", "text": "Show the dark-clothed customer hunched low beside the table while another person in a light top stands beside them.", "label": "present", "ranges": [["V4", 26.5, 35]]},
+  {"id": "L16", "text": "Show the dark-clothed customer doing a handstand beside the table while another person in a light top stands beside them.", "label": "absent", "ranges": []}
+]

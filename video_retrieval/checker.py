@@ -15,7 +15,7 @@ QUESTION = (
     "Request: {request}\n"
     "Is every object, color, action and place in this request clearly visible? Answer yes or no."
 )
-MIN_YES = 0.9411
+MIN_YES = 0.8982
 GPU_BYTES = 6e9
 
 

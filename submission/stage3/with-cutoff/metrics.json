@@ -1,0 +1,7 @@
+{
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "queries": 20,
+  "warm_query_ms_median": 4.581150133162737,
+  "warm_query_ms_p95": 5.136385164223611
+}

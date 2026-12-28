@@ -17,7 +17,8 @@ from .frames import sampled_frames, stored_jpeg, video_paths, view_boxes
 
 INDEX_FILE = "frames.npz"
 INDEX_VERSION = 4
-CHECKED_FRAMES = 3
+CHECKED_MOMENTS = 5
+MOMENT_GAP_S = 2
 WHOLE_FRAME_SIDE = 1280
 
 
@@ -107,22 +108,27 @@ class FrameIndex:
         image.thumbnail((WHOLE_FRAME_SIDE, WHOLE_FRAME_SIDE))
         return image, close_up
 
-    def best_frames(self, query: np.ndarray) -> list[tuple[int, int, dict]]:
-        """Return the five best frames, best first: the frame, its best view and the match to report."""
+    def best_moments(self, query: np.ndarray) -> list[tuple[int, int, dict]]:
+        """Return the best-ranked moments, best first: the frame, its best view and the match to report.
+
+        Moments of the same video are at least MOMENT_GAP_S apart.
+        """
         starts = self.frame_rows()
         view_scores = self.embeddings @ query
         # A frame scores as well as its best view.
         scores = np.maximum.reduceat(view_scores, starts)
         ends = np.append(starts[1:], view_scores.size)
         # Frames are in video ID and timestamp order, so a stable sort breaks ties consistently.
-        return [
-            (int(frame), int(np.argmax(view_scores[starts[frame]:ends[frame]])), {
-                "video_id": str(self.video_ids[starts[frame]]),
-                "time_s": float(self.times[starts[frame]]),
-                "score": float(scores[frame]),
-            })
-            for frame in np.argsort(-scores, kind="stable")[:5]
-        ]
+        moments = []
+        for frame in np.argsort(-scores, kind="stable"):
+            video, time = str(self.video_ids[starts[frame]]), float(self.times[starts[frame]])
+            if any(match["video_id"] == video and abs(match["time_s"] - time) < MOMENT_GAP_S for *_, match in moments):
+                continue
+            view = int(np.argmax(view_scores[starts[frame]:ends[frame]]))
+            moments.append((int(frame), view, {"video_id": video, "time_s": time, "score": float(scores[frame])}))
+            if len(moments) == CHECKED_MOMENTS:
+                break
+        return moments
 
 
 def show_progress(text: str) -> None:
@@ -204,7 +210,7 @@ def search_index(
     ranked, ranking_ms = [], []
     for query in queries:
         start = perf_counter()
-        ranked.append(index.best_frames(encoder.encode_text(query["text"])))
+        ranked.append(index.best_moments(encoder.encode_text(query["text"])))
         ranking_ms.append((perf_counter() - start) * 1000)
     del encoder  # Leave the memory to the checker.
 
@@ -221,18 +227,17 @@ def search_index(
         show_progress(warning)
     setup_seconds = perf_counter() - start
     if checker:
-        show_progress(f"Checking up to {CHECKED_FRAMES} frames per query on the {'GPU' if checker.device == 'cuda' else 'CPU'}.")
+        show_progress(f"Checking up to {CHECKED_MOMENTS} moments per query on the {'GPU' if checker.device == 'cuda' else 'CPU'}.")
     answers, timings, top_matches, checked = [], [], [], 0
     for place, (query, best) in enumerate(zip(queries, ranked), start=1):
         start = perf_counter()
         answer, chances = {"id": query["id"], "status": "NOT_FOUND"}, []
         if checker is None:
             answer = {"id": query["id"], "status": "FOUND", **best[0][2]}
-        for frame, view, match in best[:CHECKED_FRAMES] if checker else []:
+        for frame, view, _ in best if checker else []:
             chances.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
-            if chances[-1] >= MIN_YES:
-                answer = {"id": query["id"], "status": "FOUND", **match}
-                break
+        if chances and max(chances) >= MIN_YES:
+            answer = {"id": query["id"], "status": "FOUND", **best[chances.index(max(chances))][2]}
         answers.append(answer)
         checked += len(chances)
         timings.append(ranking_ms[place - 1] + (perf_counter() - start) * 1000)

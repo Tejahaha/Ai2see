@@ -1,32 +1,27 @@
 {
-  "submission/stage2/review.json": {
+  "submission/stage3/review-q01-q13.json": {
     "totals": {
       "always_found": {
-        "borderline": 1,
-        "correct": 8,
+        "correct": 9,
         "wrong": 4
       },
       "cutoff": {
-        "borderline": 1,
-        "correct": 8,
+        "correct": 9,
         "wrong": 4
       },
       "first_checker": {
-        "borderline": 1,
-        "correct": 5,
+        "correct": 6,
         "not found": 4,
         "unclear": 1,
         "wrong": 2
       },
       "second_checker": {
-        "borderline": 1,
-        "correct": 5,
+        "correct": 6,
         "not found": 5,
         "wrong": 2
       },
       "checker": {
-        "borderline": 1,
-        "correct": 7,
+        "correct": 8,
         "not found": 5
       },
       "evidence_exists_but_cutoff_says_not_found": {},
@@ -110,27 +105,27 @@
         "always_found": {
           "video_id": "V2",
           "time_s": 32.5,
-          "outcome": "borderline"
+          "outcome": "correct"
         },
         "cutoff": {
           "video_id": "V2",
           "time_s": 32.5,
-          "outcome": "borderline"
+          "outcome": "correct"
         },
         "first_checker": {
           "video_id": "V2",
           "time_s": 32.5,
-          "outcome": "borderline"
+          "outcome": "correct"
         },
         "second_checker": {
           "video_id": "V2",
           "time_s": 32.5,
-          "outcome": "borderline"
+          "outcome": "correct"
         },
         "checker": {
           "video_id": "V2",
           "time_s": 32.5,
-          "outcome": "borderline"
+          "outcome": "correct"
         }
       },
       "Q04": {

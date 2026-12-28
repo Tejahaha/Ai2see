@@ -1,8 +1,7 @@
 {
-  "submission/stage2/review.json": {
+  "submission/stage3/review-q01-q13.json": {
     "totals": {
-      "genuine match kept": 8,
-      "borderline match kept": 1,
+      "genuine match kept": 9,
       "wrong frame returned": 4
     },
     "queries": [
@@ -46,7 +45,7 @@
       },
       {
         "id": "Q03",
-        "baseline_frame_is": "borderline",
+        "baseline_frame_is": "correct",
         "before": {
           "id": "Q03",
           "status": "FOUND",
@@ -61,7 +60,7 @@
           "time_s": 32.5,
           "score": 0.16342422366142273
         },
-        "outcome": "borderline match kept"
+        "outcome": "genuine match kept"
       },
       {
         "id": "Q04",

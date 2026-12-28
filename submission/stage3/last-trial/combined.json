@@ -1,0 +1,1026 @@
+{
+ "submission/stage3/review-q01-q13.json": {
+  "totals": {
+   "D": {
+    "right": 8,
+    "correct": 8,
+    "not found": 5
+   },
+   "F": {
+    "right": 10,
+    "correct": 10,
+    "not found": 3
+   }
+  },
+  "queries": {
+   "Q01": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 48.5,
+     "chance_of_yes": 0.9796675204931348,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 48.5,
+     "chance_of_yes": 0.9796675204931348,
+     "outcome": "correct"
+    }
+   },
+   "Q02": {
+    "D": {
+     "video_id": "V2",
+     "time_s": 19.0,
+     "chance_of_yes": 0.9814787538319844,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 19.0,
+     "chance_of_yes": 0.9814787538319844,
+     "outcome": "correct"
+    }
+   },
+   "Q03": {
+    "D": {
+     "video_id": "V2",
+     "time_s": 32.5,
+     "chance_of_yes": 0.9955104869489503,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 32.5,
+     "chance_of_yes": 0.9955104869489503,
+     "outcome": "correct"
+    }
+   },
+   "Q04": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 38.5,
+     "chance_of_yes": 0.9725953160667136,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 38.5,
+     "chance_of_yes": 0.9725953160667136,
+     "outcome": "correct"
+    }
+   },
+   "Q05": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "Q06": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 46.5,
+     "chance_of_yes": 0.9873509966415887,
+     "outcome": "correct"
+    }
+   },
+   "Q07": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 47.0,
+     "chance_of_yes": 0.9762483038782499,
+     "outcome": "correct"
+    }
+   },
+   "Q08": {
+    "D": {
+     "video_id": "V3",
+     "time_s": 8.5,
+     "chance_of_yes": 0.9728624392094337,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V3",
+     "time_s": 8.5,
+     "chance_of_yes": 0.9728624392094337,
+     "outcome": "correct"
+    }
+   },
+   "Q09": {
+    "D": {
+     "video_id": "V4",
+     "time_s": 52.5,
+     "chance_of_yes": 0.9755125884401598,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V4",
+     "time_s": 52.5,
+     "chance_of_yes": 0.9755125884401598,
+     "outcome": "correct"
+    }
+   },
+   "Q10": {
+    "D": {
+     "video_id": "V3",
+     "time_s": 7.5,
+     "chance_of_yes": 0.9921316593438348,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V3",
+     "time_s": 7.5,
+     "chance_of_yes": 0.9921316593438348,
+     "outcome": "correct"
+    }
+   },
+   "Q11": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "Q12": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "Q13": {
+    "D": {
+     "video_id": "V4",
+     "time_s": 10.0,
+     "chance_of_yes": 0.9761754167842053,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V4",
+     "time_s": 10.0,
+     "chance_of_yes": 0.9761754167842053,
+     "outcome": "correct"
+    }
+   }
+  }
+ },
+ "submission/stage3/review.json": {
+  "totals": {
+   "D": {
+    "right": 6,
+    "absent, not found": 4,
+    "correct": 2,
+    "not found": 1
+   },
+   "F": {
+    "right": 6,
+    "absent, not found": 4,
+    "correct": 2,
+    "not found": 1
+   }
+  },
+  "queries": {
+   "Q14": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "Q15": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 43.0,
+     "chance_of_yes": 0.9563352787841419,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 43.0,
+     "chance_of_yes": 0.9563352787841419,
+     "outcome": "correct"
+    }
+   },
+   "Q16": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "Q17": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 0.0,
+     "chance_of_yes": 0.9229016481313538,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 0.0,
+     "chance_of_yes": 0.9229016481313538,
+     "outcome": "correct"
+    }
+   },
+   "Q18": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "Q19": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "Q20": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   }
+  }
+ },
+ "submission/stage3/test/review.json": {
+  "totals": {
+   "D": {
+    "right": 7,
+    "absent, found": 1,
+    "absent, not found": 4,
+    "correct": 3,
+    "not found": 1,
+    "wrong": 1
+   },
+   "F": {
+    "right": 7,
+    "absent, found": 1,
+    "absent, not found": 4,
+    "correct": 3,
+    "not found": 1,
+    "wrong": 1
+   }
+  },
+  "queries": {
+   "T01": {
+    "D": {
+     "video_id": "V2",
+     "time_s": 31.5,
+     "chance_of_yes": 0.9984337906559279,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 31.5,
+     "chance_of_yes": 0.9984337906559279,
+     "outcome": "correct"
+    }
+   },
+   "T02": {
+    "D": {
+     "video_id": "V2",
+     "time_s": 20.5,
+     "chance_of_yes": 0.9458787300531072,
+     "outcome": "absent, found"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 20.5,
+     "chance_of_yes": 0.9458787300531072,
+     "outcome": "absent, found"
+    }
+   },
+   "T03": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 25.0,
+     "chance_of_yes": 0.9571179881138158,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 25.0,
+     "chance_of_yes": 0.9571179881138158,
+     "outcome": "correct"
+    }
+   },
+   "T04": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "T05": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "T06": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "T07": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "T08": {
+    "D": {
+     "video_id": "V3",
+     "time_s": 25.0,
+     "chance_of_yes": 0.9929050844476469,
+     "outcome": "wrong"
+    },
+    "F": {
+     "video_id": "V3",
+     "time_s": 25.0,
+     "chance_of_yes": 0.9929050844476469,
+     "outcome": "wrong"
+    }
+   },
+   "T09": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "T10": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 55.5,
+     "chance_of_yes": 0.9652591242040105,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 55.5,
+     "chance_of_yes": 0.9652591242040105,
+     "outcome": "correct"
+    }
+   }
+  }
+ },
+ "submission/stage3/final-test/review.json": {
+  "totals": {
+   "D": {
+    "right": 14,
+    "absent, found": 1,
+    "absent, not found": 7,
+    "correct": 7,
+    "not found": 1
+   },
+   "F": {
+    "right": 14,
+    "absent, found": 1,
+    "absent, not found": 7,
+    "correct": 7,
+    "not found": 1
+   }
+  },
+  "queries": {
+   "S01": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "S02": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "S03": {
+    "D": {
+     "video_id": "V4",
+     "time_s": 44.0,
+     "chance_of_yes": 0.9957594292240897,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V4",
+     "time_s": 44.0,
+     "chance_of_yes": 0.9957594292240897,
+     "outcome": "correct"
+    }
+   },
+   "S04": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "S05": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 36.0,
+     "chance_of_yes": 0.9944587486919453,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 36.0,
+     "chance_of_yes": 0.9944587486919453,
+     "outcome": "correct"
+    }
+   },
+   "S06": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 40.5,
+     "chance_of_yes": 0.91835849640783,
+     "outcome": "absent, found"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 40.5,
+     "chance_of_yes": 0.91835849640783,
+     "outcome": "absent, found"
+    }
+   },
+   "S07": {
+    "D": {
+     "video_id": "V4",
+     "time_s": 54.5,
+     "chance_of_yes": 0.9844292167712195,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V4",
+     "time_s": 54.5,
+     "chance_of_yes": 0.9844292167712195,
+     "outcome": "correct"
+    }
+   },
+   "S08": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "S09": {
+    "D": {
+     "video_id": "V3",
+     "time_s": 8.0,
+     "chance_of_yes": 0.987238505508138,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V3",
+     "time_s": 8.0,
+     "chance_of_yes": 0.987238505508138,
+     "outcome": "correct"
+    }
+   },
+   "S10": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "S11": {
+    "D": {
+     "video_id": "V4",
+     "time_s": 26.5,
+     "chance_of_yes": 0.9958200872321599,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V4",
+     "time_s": 26.5,
+     "chance_of_yes": 0.9958200872321599,
+     "outcome": "correct"
+    }
+   },
+   "S12": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "S13": {
+    "D": {
+     "video_id": "V3",
+     "time_s": 25.5,
+     "chance_of_yes": 0.9596793570619093,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V3",
+     "time_s": 25.5,
+     "chance_of_yes": 0.9596793570619093,
+     "outcome": "correct"
+    }
+   },
+   "S14": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "S15": {
+    "D": {
+     "video_id": "V2",
+     "time_s": 18.0,
+     "chance_of_yes": 0.9895723312805166,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 18.0,
+     "chance_of_yes": 0.9895723312805166,
+     "outcome": "correct"
+    }
+   },
+   "S16": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   }
+  }
+ },
+ "submission/stage3/calibration/review.json": {
+  "totals": {
+   "D": {
+    "right": 24,
+    "absent, not found": 14,
+    "correct": 10,
+    "not found": 3,
+    "unclear, found": 1
+   },
+   "F": {
+    "right": 24,
+    "absent, not found": 14,
+    "correct": 10,
+    "not found": 3,
+    "unclear, found": 1
+   }
+  },
+  "queries": {
+   "C01": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 4.5,
+     "chance_of_yes": 0.9886169254555641,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 4.5,
+     "chance_of_yes": 0.9886169254555641,
+     "outcome": "correct"
+    }
+   },
+   "C02": {
+    "D": {
+     "video_id": "V2",
+     "time_s": 47.0,
+     "chance_of_yes": 0.9857962973048819,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 47.0,
+     "chance_of_yes": 0.9857962973048819,
+     "outcome": "correct"
+    }
+   },
+   "C03": {
+    "D": {
+     "video_id": "V4",
+     "time_s": 28.0,
+     "chance_of_yes": 0.9952661715058111,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V4",
+     "time_s": 28.0,
+     "chance_of_yes": 0.9952661715058111,
+     "outcome": "correct"
+    }
+   },
+   "C04": {
+    "D": {
+     "video_id": "V2",
+     "time_s": 50.5,
+     "chance_of_yes": 0.9855163096407755,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 50.5,
+     "chance_of_yes": 0.9855163096407755,
+     "outcome": "correct"
+    }
+   },
+   "C05": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "C06": {
+    "D": {
+     "video_id": "V4",
+     "time_s": 11.5,
+     "chance_of_yes": 0.9840836379843793,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V4",
+     "time_s": 11.5,
+     "chance_of_yes": 0.9840836379843793,
+     "outcome": "correct"
+    }
+   },
+   "C07": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "C08": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "C09": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 42.5,
+     "chance_of_yes": 0.9706875415957373,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 42.5,
+     "chance_of_yes": 0.9706875415957373,
+     "outcome": "correct"
+    }
+   },
+   "C10": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 1.5,
+     "chance_of_yes": 0.9816656659565673,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 1.5,
+     "chance_of_yes": 0.9816656659565673,
+     "outcome": "correct"
+    }
+   },
+   "C11": {
+    "D": {
+     "video_id": "V2",
+     "time_s": 47.5,
+     "chance_of_yes": 0.9655279047446699,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V2",
+     "time_s": 47.5,
+     "chance_of_yes": 0.9655279047446699,
+     "outcome": "correct"
+    }
+   },
+   "C12": {
+    "D": {
+     "video_id": "V4",
+     "time_s": 32.5,
+     "chance_of_yes": 0.9764196822538809,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V4",
+     "time_s": 32.5,
+     "chance_of_yes": 0.9764196822538809,
+     "outcome": "correct"
+    }
+   },
+   "C13": {
+    "D": {
+     "video_id": "V3",
+     "time_s": 9.5,
+     "chance_of_yes": 0.9509588023195152,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V3",
+     "time_s": 9.5,
+     "chance_of_yes": 0.9509588023195152,
+     "outcome": "correct"
+    }
+   },
+   "C14": {
+    "D": {
+     "video_id": "V3",
+     "time_s": 37.0,
+     "chance_of_yes": 0.966225068367313,
+     "outcome": "unclear, found"
+    },
+    "F": {
+     "video_id": "V3",
+     "time_s": 37.0,
+     "chance_of_yes": 0.966225068367313,
+     "outcome": "unclear, found"
+    }
+   },
+   "C15": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C16": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C17": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C18": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C19": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C20": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C21": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C22": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C23": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C24": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C25": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C26": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C27": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C28": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   }
+  }
+ },
+ "submission/stage3/calibration/review-added.json": {
+  "totals": {
+   "D": {
+    "right": 8,
+    "absent, not found": 6,
+    "correct": 2,
+    "not found": 4
+   },
+   "F": {
+    "right": 8,
+    "absent, not found": 6,
+    "correct": 2,
+    "not found": 4
+   }
+  },
+  "queries": {
+   "C29": {
+    "D": {
+     "video_id": "V1",
+     "time_s": 3.5,
+     "chance_of_yes": 0.9692593386868501,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V1",
+     "time_s": 3.5,
+     "chance_of_yes": 0.9692593386868501,
+     "outcome": "correct"
+    }
+   },
+   "C30": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "C31": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "C32": {
+    "D": {
+     "video_id": "V3",
+     "time_s": 35.5,
+     "chance_of_yes": 0.9006629630259267,
+     "outcome": "correct"
+    },
+    "F": {
+     "video_id": "V3",
+     "time_s": 35.5,
+     "chance_of_yes": 0.9006629630259267,
+     "outcome": "correct"
+    }
+   },
+   "C33": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "C34": {
+    "D": {
+     "outcome": "not found"
+    },
+    "F": {
+     "outcome": "not found"
+    }
+   },
+   "C35": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C36": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C37": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C38": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C39": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   },
+   "C40": {
+    "D": {
+     "outcome": "absent, not found"
+    },
+    "F": {
+     "outcome": "absent, not found"
+    }
+   }
+  }
+ }
+}

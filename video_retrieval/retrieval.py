@@ -10,7 +10,7 @@ from zipfile import BadZipFile
 import numpy as np
 from PIL import Image
 
-from .checker import MIN_YES, Checker
+from .checker import MIN_YES, MIN_YES_THREE_CLOSE_UPS, Checker
 from .clip import EMBEDDING_SIZE, MODEL, WEIGHT_REVISION, WEIGHTS, ClipEncoder
 from .frames import sampled_frames, stored_jpeg, video_paths, view_boxes
 
@@ -18,6 +18,7 @@ from .frames import sampled_frames, stored_jpeg, video_paths, view_boxes
 INDEX_FILE = "frames.npz"
 INDEX_VERSION = 4
 CHECKED_MOMENTS = 5
+CLOSE_UPS = 3
 MOMENT_GAP_S = 2
 WHOLE_FRAME_SIDE = 1280
 
@@ -108,8 +109,8 @@ class FrameIndex:
         image.thumbnail((WHOLE_FRAME_SIDE, WHOLE_FRAME_SIDE))
         return image, close_up
 
-    def best_moments(self, query: np.ndarray) -> list[tuple[int, int, dict]]:
-        """Return the best-ranked moments, best first: the frame, its best view and the match to report.
+    def best_moments(self, query: np.ndarray) -> list[tuple[int, list[int], dict]]:
+        """Return the best-ranked moments, best first: the frame, its best views and the match to report.
 
         Moments of the same video are at least MOMENT_GAP_S apart.
         """
@@ -122,10 +123,11 @@ class FrameIndex:
         moments = []
         for frame in np.argsort(-scores, kind="stable"):
             video, time = str(self.video_ids[starts[frame]]), float(self.times[starts[frame]])
-            if any(match["video_id"] == video and abs(match["time_s"] - time) < MOMENT_GAP_S for *_, match in moments):
+            # The small margin keeps rounding from rejecting frames that are exactly MOMENT_GAP_S apart.
+            if any(match["video_id"] == video and abs(match["time_s"] - time) < MOMENT_GAP_S - 1e-6 for *_, match in moments):
                 continue
-            view = int(np.argmax(view_scores[starts[frame]:ends[frame]]))
-            moments.append((int(frame), view, {"video_id": video, "time_s": time, "score": float(scores[frame])}))
+            views = np.argsort(-view_scores[starts[frame]:ends[frame]], kind="stable")[:CLOSE_UPS].tolist()
+            moments.append((int(frame), views, {"video_id": video, "time_s": time, "score": float(scores[frame])}))
             if len(moments) == CHECKED_MOMENTS:
                 break
         return moments
@@ -227,26 +229,36 @@ def search_index(
         show_progress(warning)
     setup_seconds = perf_counter() - start
     if checker:
-        show_progress(f"Checking up to {CHECKED_MOMENTS} moments per query on the {'GPU' if checker.device == 'cuda' else 'CPU'}.")
+        show_progress(
+            f"Checking up to {CHECKED_MOMENTS} moments per query on the {'GPU' if checker.device == 'cuda' else 'CPU'}. "
+            f"If none passes, {CLOSE_UPS - 1} more close-ups of each follow."
+        )
     answers, timings, top_matches, checked = [], [], [], 0
     for place, (query, best) in enumerate(zip(queries, ranked), start=1):
         start = perf_counter()
-        answer, chances = {"id": query["id"], "status": "NOT_FOUND"}, []
+        answer = {"id": query["id"], "status": "NOT_FOUND"}
+        chances = [[] for _ in best]  # Per moment, one chance for each close-up that was checked.
         if checker is None:
             answer = {"id": query["id"], "status": "FOUND", **best[0][2]}
-        for frame, view, _ in best if checker else []:
-            chances.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
-        if chances and max(chances) >= MIN_YES:
-            answer = {"id": query["id"], "status": "FOUND", **best[chances.index(max(chances))][2]}
+        # First only the best close-up of each moment. If none passes, the others too, with a higher threshold.
+        for threshold, first, last in ((MIN_YES, 0, 1), (MIN_YES_THREE_CLOSE_UPS, 1, CLOSE_UPS)) if checker else ():
+            for moment, (frame, views, _) in zip(chances, best):
+                for view in views[first:last]:
+                    moment.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
+            surest = [max(moment) for moment in chances]
+            if max(surest) >= threshold:
+                answer = {"id": query["id"], "status": "FOUND", **best[surest.index(max(surest))][2]}
+                break
         answers.append(answer)
-        checked += len(chances)
+        checked += sum(map(len, chances))
         timings.append(ranking_ms[place - 1] + (perf_counter() - start) * 1000)
         note = "" if checker else ", unchecked"
         show_progress(f"[{place}/{len(queries)}] {query['id']}: {answer['status']}{note} ({timings[-1] / 1000:.1f} s)")
         if include_top_matches:
             matches = [dict(match) for _, _, match in best]
-            for match, chance in zip(matches, chances):
-                match["chance_of_yes"] = chance
+            for match, moment in zip(matches, chances):
+                if moment:
+                    match["chances_of_yes"] = moment
             top_matches.append({"id": query["id"], "matches": matches})
 
     if checker is None:
@@ -257,11 +269,12 @@ def search_index(
         "checker_device": checker.device if checker else None,
         "checker_peak_gpu_gb": checker.peak_gpu_gb if checker else None,
         "queries": len(queries),
-        "frames_checked": checked,
+        "close_ups_checked": checked,
         "checker_setup_seconds": setup_seconds,
         "ranking_ms_median": float(np.median(ranking_ms)),
         "query_ms_median": float(np.median(timings)),
         "query_ms_p95": float(np.percentile(timings, 95)),
         "query_ms_max": float(np.max(timings)),
+        "query_ms": timings,
     }
     return answers, metrics, top_matches

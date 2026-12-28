@@ -10,13 +10,14 @@ from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
 REPO = "Qwen/Qwen3-VL-2B-Instruct"
 REVISION = "89644892e4d85e24eaac8bacfd4f463576704203"
 CACHE = Path(__file__).resolve().parents[1] / "artifacts" / "models" / "Qwen3-VL-2B-Instruct"
-# The wording, the images and the threshold belong together. They were chosen on the Stage 3 calibration queries only.
+# The wording, the images and the thresholds belong together. They were chosen on the Stage 3 calibration queries only.
 QUESTION = (
     "The first image is a video frame. The second image is a closer crop of the same frame.\n"
     "Request: {request}\n"
     "Is every object, color, action and place in this request clearly visible? Answer yes or no."
 )
 MIN_YES = 0.8940
+MIN_YES_THREE_CLOSE_UPS = 0.9402  # Higher, because the best of three close-ups scores higher by chance.
 GPU_BYTES = 6e9
 
 
@@ -64,4 +65,4 @@ class Checker:
         if self.device == "cuda":
             torch.cuda.empty_cache()  # Frames differ in size, so kept memory would pile up.
         yes, no = float(chances[self.yes].sum()), float(chances[self.no].sum())
-        return yes / (yes + no)
+        return yes / (yes + no) if yes + no > 0 else 0.0  # An unusable result counts as no.

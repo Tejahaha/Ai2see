@@ -10,21 +10,26 @@ Fixed before scoring:
   requests right than D. Otherwise D wins if its average is at least that of the current version.
 
 `score` runs the checker on all requests and needs the index. `decide` applies the rule to the saved scores.
+
+`combine` came later, after the results of D and E on every group were known. Version F returns the answer of D, or
+the answer of E if D returns NOT_FOUND. Both thresholds stay as they are. F replaces D if at least 15 of Q01-Q20 are
+right, all false requests among them are rejected, and calibration is no worse than with D.
 """
 
 from argparse import ArgumentParser
+from collections import Counter
 import json
 from pathlib import Path
 import sys
 from time import perf_counter
 
-import numpy as np
-
 from stage2_compare import read
+from stage3_checker_evaluate import judge, returned
 from stage3_input_trial import choose
 
 
 VIEWS = 3
+MIN_YES, MIN_YES_THREE_VIEWS = 0.8940, 0.9402
 
 
 def score(index_folder: Path, queries: list[dict]) -> dict:
@@ -34,13 +39,8 @@ def score(index_folder: Path, queries: list[dict]) -> dict:
     from video_retrieval.retrieval import FrameIndex
 
     index, encoder, ranked = FrameIndex.load(index_folder), ClipEncoder("auto"), {}
-    starts = np.append(index.frame_rows(), len(index.times))
     for query in queries:
-        vector = encoder.encode_text(query["text"])
-        ranked[query["id"]] = [
-            (frame, np.argsort(-(index.embeddings[starts[frame]:starts[frame + 1]] @ vector), kind="stable")[:VIEWS], match)
-            for frame, _, match in index.best_moments(vector)
-        ]
+        ranked[query["id"]] = index.best_moments(encoder.encode_text(query["text"]))
     del encoder
     checker, rows = Checker("auto"), {}
     for query in queries:
@@ -49,9 +49,9 @@ def score(index_folder: Path, queries: list[dict]) -> dict:
             chances, timings = [], []
             for view in views:
                 start = perf_counter()
-                chances.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, int(view))))
+                chances.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
                 timings.append((perf_counter() - start) * 1000)
-            rows[query["id"]].append({**match, "views": views.tolist(), "chances_of_yes": chances, "ms": timings})
+            rows[query["id"]].append({**match, "views": views, "chances_of_yes": chances, "ms": timings})
     return rows
 
 
@@ -76,20 +76,38 @@ def decide(rows: dict, reviews: dict, current: dict) -> dict:
     return {"decision": decision, "current": current, **chosen}
 
 
+def combine(rows: dict, reviews: dict) -> dict:
+    queries = {}
+    for query, review in reviews.items():
+        first = returned(highest_first(rows[query], 1), MIN_YES)
+        both = first or returned(highest_first(rows[query], VIEWS), MIN_YES_THREE_VIEWS)
+        queries[query] = {
+            name: {**(match or {}), "outcome": judge(review, match)} for name, match in (("D", first), ("F", both))
+        }
+    totals = {}
+    for name in ("D", "F"):
+        outcomes = Counter(row[name]["outcome"] for row in queries.values())
+        totals[name] = {"right": outcomes["correct"] + outcomes["absent, not found"], **dict(sorted(outcomes.items()))}
+    return {"totals": totals, "queries": queries}
+
+
 def main() -> None:
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    scoring, deciding = commands.add_parser("score"), commands.add_parser("decide")
+    scoring, deciding, combining = (commands.add_parser(name) for name in ("score", "decide", "combine"))
     scoring.add_argument("--index", type=Path, required=True)
     scoring.add_argument("--queries", type=Path, nargs="+", required=True)
-    deciding.add_argument("--scores", type=Path, required=True)
-    deciding.add_argument("--review", type=Path, nargs="+", required=True)
+    for command in (deciding, combining):
+        command.add_argument("--scores", type=Path, required=True)
+        command.add_argument("--review", type=Path, nargs="+", required=True)
     deciding.add_argument("--input-scores", type=Path, required=True, help="Scores of the round before, for its average.")
-    for command in (scoring, deciding):
+    for command in (scoring, deciding, combining):
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "score":
         result = score(args.index, [query for path in args.queries for query in read(path)])
+    elif args.command == "combine":
+        result = {path.as_posix(): combine(read(args.scores), read(path)) for path in args.review}
     else:
         reviews = {query: review for path in args.review for query, review in read(path).items()}
         result = decide(read(args.scores), reviews, read(args.input_scores)["inputs"]["b"]["chosen"])

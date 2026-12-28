@@ -5,6 +5,7 @@ version. `compare` joins two rankings with the human verdicts, which are used he
 """
 
 from argparse import ArgumentParser
+from collections import Counter
 import json
 from pathlib import Path
 import sys
@@ -34,14 +35,19 @@ def rank(index: Path, queries: Path) -> dict:
     return rankings
 
 
-def verdict(review: dict, frame: tuple, baseline: tuple) -> str:
-    video, time = frame
-    if any(video == name and start <= time <= end for name, start, end in review["ranges"]):
+def in_range(review: dict, video: str, time: float) -> bool:
+    return any(video == name and start <= time <= end for name, start, end in review.get("ranges", []))
+
+
+def verdict(review: dict, video: str, time: float) -> str:
+    """Use the accepted ranges, then the frames judged one by one, then the rule for all other frames."""
+    if in_range(review, video, time):
         return "correct"
-    return review["baseline"] if frame == baseline else "needs my check"
+    judged = {(name, at): result for name, at, result in review.get("frames", [])}
+    return judged.get((video, time), review.get("elsewhere", "needs my check"))
 
 
-def compare(before: dict, after: dict, reviews: dict, baseline: dict) -> list[dict]:
+def compare(before: dict, after: dict, reviews: dict) -> list[dict]:
     rows = []
     for query, old in before.items():
         new = after[query]
@@ -54,15 +60,14 @@ def compare(before: dict, after: dict, reviews: dict, baseline: dict) -> list[di
             frame = video, time
             return {"video_id": video, "time_s": time, "rank_before": old_rank[frame], "rank_after": new_rank[frame]}
 
-        first = tuple(baseline[query][0][:2])
         row = {
             "id": query,
-            "before": {**describe(*old[0][:2]), "verdict": verdict(reviews[query], tuple(old[0][:2]), first)},
-            "after": {**describe(*new[0][:2]), "verdict": verdict(reviews[query], tuple(new[0][:2]), first)},
+            "before": {**describe(*old[0][:2]), "verdict": verdict(reviews[query], *old[0][:2])},
+            "after": {**describe(*new[0][:2]), "verdict": verdict(reviews[query], *new[0][:2])},
             "top_five_before": [describe(video, time) for video, time, _ in old[:5]],
             "top_five_after": [describe(video, time) for video, time, _ in new[:5]],
         }
-        accepted = [frame for frame in old_rank if verdict(reviews[query], frame, None) == "correct"]
+        accepted = [frame for frame in old_rank if in_range(reviews[query], *frame)]
         if accepted:
             row["best_correct_frame_before"] = describe(*min(accepted, key=old_rank.get))
             row["best_correct_frame_after"] = describe(*min(accepted, key=new_rank.get))
@@ -77,7 +82,7 @@ def main() -> None:
     ranking.add_argument("--index", type=Path, required=True)
     ranking.add_argument("--queries", type=Path, required=True)
     comparison = commands.add_parser("compare")
-    for name in ("before", "after", "baseline", "review"):
+    for name in ("before", "after", "review"):
         comparison.add_argument(f"--{name}", type=Path, required=True)
     for command in (ranking, comparison):
         command.add_argument("--out", type=Path, required=True)
@@ -86,7 +91,7 @@ def main() -> None:
     if args.command == "rank":
         result = rank(args.index, args.queries)
     else:
-        result = compare(read(args.before), read(args.after), read(args.review), read(args.baseline))
+        result = compare(read(args.before), read(args.after), read(args.review))
         for row in result:
             old, new = row["before"], row["after"]
             print(
@@ -94,6 +99,8 @@ def main() -> None:
                 f"{new['video_id']} {new['time_s']:g} s ({new['verdict']})  "
                 f"old winner now {old['rank_after']}, new winner was {new['rank_before']}"
             )
+        for side in ("before", "after"):
+            print(side, dict(Counter(row[side]["verdict"] for row in result)))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 

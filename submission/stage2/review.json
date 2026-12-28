@@ -1,15 +1,15 @@
 {
-  "Q01": {"baseline": "correct", "ranges": [["V1", 0, 60]]},
-  "Q02": {"baseline": "correct", "ranges": [["V2", 13, 23]]},
-  "Q03": {"baseline": "correct", "ranges": []},
-  "Q04": {"baseline": "correct", "ranges": [["V1", 0, 60]]},
-  "Q05": {"baseline": "wrong", "ranges": [["V2", 39, 43], ["V2", 45, 60]]},
-  "Q06": {"baseline": "correct", "ranges": [["V1", 0, 60]]},
-  "Q07": {"baseline": "correct", "ranges": [["V2", 0, 60]]},
-  "Q08": {"baseline": "wrong", "ranges": []},
-  "Q09": {"baseline": "correct", "ranges": []},
-  "Q10": {"baseline": "correct", "ranges": []},
-  "Q11": {"baseline": "needs my check", "ranges": []},
-  "Q12": {"baseline": "wrong", "ranges": [["V3", 43, 46.5]]},
-  "Q13": {"baseline": "correct", "ranges": []}
+  "Q01": {"ranges": [["V1", 0, 60]]},
+  "Q02": {"ranges": [["V2", 13, 23]]},
+  "Q03": {"frames": [["V2", 35.5, "correct"], ["V2", 34, "correct"], ["V2", 32.5, "borderline"]]},
+  "Q04": {"ranges": [["V1", 0, 60]]},
+  "Q05": {"ranges": [["V2", 39, 43], ["V2", 45, 60]], "elsewhere": "wrong"},
+  "Q06": {"ranges": [["V1", 0, 60]]},
+  "Q07": {"ranges": [["V2", 0, 60]]},
+  "Q08": {"frames": [["V4", 11.5, "wrong"], ["V3", 25, "correct"], ["V3", 34, "correct"]]},
+  "Q09": {"frames": [["V4", 21, "correct"], ["V4", 5.5, "correct"], ["V4", 12, "correct"]]},
+  "Q10": {"frames": [["V3", 0, "correct"], ["V3", 44.5, "wrong"], ["V3", 36, "correct"]]},
+  "Q11": {"ranges": [["V4", 26.5, 35]], "elsewhere": "wrong"},
+  "Q12": {"ranges": [["V3", 43, 46.5]], "elsewhere": "wrong"},
+  "Q13": {"ranges": [["V4", 8, 10.5]], "elsewhere": "wrong"}
 }

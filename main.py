@@ -16,7 +16,7 @@ def positive_int(value: str) -> int:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Search a collection of MP4 videos with CLIP.")
+    parser = argparse.ArgumentParser(description="Search a collection of MP4 videos with a text query.")
     commands = parser.add_subparsers(dest="command", required=True)
 
     index = commands.add_parser("index", help="Sample videos and save a searchable index.")

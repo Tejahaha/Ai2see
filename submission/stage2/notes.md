@@ -6,9 +6,9 @@ I made two changes, one at a time: overlapping tiles, then the SigLIP2 model on 
 | --- | ---: | ---: | ---: |
 | Baseline | 8 of 13 | 0 | 5 |
 | Tiles, same model | 8 of 13 | 0 | 5 |
-| Tiles + SigLIP2 (current) | 9 of 13 | 1 | 3 |
+| Tiles + SigLIP2 (current) | 8 of 13 | 1 | 4 |
 
-**This is a small gain, not a large one, and Q12, the miss I investigated, is still wrong.** The current version gets one more query right than the baseline, with one borderline. Compared with the baseline, it takes 18.5 s longer to index the four minutes of video (43.2 s against 24.7 s), its index is about ten times larger (10.38 MB against 0.99 MB), and its weight file is 0.9 GB larger.
+**Accuracy is about level with the baseline, and Q12, the miss I investigated, is still wrong.** The current version fixes Q05 and Q08, breaks Q10 and leaves Q03 borderline. Compared with the baseline, it takes 18.5 s longer to index the four minutes of video (43.2 s against 24.7 s), its index is about ten times larger (10.38 MB against 0.99 MB), and its weight file is 0.9 GB larger.
 
 The next two sections were written after the frozen baseline run and before any code change.
 
@@ -71,7 +71,7 @@ I judged the frames by eye. For Q05, Q11, Q12 and Q13, any frame outside the mom
 | Q07 | V2 55.0, correct by luck | V2 58.0, correct by luck | V2 47.0, correct by luck |
 | Q08 | V4 11.5, wrong | V3 25.0, **correct** | V3 34.0, **correct** |
 | Q09 | V4 21.0, correct | V4 5.5, correct | V4 12.0, correct |
-| Q10 | V3 0.0, correct | V3 44.5, **wrong** | V3 36.0, correct (see below) |
+| Q10 | V3 0.0, correct | V3 44.5, **wrong** | V3 36.0, **wrong** |
 | Q11 | V1 4.0, wrong | V1 6.5, wrong | V1 0.5, wrong |
 | Q12 | V3 8.0, wrong | V3 35.0, wrong | V3 53.0, wrong |
 | Q13 | V4 58.0, wrong | V4 51.5, wrong | V4 39.0, wrong |
@@ -80,9 +80,9 @@ Ranks of the same frames before and after are in [tiles/comparison.json](tiles/c
 
 **Tiles alone made no net difference.** They fixed Q08 and broke Q10.
 
-**SigLIP2 stays.** My rule was to keep it only if it fixes more queries than it breaks. Compared with tiles alone, it fixes Q05 and Q10, and Q03 drops from correct to borderline. Compared with the baseline, it fixes Q05 and Q08, with the same drop on Q03.
+**SigLIP2 stays.** Compared with tiles alone, it fixes Q05, and Q03 drops from correct to borderline. Compared with the baseline, it fixes Q05 and Q08, breaks Q10, and Q03 drops to borderline. I kept it because it covers the whole frame, which the baseline does not, and because it ranks the right Q12 moment higher: 21st, against 91st for the baseline and 110th for tiles alone. A benefit on unseen videos is not proven.
 
-**Q10 is a close call.** I marked V3 at 36.0 s correct and V3 at 44.5 s wrong. The agent measured the person in red at the same place in both frames, x about 975 to 1008, to the right of the leftmost stack of chairs. If 36.0 s were also marked wrong, the current version would have 8 correct, the same as the baseline, plus the borderline Q03.
+**Q10 is wrong at both 36.0 s and 44.5 s.** The person in red stands behind the chairs, with chairs still to their left. "Left" is read from the camera's view for every query.
 
 ## Prediction against outcome
 
@@ -91,7 +91,7 @@ Ranks of the same frames before and after are in [tiles/comparison.json](tiles/c
 | Frames of him at the table rank higher | **Wrong for tiles.** The best confirmed frame fell from rank 91 to 110. With SigLIP2 it rose to 21. |
 | One of them may become the top result | No. SigLIP2 returns him at the table at 53.0 s, outside the confirmed 43.0 to 46.5 s. |
 | It may pick a moment when he is standing there | Close. SigLIP2 picks a moment when he is at the table but reaching toward the dustbin. |
-| Tiles may hurt Q10 | Yes, with tiles alone. |
+| Tiles may hurt Q10 | Yes, in both versions. |
 | About 42 s to index and 3,360 embeddings | 39.5 s and 3,360 embeddings |
 
 **My explanation was incomplete.** The crop does cut the table, and one tile now holds all of it. But the winning tile at 35.0 s shows the drinks table with **nobody in it** (score 0.319), and the same tile scores lower during the reach (0.294 at 43.5 s). The original model rewarded the table and bleachers and ignored the action.
@@ -114,11 +114,13 @@ Query times varied by about 1 ms between rounds, so those differences mean littl
 ## Known failures and limits
 
 - **Q12** is wrong in every version. At 53.0 s he reaches toward the dustbin, not the drinks. The footage test is marked as an expected failure.
+- **Q10** is wrong in both new versions. The baseline had it right at V3 0.0 s, where the person in red is left of all the chairs.
 - **Q11** is wrong in every version. The right moment is V4 from about 26.5 to 35 s, but all three versions return V1.
-- **Q13** is wrong in every version. The right moment is V4 from about 8 to 10.5 s, when the person gets up. The answers show them already standing.
+- **Q13** is wrong in every version. The right moment is V4 from about 9 to 10.5 s, when the person gets up. The answers show them already standing.
 - **Q03** is borderline. There are cars on both sides of the cyclist, but not close.
 - **Q05** is right, but not because the search understands order. It still scores each frame alone.
 - **Q07** is still luck. The hydrant is near x = 139, and the winning view is a center crop that starts at x = 420.
+- Every query returns `FOUND`, even if the evidence is not in any video.
 - I compared versions on the same 13 queries I report, with no separate test set.
 - Not tested: Python versions other than 3.13, systems other than Windows, and a fresh install with the GPU build of PyTorch.
 
@@ -138,10 +140,12 @@ The baseline is the tag `stage-1`, tiles alone are commit `f9f5ffb`, and SigLIP2
 
 **My checks:** the verdicts in the results table, given frame by frame or through the time ranges I confirmed, the Q12 miss and its 43.0 to 46.5 s range, and the evidence measurements.
 
-**A verdict I corrected:** I first marked the Q13 baseline answer, V4 at 58.0 s, correct. The agent's check of the footage showed that the person is already standing there and gets up much earlier. I looked again and changed it to wrong. The agent also found the Q11 moment in V4, which I then confirmed.
+**Verdicts I corrected:** I first marked the Q13 baseline answer, V4 at 58.0 s, correct. The agent's check of the footage showed that the person is already standing there and gets up much earlier. I looked again and changed it to wrong. The agent also found the Q11 moment in V4, which I then confirmed.
+
+I first marked Q10 at V3 36.0 s correct. The agent disagreed, and I changed it to wrong after looking at the enlarged frame.
 
 **The agent's checks:**
-- It compared all 13 current answers with the footage on its own. It agreed with my verdicts on 12 and would mark Q10 at 36.0 s wrong.
+- It compared all 13 current answers with the footage on its own. It agreed with my verdicts at the time on 12 and disagreed on Q10.
 - The two required commands ran exactly as written in a clean clone. Search ran with the videos removed, and the answers matched the committed file.
 - A fresh install worked: a new clone and virtual environment, only `requirements.txt`, and weights downloaded by the code. That gives the CPU build of PyTorch. Indexing took 89 s, a query took 34 ms, and all 13 answers were the same frames as the committed ones.
 - Renamed clips and new query IDs worked, and search on the CPU picked the same frames.

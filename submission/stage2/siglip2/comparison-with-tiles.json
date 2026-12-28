@@ -814,7 +814,7 @@
       "time_s": 36.0,
       "rank_before": 3,
       "rank_after": 1,
-      "verdict": "correct"
+      "verdict": "wrong"
     },
     "top_five_before": [
       {

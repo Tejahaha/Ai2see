@@ -2,6 +2,8 @@
 
 Search a collection of MP4 clips for the frame that best matches a natural-language query. The current Stage 2 version scores several overlapping views of each frame with [SigLIP2 ViT-B/32-256](https://huggingface.co/timm/ViT-B-32-SigLIP2-256/tree/cd1efb47643f2794413dd79ef24397c175032780), loaded through OpenCLIP. The Stage 1 baseline, OpenAI CLIP ViT-B/32 on one center crop, is frozen at the tag `stage-1`.
 
+On the 13 assessment queries, accuracy is about level with that baseline: 8 correct for each, plus one borderline answer for the current version. It fixes Q05 and Q08 and breaks Q10. Details are in the [Stage 2 notes](submission/stage2/notes.md).
+
 [Stage 1 reviewer notebook](stage1-review.ipynb) contains the complete Stage 1 code, recorded answers, contact sheet, and reproducible experiments in one file.
 
 ## Setup
@@ -26,7 +28,7 @@ python main.py contact-sheet --videos videos --answers answers.json --out contac
 
 The index samples at two frames per second by default and records the presentation timestamp of each selected frame relative to the start of the clip. Each frame is indexed as a center square plus overlapping square tiles, two thirds of the shorter side, that together cover the whole frame. A 1920 × 1080 frame gives seven views. Each view is resized to 256 × 256 pixels, and a frame scores as well as its best view. Search reads the saved embeddings once the model weights are cached, even if the source MP4s are unavailable. It returns one answer per input query in the same order.
 
-The score is the cosine similarity between the unit-normalized embeddings of the query and the frame's best view. Use it to rank candidate frames within one query. It is not a confidence percentage or a measure of how well different queries were answered. The search always returns the highest-scoring frame, even when nothing matches. Scores from Stage 1 and Stage 2 are on different scales and cannot be compared.
+The score is the cosine similarity between the unit-normalized embeddings of the query and the frame's best view. Use it to rank candidate frames within one query. It is not a confidence percentage or a measure of how well different queries were answered. The search always returns the highest-scoring frame with the status `FOUND`, even when the evidence is not in any video. Scores from Stage 1 and Stage 2 are on different scales and cannot be compared.
 
 Both required commands print metrics and accept `--metrics PATH` to save them. Use `index --sample-hz 4` for a denser index or `search --top-matches PATH` to capture diagnostics for the top five matches per query. The contact-sheet command reads the local clips to render the exact selected timestamps.
 

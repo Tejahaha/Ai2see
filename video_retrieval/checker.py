@@ -10,13 +10,13 @@ from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
 REPO = "Qwen/Qwen3-VL-2B-Instruct"
 REVISION = "89644892e4d85e24eaac8bacfd4f463576704203"
 CACHE = Path(__file__).resolve().parents[1] / "artifacts" / "models" / "Qwen3-VL-2B-Instruct"
-# The wording and the threshold belong together. Both were chosen on the Stage 3 calibration queries only.
+# The wording, the images and the threshold belong together. They were chosen on the Stage 3 calibration queries only.
 QUESTION = (
     "The first image is a video frame. The second image is a closer crop of the same frame.\n"
     "Request: {request}\n"
     "Is every object, color, action and place in this request clearly visible? Answer yes or no."
 )
-MIN_YES = 0.8982
+MIN_YES = 0.8797
 GPU_BYTES = 6e9
 
 

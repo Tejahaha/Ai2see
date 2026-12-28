@@ -16,15 +16,16 @@ from .frames import sampled_frames, stored_jpeg, video_paths, view_boxes
 
 
 INDEX_FILE = "frames.npz"
-INDEX_VERSION = 3
+INDEX_VERSION = 4
 CHECKED_FRAMES = 3
+WHOLE_FRAME_SIDE = 1280
 
 
 @dataclass
 class FrameIndex:
     """One row per view. The views of a frame are adjacent and share its video ID and time.
 
-    `jpegs` holds one shrunken image per frame, back to back, and `jpeg_ends` says where each one ends.
+    `jpegs` holds one image per frame, back to back, and `jpeg_ends` says where each one ends.
     `sizes` holds the original width and height of each frame.
     """
 
@@ -97,12 +98,14 @@ class FrameIndex:
         return np.flatnonzero(np.concatenate(([True], changed)))
 
     def frame_and_view(self, frame: int, view: int) -> tuple[Image.Image, Image.Image]:
-        """Return a stored frame and the part of it that one of its views covers."""
+        """Return a shrunken frame and, in full detail, the part of it that one of its views covers."""
         start = self.jpeg_ends[frame - 1] if frame else 0
         image = Image.open(BytesIO(self.jpegs[start:self.jpeg_ends[frame]].tobytes())).convert("RGB")
         width, height = map(int, self.sizes[frame])
         box = view_boxes(width, height)[view]
-        return image, image.crop(tuple(round(edge * image.width / width) for edge in box))
+        close_up = image.crop(tuple(round(edge * image.width / width) for edge in box))
+        image.thumbnail((WHOLE_FRAME_SIDE, WHOLE_FRAME_SIDE))
+        return image, close_up
 
     def best_frames(self, query: np.ndarray) -> list[tuple[int, int, dict]]:
         """Return the five best frames, best first: the frame, its best view and the match to report."""
@@ -207,14 +210,25 @@ def search_index(
 
     show_progress(f"Ranked the frames for {len(queries)} queries. Loading the checker.")
     start = perf_counter()
-    checker = Checker(device)
+    try:
+        checker = Checker(device)
+    except Exception as exc:  # Download, file and memory errors have no common base class.
+        checker = None
+        warning = (
+            f"WARNING: the checker could not be loaded ({type(exc).__name__}: {str(exc).strip().split(chr(10))[0]}). "
+            "Every answer is the top-ranked frame, unchecked, and nothing is NOT_FOUND."
+        )
+        show_progress(warning)
     setup_seconds = perf_counter() - start
-    show_progress(f"Checking up to {CHECKED_FRAMES} frames per query on the {'GPU' if checker.device == 'cuda' else 'CPU'}.")
+    if checker:
+        show_progress(f"Checking up to {CHECKED_FRAMES} frames per query on the {'GPU' if checker.device == 'cuda' else 'CPU'}.")
     answers, timings, top_matches, checked = [], [], [], 0
     for place, (query, best) in enumerate(zip(queries, ranked), start=1):
         start = perf_counter()
         answer, chances = {"id": query["id"], "status": "NOT_FOUND"}, []
-        for frame, view, match in best[:CHECKED_FRAMES]:
+        if checker is None:
+            answer = {"id": query["id"], "status": "FOUND", **best[0][2]}
+        for frame, view, match in best[:CHECKED_FRAMES] if checker else []:
             chances.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
             if chances[-1] >= MIN_YES:
                 answer = {"id": query["id"], "status": "FOUND", **match}
@@ -229,11 +243,13 @@ def search_index(
                 match["chance_of_yes"] = chance
             top_matches.append({"id": query["id"], "matches": matches})
 
+    if checker is None:
+        show_progress(warning)  # Again, because the lines above may have hidden it.
     metrics = {
         "device": ranking_device,
         "device_name": device_name,
-        "checker_device": checker.device,
-        "checker_peak_gpu_gb": checker.peak_gpu_gb,
+        "checker_device": checker.device if checker else None,
+        "checker_peak_gpu_gb": checker.peak_gpu_gb if checker else None,
         "queries": len(queries),
         "frames_checked": checked,
         "checker_setup_seconds": setup_seconds,

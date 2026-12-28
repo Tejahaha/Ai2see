@@ -10,7 +10,7 @@ from PIL import Image
 
 TILE_SCALE = 2 / 3
 MIN_OVERLAP = 0.15
-STORED_SIDE = 1280
+STORED_SIDE = 1920
 
 
 def view_boxes(width: int, height: int) -> list[tuple[int, int, int, int]]:
@@ -28,7 +28,7 @@ def view_boxes(width: int, height: int) -> list[tuple[int, int, int, int]]:
 
 
 def stored_jpeg(image: Image.Image) -> bytes:
-    """Shrink a frame for the index, so that search can look at it without the video."""
+    """Return a frame for the index, shrunk if it is very large, so that search can look at it without the video."""
     small = image.copy()
     small.thumbnail((STORED_SIDE, STORED_SIDE))
     buffer = BytesIO()

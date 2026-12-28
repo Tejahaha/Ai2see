@@ -1,6 +1,6 @@
 """Choose the checker's threshold on the calibration queries, then compare three systems.
 
-`calibrate` scores the frames that the search would check, with the search's own code and stored images.
+`calibrate` belongs to the first round. Run it at commit 7f08c30. It scores the frames that the search would check, with the search's own code and stored images.
 The rule is the one from the trial, fixed before scoring: the threshold may lose at most one genuine match
 and then rejects as many false requests as possible. Fewer lost matches break a tie, and it lies midway
 between two neighboring scores. Go only if at least 9 of 14 false requests are rejected and at most 1

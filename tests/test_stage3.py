@@ -81,9 +81,20 @@ class NotFoundTest(unittest.TestCase):
         self.assertEqual(metrics["frames_checked"], 6)
         self.assertEqual(["chance_of_yes" in match for match in top_matches[0]["matches"]], [True] * 3 + [False])
 
-    def test_the_index_returns_a_small_copy_of_the_right_frame_and_view(self):
+    def test_without_the_checker_the_top_frame_is_returned_with_a_warning(self):
+        queries, stderr = [{"id": "X0", "text": "purple"}], StringIO()
+        with (
+            patch.object(retrieval, "ClipEncoder", StandInEncoder),
+            patch.object(retrieval, "Checker", side_effect=OSError("no network")), redirect_stderr(stderr),
+        ):
+            [answer], metrics, _ = retrieval.search_index(self.folder, queries, "cpu", False)
+        self.assertEqual((answer["status"], answer["video_id"], answer["time_s"]), ("FOUND", "B", 1.5))
+        self.assertEqual((metrics["checker_device"], metrics["frames_checked"]), (None, 0))
+        self.assertIn("WARNING: the checker could not be loaded (OSError: no network)", stderr.getvalue())
+
+    def test_the_index_returns_the_right_frame_and_a_sharp_view(self):
         frame, view = retrieval.FrameIndex.load(self.folder).frame_and_view(1, 0)
-        self.assertEqual((frame.size, view.size), ((1280, 720), (720, 720)))
+        self.assertEqual((frame.size, view.size), ((1280, 720), (1080, 1080)))
         red, green, blue = frame.getpixel((640, 360))
         self.assertTrue(green > 200 and red < 20 and blue < 20)
 

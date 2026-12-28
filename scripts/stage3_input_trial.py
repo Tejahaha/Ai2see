@@ -13,7 +13,7 @@ Fixed before scoring:
   more calibration requests right.
 - If the winner's average does not beat the current version, a at 0.8982, nothing changes.
 
-The question is the same for all inputs. For c, its first line says that there are two closer crops.
+Run it at commit 238cb06, before b was built in. The question is the same for all inputs. For c, its first line says that there are two closer crops.
 """
 
 from argparse import ArgumentParser

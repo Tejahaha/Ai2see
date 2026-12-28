@@ -62,23 +62,52 @@ class EvidenceReader:
         image = self.index.frame_image(frame)
         return np.asarray(image.resize((384, 216)).convert("L"))
 
+    def _moving(self, timeline: Timeline, video: str, frame: int) -> list[tuple[int, int, int, int]]:
+        """Return x, y, width and height of regions that differ from the static background, at 384x216."""
+        background = self.backgrounds.get(video)
+        if background is None:
+            frames = timeline.by_video[video]
+            samples = np.linspace(0, len(frames) - 1, min(16, len(frames)), dtype=int)
+            background = np.median([self._small(int(frames[i])) for i in samples], axis=0).astype(np.uint8)
+            self.backgrounds[video] = background
+        diff = cv2.absdiff(self._small(frame), background)
+        mask = cv2.morphologyEx((diff > 27).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), dtype=np.uint8))
+        _, _, stats, _ = cv2.connectedComponentsWithStats(mask)
+        return [tuple(map(int, row[:4])) for row in stats[1:] if 12 <= row[4] <= 14000 and row[2] >= 3 and row[3] >= 4]
+
+    def same_place_path(
+        self, timeline: Timeline, video: str, start: int, end: int,
+        first: tuple[int, int, int, int], last: tuple[int, int, int, int],
+    ) -> bool:
+        """Follow a region from one frame to another. True if it ends on the second box without being lost.
+
+        The boxes hold left, top, right and bottom in thousandths of the image.
+        """
+        def scaled(box: tuple[int, int, int, int]) -> tuple[float, ...]:
+            return tuple(edge * side / 1000 for edge, side in zip(box, (384, 216, 384, 216)))
+
+        def area(box: tuple[float, ...]) -> float:
+            return max(0.0, box[2] - box[0]) * max(0.0, box[3] - box[1])
+
+        def shared(a: tuple[float, ...], b: tuple[float, ...]) -> float:
+            return area((max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])))
+
+        here, goal = scaled(first), scaled(last)
+        for frame in range(start, end + (1 if end >= start else -1), 1 if end >= start else -1):
+            regions = [(x, y, x + w, y + h) for x, y, w, h in self._moving(timeline, video, frame)]
+            near = [box for box in regions if shared(box, here) >= 0.3 * min(area(box), area(here))
+                    and 0.3 < area(box) / area(here) < 3.2]
+            if not near:
+                return False
+            here = max(near, key=lambda box: shared(box, here) / (area(box) + area(here) - shared(box, here)))
+        return shared(here, goal) >= 0.5 * min(area(here), area(goal))
+
     def tracks(self, timeline: Timeline, moment: Moment, frames: tuple[int, ...], direction: str) -> list[Track]:
         """Estimate positions of moving regions against a static background, then link neighbors in time."""
-        video_frames = timeline.by_video[moment.video_id]
-        background = self.backgrounds.get(moment.video_id)
-        if background is None:
-            samples = np.linspace(0, len(video_frames) - 1, min(16, len(video_frames)), dtype=int)
-            background = np.median([self._small(int(video_frames[i])) for i in samples], axis=0).astype(np.uint8)
-            self.backgrounds[moment.video_id] = background
-
-        observations = []
-        for frame in frames:
-            diff = cv2.absdiff(self._small(frame), background)
-            mask = (diff > 27).astype(np.uint8)
-            mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), dtype=np.uint8))
-            _, _, stats, _ = cv2.connectedComponentsWithStats(mask)
-            boxes = [tuple(map(int, row[:4])) for row in stats[1:] if 12 <= row[4] <= 14000 and row[2] >= 3 and row[3] >= 4]
-            observations.append(sorted(boxes, key=lambda box: -box[2] * box[3])[:16])
+        observations = [
+            sorted(self._moving(timeline, moment.video_id, frame), key=lambda box: -box[2] * box[3])[:16]
+            for frame in frames
+        ]
 
         axis = 0 if direction in ("left", "right") else 1
         sign = -1 if direction in ("left", "up") else 1

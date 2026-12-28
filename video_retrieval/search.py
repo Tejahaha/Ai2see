@@ -5,6 +5,7 @@ from time import perf_counter
 import numpy as np
 import torch
 
+from .appearance import find_across_frames
 from .clip import ClipEncoder, FrameEncoder
 from .evidence import EvidenceReader
 from .profiles import STAGE4, SearchProfile
@@ -104,10 +105,13 @@ class SearchEngine:
         reuse = self.profile.improvement == "reuse"
         return self._on_checker(lambda checker: checker.score(checks, telemetry, reuse=reuse), telemetry, diagnostic)
 
-    def _locate(self, what: str, frame: int, telemetry: Telemetry, diagnostic: dict) -> Box | None:
+    def _locate(
+        self, what: str, frame: int, telemetry: Telemetry, diagnostic: dict, side: int | None = None,
+    ) -> Box | None:
+        side = side or self.profile.motion_side
         with telemetry.step("locate_objects"):
             image = self.index.frame_image(frame)
-            image.thumbnail((self.profile.motion_side, self.profile.motion_side))
+            image.thumbnail((side, side))
             return self._on_checker(lambda checker: checker.locate(what, image), telemetry, diagnostic)
 
     def _on_checker[T](self, work: Callable[[Verifier], T], telemetry: Telemetry, diagnostic: dict) -> T:
@@ -188,6 +192,14 @@ class SearchEngine:
                     first_threshold=self.profile.first_threshold, second_threshold=self.profile.second_threshold,
                     side=self.profile.full_side, settle=settle, first=CHECKED_MOMENTS,
                 )
+                if selected is None and self.profile.temporal and relation is None:
+                    with telemetry.step("appearance_across_frames"):
+                        selected = find_across_frames(
+                            request.main, [(max(chances), moment) for chances, moment in zip(ordinary.chances, ranked)],
+                            self.timeline, self.reader, self.profile, lambda text: self._rank(text, telemetry), score,
+                            lambda what, frame: self._locate(what, frame, telemetry, diagnostic, self.profile.full_side),
+                            diagnostic.setdefault("across_frames", []),
+                        )
         except Exception as exc:
             diagnostic["checker_error"] = f"{type(exc).__name__}: {exc}"
             if ordinary.best_passing is not None:

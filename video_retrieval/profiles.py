@@ -16,6 +16,7 @@ class SearchProfile:
     motion_threshold: float = 0.86
     absence_threshold: float = 0.5  # Not visible: the checker answers no. Presence keeps its higher bar.
     pair_checks: int = 3  # Likely frames to compare with a confirmed condition.
+    appearance_reach_s: float = 15  # How far from the action to look for the clothing.
     extra_moments: int = 0  # From the frame model, checked only when the first five fail.
     front_share: float = 0.5  # Part of the narrower box that must overlap for "in front of".
     front_reach_s: float = 3

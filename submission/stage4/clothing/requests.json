@@ -1,0 +1,12 @@
+[
+  {"id": "W01", "text": "Find a man in a gray sweatshirt bending over a bag on the floor.", "kind": "wrong person", "ranges": []},
+  {"id": "W02", "text": "Find a woman in a blue shirt bending over a bag on the floor.", "kind": "wrong person", "ranges": []},
+  {"id": "W03", "text": "Find a person in a plaid coat sitting behind the snack table.", "kind": "wrong person", "ranges": []},
+  {"id": "W04", "text": "Find someone in red reaching toward the drinks on the table next to the gym bleachers.", "kind": "wrong person", "ranges": []},
+  {"id": "W05", "text": "Find a person in a white shirt reaching toward the drink dispensers in the gym.", "kind": "wrong person", "ranges": []},
+  {"id": "W06", "text": "Find a person in a red hat standing at the ATM in the waiting room.", "kind": "wrong person", "ranges": []},
+  {"id": "W07", "text": "Find a person in a gray hooded sweatshirt sitting on the pink bench.", "kind": "wrong person", "ranges": []},
+  {"id": "W08", "text": "Find a person in a gray hooded sweatshirt sitting on a black bench beside a tan bag.", "kind": "true", "ranges": [["V1", 0, 60]]},
+  {"id": "W09", "text": "Find a woman in a blue shirt standing behind the snack table.", "kind": "true", "ranges": [["V4", 10.5, 60]]},
+  {"id": "W10", "text": "Find a person in tan pants standing by the window in the waiting room.", "kind": "true", "ranges": [["V1", 14, 60]]}
+]

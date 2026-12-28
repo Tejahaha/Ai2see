@@ -12,6 +12,7 @@ import torch
 from PIL import Image, ImageDraw
 
 from video_retrieval import indexing, search
+from video_retrieval.appearance import find_across_frames, split_looks
 from video_retrieval.clip import FRAME_EMBEDDING_SIZE
 from video_retrieval.evidence import Evidence, EvidenceReader
 from video_retrieval.frames import end_squares
@@ -270,6 +271,55 @@ class PositionTest(TestCase):
         self.assertEqual(finder.frames_left, 5)
         finder.visible = lambda *_: 0.1
         self.assertIsNone(finder.settle(InFront("the van", "the gate"), Moment(1, (0,), "clip", 0.5, 0.2), []))
+
+
+class AppearanceTest(TestCase):
+    def test_clothing_is_split_from_the_action(self):
+        self.assertEqual(split_looks("Find a man in a red cap lifting a box."), None)  # No known action.
+        self.assertEqual(split_looks("Find a man in a red cap walking to a gate."),
+                         ("a man in a red cap", "a man walking to a gate"))
+        self.assertIsNone(split_looks("Find a man walking to a gate in the rain."))
+        self.assertIsNone(split_looks("Find a red cap on a shelf."))
+
+    def test_a_region_is_followed_only_while_it_stays_connected(self):
+        def scene(left):
+            image = Image.new("RGB", (384, 216), "white")
+            if left is not None:
+                ImageDraw.Draw(image).rectangle((left, 80, left + 20, 130), fill="black")
+            return image
+
+        lefts = [None] * 12 + [40, 48, 56, 64, None, 200]
+        index = SimpleNamespace(frame_image=lambda frame: scene(lefts[frame]))
+        timeline = SimpleNamespace(by_video={"clip": np.arange(len(lefts))})
+        box = lambda left: (round(left / 0.384), 370, round((left + 20) / 0.384), 602)
+        follow = lambda start, end, a, b: EvidenceReader(index).same_place_path(timeline, "clip", start, end, box(a), box(b))
+        self.assertTrue(follow(12, 15, 40, 64))
+        self.assertTrue(follow(15, 12, 64, 40))
+        self.assertFalse(follow(12, 15, 40, 200))  # Ends on someone else.
+        self.assertFalse(follow(12, 17, 40, 200))  # Out of view in between.
+
+    def test_the_action_frame_is_returned_only_for_the_same_person(self):
+        moments = [Moment(frame, (0,), "clip", float(frame), 0.3) for frame in (4, 6, 9)]
+        near, far = Moment(8, (0,), "clip", 8.0, 0.3), Moment(40, (0,), "clip", 40.0, 0.4)
+        chances = {("walking", 4): 0.91, ("walking", 6): 0.98, ("red cap", 8): 0.95}
+        seen = []
+
+        def score(checks):
+            what = "walking" if "walking" in checks[0].question else "red cap"
+            seen.append((what, checks[0].evidence.frame_key[0]))
+            return [chances.get(seen[-1], 0.1)]
+
+        for same, expected in ((True, moments[1]), (False, None)):
+            seen.clear()
+            reader = Mock(**{"same_place_path.return_value": same})
+            reader.pair = lambda frame, view, side: Evidence((None, None), (frame, side))
+            found = find_across_frames(
+                "Find a man in a red cap walking to a gate.", [(0.7, moments[0]), (0.6, moments[1]), (0.2, moments[2])],
+                SimpleNamespace(times=range(50)), reader, STAGE4, lambda _: Mock(**{"peaks.return_value": [far, near]}),
+                score, lambda what, frame: (0, 0, 10, 10), [])
+            self.assertEqual(found, expected)
+            self.assertNotIn(("walking", 9), seen)  # Unlikely for the whole request.
+            self.assertNotIn(("red cap", 40), seen)  # Too far from the action.
 
 
 class IndexTest(TestCase):

@@ -217,7 +217,7 @@ class TemporalVerifier:
     ) -> Moment | None:
         """Show a candidate next to the confirmed condition, for a change that one frame alone does not show.
 
-        "Upright again" is clearer beside the frame where the same person bends down.
+        A person who has got up is easier to judge beside the frame where the same person kneels.
         """
         if len(request.conditions) != 1 or not request.conditions[0].same_subject or request.conditions[0].gone:
             return None

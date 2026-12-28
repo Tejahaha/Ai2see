@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D01",
+    "kind": "true",
+    "text": "Show a white coach with a dark stripe crossing the driveway before a bicycle passes the parked cars.",
+    "ranges": [
+      [
+        "V2",
+        13,
+        23
+      ]
+    ]
+  },
+  {
+    "id": "D02",
+    "kind": "reversed",
+    "text": "Show a white coach with a dark stripe crossing the driveway after a bicycle passes the parked cars.",
+    "ranges": []
+  },
+  {
+    "id": "D03",
+    "kind": "missing",
+    "text": "Show a white coach with a dark stripe crossing the driveway after a blue fire truck passes the parked cars.",
+    "ranges": []
+  },
+  {
+    "id": "D04",
+    "kind": "true",
+    "text": "Show the customer bent down over a bag beside the folding table before the man in gray walks away down the hallway.",
+    "ranges": [
+      [
+        "V4",
+        26,
+        35
+      ]
+    ]
+  },
+  {
+    "id": "D05",
+    "kind": "reversed",
+    "text": "Show the customer bent down over a bag beside the folding table after the man in gray walks away down the hallway.",
+    "ranges": []
+  },
+  {
+    "id": "D06",
+    "kind": "missing",
+    "text": "Show the customer bent down over a bag beside the folding table before someone wearing an orange helmet enters the hallway.",
+    "ranges": []
+  }
+]

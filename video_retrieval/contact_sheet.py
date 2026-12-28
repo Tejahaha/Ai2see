@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from .frames import timed_frames, video_paths
+from .frames import VIDEO_FORMATS, timed_frames, video_paths
 
 
 TILE_WIDTH = 480
@@ -18,7 +18,7 @@ def render_contact_sheet(videos: Path, answer_file: Path, output: Path) -> None:
     if not answers:
         raise ValueError("the contact sheet requires at least one answer")
 
-    paths = {path.stem: path for path in video_paths(videos)}
+    paths = {path.stem: path for path in video_paths(videos, VIDEO_FORMATS)}
     requests = defaultdict(lambda: defaultdict(list))
     for position, answer in enumerate(answers):
         if answer["status"] == "FOUND":

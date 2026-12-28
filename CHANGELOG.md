@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 4
+
+- Added a default Stage 4 profile with event-order search and a `--profile stage3` compatibility path.
+- Split search into typed request, ranking, evidence and verification boundaries with per-query diagnostics, timing and memory.
+- Added complete-video decoding checks, additional container formats and optional reuse of compatible index intermediates.
+- Added serial CUDA-to-CPU retry for memory failures and preserved verified answers when the checker fails partway through a request.
+- Added public benchmark and development screening runners, a five-table report generator and a private review workflow.
+
 ## Stage 3
 
 - Search asks a small vision model, Qwen3-VL-2B, whether each of the top five moments shows the request. Moments of one video are at least 2 s apart. It returns the moment with the highest score if that is 0.8940 or more. If none is, it checks two more close-ups of each moment and needs 0.9402. Otherwise it returns `NOT_FOUND`.

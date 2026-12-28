@@ -1,0 +1,254 @@
+from contextlib import redirect_stderr
+from dataclasses import replace
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest import TestCase
+from unittest.mock import Mock, patch
+
+import numpy as np
+import torch
+from PIL import Image, ImageDraw
+
+from video_retrieval import indexing, search
+from video_retrieval.evidence import Evidence, EvidenceReader
+from video_retrieval.profiles import STAGE4
+from video_retrieval.ranking import Interval, Moment, Proposal, Timeline
+from video_retrieval.requests import Condition, Request, parse_request
+from video_retrieval.retrieval import EMBEDDING_SIZE, FrameIndex
+from video_retrieval.telemetry import Telemetry
+from video_retrieval.temporal import Confirmed, TemporalState, TemporalVerifier, compare_intervals
+
+
+class RequestTest(TestCase):
+    def test_a_simple_spatial_relation_uses_ordinary_search(self):
+        request = parse_request("Show the walker to the left of the parked truck.")
+        self.assertFalse(request.conditions)
+        self.assertIsNone(request.direction)
+
+    def test_temporal_parse_supplies_an_omitted_subject_and_location(self):
+        request = parse_request("After crouching by a box, show the worker upright at the loading bay.")
+        self.assertFalse(request.motion)
+        self.assertEqual(request.conditions[0].text, "the worker crouching by a box at the loading bay")
+        self.assertEqual(request.conditions[0].order, "after")
+        self.assertTrue(request.conditions[0].same_subject)
+
+    def test_reference_and_multiple_conditions(self):
+        request = parse_request("Show a person walking right toward the bench after someone has arrived there.")
+        self.assertEqual(request.conditions[0].text, "someone is at the bench")
+        self.assertTrue(request.conditions[0].onset)
+        self.assertEqual(request.direction, "right")
+        request = parse_request("Show a person walking across the yard after the van and the stroller are gone, before the gate closes.")
+        self.assertEqual([(c.text, c.order, c.gone) for c in request.conditions], [
+            ("the van", "after", True), ("the stroller", "after", True), ("the gate closes", "before", False),
+        ])
+
+    def test_fronted_order_preserves_a_list_and_a_spatial_passage(self):
+        request = parse_request("Right after a fork, a mug, and a cup are gone, show the worker walking down the hallway.")
+        self.assertEqual([condition.text for condition in request.conditions], ["a fork", "a mug", "a cup"])
+        self.assertTrue(request.motion)
+        self.assertIsNone(request.direction)
+        request = parse_request("Show the courier jogging right just before the door opens.")
+        self.assertEqual(request.direction, "right")
+        self.assertEqual(request.conditions[0].order, "before")
+
+    def test_object_conjunction_and_location_reference_are_preserved(self):
+        request = parse_request("Show the courier at the desk after the guest picks up a hat and a coat.")
+        self.assertEqual([condition.text for condition in request.conditions], ["the guest picks up a hat and a coat"])
+        request = parse_request("Show the courier at the desk after someone walks from there.")
+        self.assertEqual(request.conditions[0].text, "someone walks from the desk")
+        request = parse_request("Show the courier at the desk after there is a flash.")
+        self.assertEqual(request.conditions[0].text, "there is a flash")
+
+    def test_motion_windows_include_edge_frames_and_avoid_crossing_gaps(self):
+        times = np.array([0, 0.5, 1, 10, 10.5, 11, 20])
+        index = SimpleNamespace(
+            times=times, video_ids=np.repeat("A", len(times)), sample_hz=2, frame_rows=lambda: np.arange(len(times)),
+        )
+        timeline = Timeline(index)
+        self.assertEqual(timeline.nearby(Moment(0, (0,), "A", 0, 0.4)), (0, 1, 2))
+        self.assertEqual(timeline.nearby(Moment(3, (0,), "A", 10, 0.4)), (3, 4, 5))
+        self.assertEqual(timeline.nearby(Moment(6, (0,), "A", 20, 0.4)), ())
+
+    def test_intervals_must_be_ordered_and_in_the_same_video(self):
+        early, late = Interval("A", 1, 2), Interval("A", 3, 4)
+        self.assertEqual(compare_intervals(late, early, "after"), "order correct")
+        self.assertEqual(compare_intervals(early, late, "after"), "order wrong")
+        self.assertEqual(compare_intervals(early, Interval("A", 2, 3), "before"), "condition not found")
+        self.assertEqual(compare_intervals(early, Interval("B", 3, 4), "before"), "condition not found")
+
+    def test_temporal_match_returns_main_time_and_rejects_reverse_order(self):
+        main = Moment(5, (0,), "A", 5.0, 0.4)
+        witness = Moment(2, (0,), "A", 2.0, 0.3)
+        reader = Mock()
+        ranking = Mock(**{"propose.return_value": [Proposal(witness, Interval("A", 1.5, 2.5))]})
+        verifier = TemporalVerifier(Mock(), reader, STAGE4, lambda text: ranking, lambda checks: [0.99], Telemetry(False))
+        forward, reverse = TemporalState(), TemporalState()
+        self.assertEqual(verifier.verify(parse_request("Show the van after a cyclist appears."), [main], forward), main)
+        self.assertEqual(forward.result, "order correct")
+        ranking.propose.assert_called_once_with("A", STAGE4.condition_probes)
+        future = replace(witness, frame=8, time_s=8.0)
+        ranking.propose.return_value = [Proposal(future, Interval("A", 7.5, 8.5))]
+        self.assertIsNone(verifier.verify(parse_request("Show the van after a cyclist appears."), [main], reverse))
+        self.assertEqual(reverse.result, "order wrong")
+
+    def test_reversed_same_subject_needs_identity_and_uses_image_order(self):
+        main = Confirmed(Moment(2, (0,), "A", 2.0, 0.4), Interval("A", 2.0, 2.0))
+        hit = Confirmed(Moment(8, (0,), "A", 8.0, 0.3), Interval("A", 8.0, 8.0))
+        condition = Condition("the cyclist kneeling", "after", same_subject=True)
+        request = Request("show the cyclist upright", (condition,))
+        reader = Mock()
+        reader.pair.return_value = Evidence((Image.new("RGB", (8, 8)),) * 2)
+        scorer = Mock(side_effect=[[0.03], [0.99]])
+        verifier = TemporalVerifier(Mock(), reader, STAGE4, Mock(), scorer, Telemetry(False))
+        self.assertEqual(verifier._compare(request, main, condition, [hit], TemporalState()), "condition not found")
+        self.assertEqual(verifier._compare(request, main, condition, [hit], TemporalState()), "order wrong")
+        prompt = scorer.call_args.args[0][0].question
+        self.assertIn("First image: show the cyclist upright. Second image: the cyclist kneeling.", prompt)
+
+    def test_disappearance_is_not_equivalent_to_a_later_sighting(self):
+        main = Confirmed(Moment(2, (0,), "A", 2.0, 0.4), Interval("A", 2.0, 2.0))
+        hit = Confirmed(Moment(3, (0,), "A", 3.0, 0.3), Interval("A", 3.0, 3.0))
+        condition = Condition("a truck", "before", gone=True)
+        request = Request("show a courier walking", (condition,))
+        timeline = SimpleNamespace(by_video={"A": np.arange(5)}, times=np.arange(5.0))
+        verifier = TemporalVerifier(timeline, Mock(), STAGE4, Mock(), Mock(side_effect=[[0.99], [0.03]]), Telemetry(False))
+        self.assertEqual(verifier._compare(request, main, condition, [hit], TemporalState()), "condition not found")
+        state = TemporalState()
+        self.assertEqual(verifier._compare(request, main, condition, [hit], state), "order correct")
+        self.assertEqual(state.conditions[0]["checked_absence_at"], 4.0)
+
+    def test_definite_departure_chooses_anchor_before_comparing_order(self):
+        main = Confirmed(Moment(10, (0,), "A", 10.0, 0.9), Interval("A", 10.0, 10.0))
+        earlier = Confirmed(Moment(5, (0,), "A", 5.0, 0.4), Interval("A", 4.5, 5.5), proposal_rank=2)
+        later = Confirmed(Moment(15, (0,), "A", 15.0, 0.6), Interval("A", 14.5, 15.5), proposal_rank=1)
+        verifier = TemporalVerifier(Mock(), Mock(), STAGE4, Mock(), Mock(), Telemetry(False))
+        state = TemporalState()
+        request = parse_request("Show the cashier holding the door after the guard walks away.")
+        self.assertEqual(verifier._compare(request, main, request.conditions[0], [earlier, later], state), "order wrong")
+        self.assertEqual(state.conditions[-1]["departure_anchor"]["time_s"], 15.0)
+        self.assertEqual(state.conditions[-1]["departure_anchor"]["proposal_rank"], 1)
+        request = parse_request("Show the cashier holding the door before the guard walks away.")
+        self.assertEqual(verifier._compare(request, main, request.conditions[0], [earlier, later], state), "order correct")
+        request = parse_request("Show the cashier holding the door after a guard walks away.")
+        self.assertEqual(verifier._compare(request, main, request.conditions[0], [earlier, later], state), "order correct")
+
+    def test_direction_uses_positions_over_three_frames(self):
+        def picture(frame):
+            image = Image.new("RGB", (384, 216), "gray")
+            if frame in (4, 5, 6):
+                x = 100 - (frame - 4) * 10
+                ImageDraw.Draw(image).rectangle((x, 100, x + 12, 128), fill="black")
+            return image
+
+        reader = EvidenceReader(SimpleNamespace(frame_image=picture))
+        timeline = SimpleNamespace(by_video={"A": np.arange(16)})
+        moment = Moment(5, (0,), "A", 2.5, 0.2)
+        left = reader.tracks(timeline, moment, (4, 5, 6), "left")
+        self.assertTrue(left)
+        positions = [x for x, _ in left[0].positions]
+        self.assertEqual(positions, sorted(positions, reverse=True))
+        self.assertEqual(reader.tracks(timeline, moment, (4, 5, 6), "right"), [])
+
+
+class IndexTest(TestCase):
+    def test_truncated_video_does_not_contribute_earlier_frames(self):
+        class Encoder:
+            device = device_name = "cpu"
+
+            def __init__(self, device):
+                pass
+
+            def encode_images(self, images):
+                return np.zeros((len(images), EMBEDDING_SIZE), dtype=np.float32)
+
+        def decode(path, rate, *, strict):
+            yield 0.0, Image.new("RGB", (24, 18))
+            if path.suffix == ".avi":
+                raise ValueError("truncated after first frame")
+            yield 0.5, Image.new("RGB", (24, 18))
+
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "bad.avi").touch()
+            (root / "good clip #1.MKV").touch()
+            with (
+                patch.object(indexing, "ClipEncoder", Encoder),
+                patch.object(indexing, "sampled_frames", decode),
+                redirect_stderr(StringIO()),
+            ):
+                first = indexing.build_index(root, root / "idx", 2, 4, "cpu", root / "intermediate")
+                second = indexing.build_index(root, root / "idx", 2, 4, "cpu", root / "intermediate")
+                (root / "good clip #1.MKV").write_bytes(b"updated")
+                third = indexing.build_index(root, root / "idx", 2, 4, "cpu", root / "intermediate")
+            self.assertEqual(first["frames_indexed"], 2)
+            self.assertEqual(first["videos_skipped"][0]["video_id"], "bad")
+            self.assertEqual(second["cache_hits"], 1)
+            self.assertEqual(third["cache_hits"], 0)
+            timeline = Timeline(FrameIndex.load(root / "idx"))
+            self.assertEqual(list(timeline.by_video), ["good clip #1"])
+
+    def test_downscaling_the_full_frame_keeps_the_close_up(self):
+        index = SimpleNamespace(sizes=[(192, 108)], frame_image=lambda frame: Image.new("RGB", (192, 108), "red"))
+        reader = EvidenceReader(index)
+        first, second = reader.pair(0, 0, 128), reader.pair(0, 0, 90)
+        self.assertEqual(first.images[1].tobytes(), second.images[1].tobytes())
+        self.assertEqual(first.images[0].width, 128)
+        self.assertEqual(second.images[0].width, 90)
+
+
+class SearchTest(TestCase):
+    def setUp(self):
+        self.engine = search.SearchEngine.__new__(search.SearchEngine)
+        self.engine.cuda = False
+        self.engine.profile = replace(STAGE4, improvement="off")
+        self.engine.encoder = SimpleNamespace(device="cpu")
+        self.engine.checker = Mock(device="cpu")
+        self.engine.reader = Mock()
+        self.engine.reader.pair.return_value = Evidence((Image.new("RGB", (8, 8)),))
+        self.first = Moment(0, (0, 1, 2), "A", 1, 0.4)
+        self.second = Moment(1, (0, 1, 2), "A", 3, 0.3)
+        self.engine._rank = Mock(return_value=Mock(**{"peaks.return_value": [self.first, self.second]}))
+
+    def run_query(self):
+        with redirect_stderr(StringIO()):
+            return self.engine.answer({"id": 10, "text": "Find the blue truck."})
+
+    def test_empty_input_needs_no_index_or_models(self):
+        self.assertEqual(search.search_index(Path("missing"), [], "cuda", False)[0], [])
+
+    def test_unavailable_checker_returns_the_ranked_frame(self):
+        self.engine.checker = None
+        answer, row = self.run_query()
+        self.assertEqual(answer["time_s"], self.first.time_s)
+        self.assertTrue(row["unchecked"])
+
+    def test_first_look_failure_keeps_the_best_pass_already_observed(self):
+        self.engine.checker.score.side_effect = [[0.97], OSError("failed"), [0.95], [0.99]]
+        answer, row = self.run_query()
+        self.assertEqual(answer["time_s"], self.first.time_s)
+        self.assertFalse(row["unchecked"])
+        answer, _ = self.run_query()
+        self.assertEqual(answer["time_s"], self.second.time_s)
+
+    def test_failure_before_a_finished_first_look_returns_unchecked(self):
+        self.engine.checker.score.side_effect = OSError("failed")
+        answer, row = self.run_query()
+        self.assertEqual(answer["time_s"], self.first.time_s)
+        self.assertTrue(row["unchecked"])
+
+    def test_failure_after_a_finished_first_look_leaves_not_found(self):
+        self.engine.checker.score.side_effect = [[0.0], [0.0], OSError("failed")]
+        answer, row = self.run_query()
+        self.assertEqual(answer, {"id": 10, "status": "NOT_FOUND"})
+        self.assertFalse(row["unchecked"])
+
+    def test_cuda_memory_failure_retries_once_on_cpu(self):
+        self.engine.checker.device = "cuda"
+        self.engine.checker.score.side_effect = [torch.cuda.OutOfMemoryError("out of memory"), [0.95], [0.7]]
+        answer, row = self.run_query()
+        self.assertEqual(answer["time_s"], self.first.time_s)
+        self.assertEqual(row["checker_cpu_retries"], 1)
+        self.assertEqual(self.engine.checker.device, "cpu")
+        self.engine.checker.model.to.assert_called_once_with("cpu")

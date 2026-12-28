@@ -1,0 +1,2942 @@
+{
+  "public_queries": 20,
+  "exact_answer_matches": 20,
+  "ranking_scores_compared": 100,
+  "max_ranking_score_error": 0.0,
+  "checker_scores_compared": 200,
+  "max_checker_score_error": 0.0,
+  "baseline_correct_of_20": 16,
+  "misses": {
+    "Q05": {
+      "video_id": "V2",
+      "evidence_time_s": 49.5,
+      "first_failure": "request and ordering",
+      "footage": "The pedestrian moves left from 49.5 s to 52.5 s. The foreground bus passes at 19.0 s and the cyclist at 34.5 s.",
+      "ranked_candidates": [
+        {
+          "video_id": "V2",
+          "time_s": 49.5,
+          "score": 0.14454491436481476,
+          "chances_of_yes": [
+            0.1145795941011637,
+            0.076422561842466,
+            0.15318120553131204
+          ]
+        },
+        {
+          "video_id": "V2",
+          "time_s": 34.5,
+          "score": 0.14348572492599487,
+          "chances_of_yes": [
+            0.011886698150215877,
+            0.02654875783039772,
+            0.01702896926579154
+          ]
+        },
+        {
+          "video_id": "V2",
+          "time_s": 17.0,
+          "score": 0.141897052526474,
+          "chances_of_yes": [
+            0.006044786867359546,
+            0.001312430018103325,
+            0.0015011814599826072
+          ]
+        },
+        {
+          "video_id": "V2",
+          "time_s": 52.5,
+          "score": 0.13911175727844238,
+          "chances_of_yes": [
+            0.12242046966153938,
+            0.06675238051621325,
+            0.22661952370178845
+          ]
+        },
+        {
+          "video_id": "V2",
+          "time_s": 15.0,
+          "score": 0.1385137438774109,
+          "chances_of_yes": [
+            0.004887284518186469,
+            0.0035913343448221477,
+            0.002947015177847118
+          ]
+        }
+      ],
+      "peak_checker_score": 0.22661952370178845
+    },
+    "Q11": {
+      "video_id": "V4",
+      "evidence_time_s": 30.0,
+      "first_failure": "ranking",
+      "footage": "The person bends over the black bag beside the table. All five ranked frames are in the waiting room.",
+      "ranked_candidates": [
+        {
+          "video_id": "V1",
+          "time_s": 0.5,
+          "score": 0.1366032212972641,
+          "chances_of_yes": [
+            0.11225307318614088,
+            0.15780077230754244,
+            0.06532537560300766
+          ]
+        },
+        {
+          "video_id": "V1",
+          "time_s": 10.0,
+          "score": 0.1364937722682953,
+          "chances_of_yes": [
+            0.06008655010801759,
+            0.03537740713639962,
+            0.04639138798472183
+          ]
+        },
+        {
+          "video_id": "V1",
+          "time_s": 46.5,
+          "score": 0.13493900001049042,
+          "chances_of_yes": [
+            0.06781610190309569,
+            0.08875753410452006,
+            0.10204723112526598
+          ]
+        },
+        {
+          "video_id": "V1",
+          "time_s": 4.0,
+          "score": 0.1337967813014984,
+          "chances_of_yes": [
+            0.052677608877304945,
+            0.052677651847955954,
+            0.03119115132927429
+          ]
+        },
+        {
+          "video_id": "V1",
+          "time_s": 40.5,
+          "score": 0.13228009641170502,
+          "chances_of_yes": [
+            0.022463608276169653,
+            0.01669262195750902,
+            0.039402528010782444
+          ]
+        }
+      ],
+      "peak_checker_score": 0.15780077230754244
+    },
+    "Q12": {
+      "video_id": "V3",
+      "evidence_time_s": 44.0,
+      "first_failure": "ranking",
+      "footage": "The light-blue person leans over the drinks table. At the top-ranked 53.0 s they are standing by it.",
+      "ranked_candidates": [
+        {
+          "video_id": "V3",
+          "time_s": 53.0,
+          "score": 0.1621643304824829,
+          "chances_of_yes": [
+            0.8796084700733526,
+            0.9399130793939892,
+            0.8505254963602108
+          ]
+        },
+        {
+          "video_id": "V3",
+          "time_s": 59.0,
+          "score": 0.15987244248390198,
+          "chances_of_yes": [
+            0.5276939791418424,
+            0.49606218613692943,
+            0.6477688157017336
+          ]
+        },
+        {
+          "video_id": "V3",
+          "time_s": 49.5,
+          "score": 0.15955616533756256,
+          "chances_of_yes": [
+            0.2600570619726968,
+            0.28482094061116486,
+            0.39742767985586225
+          ]
+        },
+        {
+          "video_id": "V3",
+          "time_s": 57.0,
+          "score": 0.15938864648342133,
+          "chances_of_yes": [
+            0.7285696523490183,
+            0.6194885912644966,
+            0.4648698767201467
+          ]
+        },
+        {
+          "video_id": "V3",
+          "time_s": 41.5,
+          "score": 0.15838085114955902,
+          "chances_of_yes": [
+            0.36453319663776873,
+            0.34203783770938856,
+            0.4562317808984952
+          ]
+        }
+      ],
+      "peak_checker_score": 0.9399130793939892
+    },
+    "Q19": {
+      "video_id": "V4",
+      "evidence_time_s": 51.0,
+      "first_failure": "first and second checker passes",
+      "footage": "At the snack table, the dark-clothed customer reaches across the table. The matching frame is fourth in the ranked list.",
+      "ranked_candidates": [
+        {
+          "video_id": "V4",
+          "time_s": 28.0,
+          "score": 0.1476522535085678,
+          "chances_of_yes": [
+            0.2225898340816768,
+            0.296203170276454,
+            0.25345665619530683
+          ]
+        },
+        {
+          "video_id": "V4",
+          "time_s": 13.0,
+          "score": 0.1472381353378296,
+          "chances_of_yes": [
+            0.5406072120666096,
+            0.44714522147557295,
+            0.4895425980899033
+          ]
+        },
+        {
+          "video_id": "V4",
+          "time_s": 18.5,
+          "score": 0.1461465060710907,
+          "chances_of_yes": [
+            0.7499745227973952,
+            0.6727770416450166,
+            0.6656688455802713
+          ]
+        },
+        {
+          "video_id": "V4",
+          "time_s": 51.0,
+          "score": 0.1460723876953125,
+          "chances_of_yes": [
+            0.8519519907556576,
+            0.8175732550498122,
+            0.7692933806172771
+          ]
+        },
+        {
+          "video_id": "V4",
+          "time_s": 31.5,
+          "score": 0.14462730288505554,
+          "chances_of_yes": [
+            0.2449670206185313,
+            0.28043626510464015,
+            0.23284801352459308
+          ]
+        }
+      ],
+      "peak_checker_score": 0.8519519907556576
+    }
+  },
+  "perfect_output_replay": {
+    "ingestion": {
+      "correct_of_20": 16,
+      "reason": "Every audited evidence time decodes."
+    },
+    "index": {
+      "correct_of_20": 16,
+      "reason": "All four annotated evidence frames are sampled."
+    },
+    "request and ordering": {
+      "correct_of_20": null,
+      "potential_gain": [
+        "Q05"
+      ],
+      "reason": "A parsed request cannot supply event history to the legacy single-frame checker."
+    },
+    "ranking": {
+      "correct_of_20": 16,
+      "recovered": [],
+      "measured_probes": [
+        {
+          "id": "Q11",
+          "video_id": "V4",
+          "time_s": 27.0,
+          "score": 0.11452406644821167,
+          "chances": [
+            0.69954682785787,
+            0.7504684129688988,
+            0.7947301354954793
+          ],
+          "passes_stage3": false
+        },
+        {
+          "id": "Q12",
+          "video_id": "V3",
+          "time_s": 45.5,
+          "score": 0.1562204658985138,
+          "chances": [
+            0.5582955502973104,
+            0.52769380796712,
+            0.39841469230823473
+          ],
+          "passes_stage3": false
+        }
+      ],
+      "reason": "Supply an independently identified correct moment among the five candidates. Keep the original crop policy and checker thresholds."
+    },
+    "image preparation": {
+      "correct_of_20": 16,
+      "recovered": [],
+      "measured_probes": [
+        {
+          "id": "Q05",
+          "video_id": "V2",
+          "time_s": 49.5,
+          "region_fraction": [
+            0.44,
+            0.45,
+            0.74,
+            0.9
+          ],
+          "checker_score": 0.20633642026560442,
+          "passes_stage3": false
+        },
+        {
+          "id": "Q19",
+          "video_id": "V4",
+          "time_s": 51.0,
+          "region_fraction": [
+            0.4,
+            0.35,
+            0.75,
+            0.91
+          ],
+          "checker_score": 0.8904914993708264,
+          "passes_stage3": false
+        }
+      ],
+      "reason": "Pair the original full frame with a manually placed close-up. Q05 still needs earlier evidence, regardless of how well the pedestrian is framed."
+    },
+    "verification": {
+      "correct_of_20": 18,
+      "recovered": [
+        "Q05",
+        "Q19"
+      ],
+      "reason": "Replace checker decisions with footage verdicts on the ranked candidates. The Q05 verdict uses reviewed event history."
+    },
+    "temporal comparison": {
+      "correct_of_20": null,
+      "reason": "The legacy interface provides no intervals to compare."
+    },
+    "answer assembly": {
+      "correct_of_20": 16,
+      "reason": "The assembler follows the recorded passing thresholds and ties."
+    }
+  },
+  "queries": [
+    {
+      "id": "Q01",
+      "answer": {
+        "id": "Q01",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 48.5,
+        "score": 0.15767043828964233
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V1",
+          "time_s": 51.0,
+          "score": 0.15821483731269836,
+          "chances_of_yes": [
+            0.9669137999626533
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 48.5,
+          "score": 0.15767043828964233,
+          "chances_of_yes": [
+            0.9796675204931348
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 55.5,
+          "score": 0.1558499038219452,
+          "chances_of_yes": [
+            0.9770225223867096
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 57.5,
+          "score": 0.1556992083787918,
+          "chances_of_yes": [
+            0.9740425118306575
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 43.0,
+          "score": 0.1550043374300003,
+          "chances_of_yes": [
+            0.9740425201219732
+          ],
+          "footage_verdict": "correct"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 2,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9796675204931348
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 9403.463100083172,
+        "step_ms": {
+          "read_and_prepare_frames": 142.71290018223226,
+          "feature_input_prep": 376.928600249812,
+          "vision_features": 3968.9225999172777,
+          "checker_forward": 8840.385700576007,
+          "checker_pass_1": 9402.747499989346
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5486149632,
+            "cuda_peak_allocated_bytes": 5366554112
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4336910336,
+            "cuda_high_water_bytes": 5486149632,
+            "cuda_peak_allocated_bytes": 5366554112
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4357993472,
+            "cuda_reserved_bytes": 4747952128,
+            "cuda_high_water_bytes": 5486149632,
+            "cuda_peak_allocated_bytes": 5366554112
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5486149632,
+            "cuda_high_water_bytes": 5486149632,
+            "cuda_peak_allocated_bytes": 5366554112
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5486149632,
+            "cuda_peak_allocated_bytes": 5366554112
+          }
+        },
+        "images": 10,
+        "image_tokens": 10180
+      }
+    },
+    {
+      "id": "Q02",
+      "answer": {
+        "id": "Q02",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 19.0,
+        "score": 0.1655285805463791
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V2",
+          "time_s": 16.5,
+          "score": 0.1693396270275116,
+          "chances_of_yes": [
+            0.97032652791327
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 21.5,
+          "score": 0.16650362312793732,
+          "chances_of_yes": [
+            0.9571987861473649
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 19.0,
+          "score": 0.1655285805463791,
+          "chances_of_yes": [
+            0.9814787538319844
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 14.5,
+          "score": 0.16177088022232056,
+          "chances_of_yes": [
+            0.893308780657106
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 23.5,
+          "score": 0.13217997550964355,
+          "chances_of_yes": [
+            0.2794499170244412
+          ],
+          "footage_verdict": "needs my check"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 3,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9814787538319844
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 5972.134100040421,
+        "step_ms": {
+          "read_and_prepare_frames": 129.03420021757483,
+          "feature_input_prep": 187.30880017392337,
+          "vision_features": 2357.5742999091744,
+          "checker_forward": 5621.86469999142,
+          "checker_pass_1": 5971.34150005877
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4358005760,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5488246784,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          }
+        },
+        "images": 10,
+        "image_tokens": 8164
+      }
+    },
+    {
+      "id": "Q03",
+      "answer": {
+        "id": "Q03",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 32.5,
+        "score": 0.16342422366142273
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V2",
+          "time_s": 32.5,
+          "score": 0.16342422366142273,
+          "chances_of_yes": [
+            0.9955104869489503
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 35.5,
+          "score": 0.1574016511440277,
+          "chances_of_yes": [
+            0.9937703095739863
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 57.0,
+          "score": 0.1519283652305603,
+          "chances_of_yes": [
+            0.02238503330824516
+          ],
+          "footage_verdict": "needs my check"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 37.5,
+          "score": 0.14889994263648987,
+          "chances_of_yes": [
+            0.9938340538795983
+          ],
+          "footage_verdict": "needs my check"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 49.5,
+          "score": 0.1392410397529602,
+          "chances_of_yes": [
+            0.026020020179633566
+          ],
+          "footage_verdict": "needs my check"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 1,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9955104869489503
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 7712.7567999996245,
+        "step_ms": {
+          "read_and_prepare_frames": 142.95730041339993,
+          "feature_input_prep": 250.50879991613328,
+          "vision_features": 2954.9691998399794,
+          "checker_forward": 7275.482399621978,
+          "checker_pass_1": 7711.2962999381125
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4357985280,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5484052480,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          }
+        },
+        "images": 10,
+        "image_tokens": 9508
+      }
+    },
+    {
+      "id": "Q04",
+      "answer": {
+        "id": "Q04",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 38.5,
+        "score": 0.16115102171897888
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V1",
+          "time_s": 28.5,
+          "score": 0.1618555337190628,
+          "chances_of_yes": [
+            0.9123666536334153
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 36.5,
+          "score": 0.16172052919864655,
+          "chances_of_yes": [
+            0.9542242362982716
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 38.5,
+          "score": 0.16115102171897888,
+          "chances_of_yes": [
+            0.9725953160667136
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 40.5,
+          "score": 0.1590195745229721,
+          "chances_of_yes": [
+            0.9586823082455761
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 54.0,
+          "score": 0.15507127344608307,
+          "chances_of_yes": [
+            0.9497247821574561
+          ],
+          "footage_verdict": "correct"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 3,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9725953160667136
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 4633.477399824187,
+        "step_ms": {
+          "read_and_prepare_frames": 118.17710031755269,
+          "feature_input_prep": 150.20000003278255,
+          "vision_features": 1881.7746001295745,
+          "checker_forward": 4337.412999942899,
+          "checker_pass_1": 4632.916699862108
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328045568,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4957667328,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5367712768
+          }
+        },
+        "images": 10,
+        "image_tokens": 6820
+      }
+    },
+    {
+      "id": "Q05",
+      "answer": {
+        "id": "Q05",
+        "status": "NOT_FOUND"
+      },
+      "first_failure": "request and ordering",
+      "candidates": [
+        {
+          "video_id": "V2",
+          "time_s": 49.5,
+          "score": 0.14454491436481476,
+          "chances_of_yes": [
+            0.1145795941011637,
+            0.076422561842466,
+            0.15318120553131204
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 34.5,
+          "score": 0.14348572492599487,
+          "chances_of_yes": [
+            0.011886698150215877,
+            0.02654875783039772,
+            0.01702896926579154
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 17.0,
+          "score": 0.141897052526474,
+          "chances_of_yes": [
+            0.006044786867359546,
+            0.001312430018103325,
+            0.0015011814599826072
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 52.5,
+          "score": 0.13911175727844238,
+          "chances_of_yes": [
+            0.12242046966153938,
+            0.06675238051621325,
+            0.22661952370178845
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 15.0,
+          "score": 0.1385137438774109,
+          "chances_of_yes": [
+            0.004887284518186469,
+            0.0035913343448221477,
+            0.002947015177847118
+          ],
+          "footage_verdict": "wrong"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "not found",
+      "selected_rank": null,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.12242046966153938
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.22661952370178845
+      },
+      "profile": {
+        "query_ms": 16406.807400053367,
+        "step_ms": {
+          "read_and_prepare_frames": 382.22619937732816,
+          "feature_input_prep": 548.5604000277817,
+          "vision_features": 6523.855399340391,
+          "checker_forward": 15372.86650040187,
+          "checker_pass_1": 6924.791499972343,
+          "checker_pass_2": 9481.0029999353
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4358013952,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5488246784,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          }
+        },
+        "images": 30,
+        "image_tokens": 22476
+      }
+    },
+    {
+      "id": "Q06",
+      "answer": {
+        "id": "Q06",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 46.5,
+        "score": 0.11880716681480408
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V1",
+          "time_s": 2.0,
+          "score": 0.125718355178833,
+          "chances_of_yes": [
+            0.696212292613358,
+            0.7472128155398804,
+            0.8914340095856479
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 5.5,
+          "score": 0.1219257041811943,
+          "chances_of_yes": [
+            0.322906919778906,
+            0.5382939925305474,
+            0.27082447165471957
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 8.0,
+          "score": 0.12139400839805603,
+          "chances_of_yes": [
+            0.7267757765016221,
+            0.6744378053125402,
+            0.7692932001376019
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 48.5,
+          "score": 0.12023239582777023,
+          "chances_of_yes": [
+            0.6920675792980003,
+            0.8082468869227556,
+            0.7310574495840387
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 46.5,
+          "score": 0.11880716681480408,
+          "chances_of_yes": [
+            0.7921480882632965,
+            0.8466809918650777,
+            0.9873509966415887
+          ],
+          "footage_verdict": "correct"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 5,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.7921480882632965
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.9873509966415887
+      },
+      "profile": {
+        "query_ms": 14470.25530016981,
+        "step_ms": {
+          "read_and_prepare_frames": 347.2737001720816,
+          "feature_input_prep": 470.51249956712127,
+          "vision_features": 5839.8577000480145,
+          "checker_forward": 13558.341999305412,
+          "checker_pass_1": 4832.312299869955,
+          "checker_pass_2": 9637.045999988914
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328033280,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4957667328,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5369296896
+          }
+        },
+        "images": 30,
+        "image_tokens": 20460
+      }
+    },
+    {
+      "id": "Q07",
+      "answer": {
+        "id": "Q07",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 47.0,
+        "score": 0.12295607477426529
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V2",
+          "time_s": 47.0,
+          "score": 0.12295607477426529,
+          "chances_of_yes": [
+            0.4246428020534134,
+            0.9700749784977276,
+            0.9762483038782499
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 27.0,
+          "score": 0.12207013368606567,
+          "chances_of_yes": [
+            0.3426006709905625,
+            0.15726261240027364,
+            0.9046501524292875
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 5.5,
+          "score": 0.12157514691352844,
+          "chances_of_yes": [
+            0.4939970951513153,
+            0.2837655289897876,
+            0.914278146449958
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 56.0,
+          "score": 0.12109783291816711,
+          "chances_of_yes": [
+            0.4582288952250722,
+            0.9456275826334212,
+            0.2585076236218364
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 3.5,
+          "score": 0.12109779566526413,
+          "chances_of_yes": [
+            0.3649968745379513,
+            0.9318172618474881,
+            0.23812389221941271
+          ],
+          "footage_verdict": "correct"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 1,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.4939970951513153
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.9762483038782499
+      },
+      "profile": {
+        "query_ms": 18415.4864999,
+        "step_ms": {
+          "read_and_prepare_frames": 374.2441004142165,
+          "feature_input_prep": 558.4762000944465,
+          "vision_features": 7222.065500216559,
+          "checker_forward": 17370.34889915958,
+          "checker_pass_1": 8700.038000009954,
+          "checker_pass_2": 9714.47840007022
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4358018048,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5488246784,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          }
+        },
+        "images": 30,
+        "image_tokens": 23820
+      }
+    },
+    {
+      "id": "Q08",
+      "answer": {
+        "id": "Q08",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 8.5,
+        "score": 0.14894422888755798
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V3",
+          "time_s": 34.0,
+          "score": 0.15085461735725403,
+          "chances_of_yes": [
+            0.9601778793253428
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 8.5,
+          "score": 0.14894422888755798,
+          "chances_of_yes": [
+            0.9728624392094337
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 13.0,
+          "score": 0.14894331991672516,
+          "chances_of_yes": [
+            0.9661374236887658
+          ],
+          "footage_verdict": "needs my check"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 3.0,
+          "score": 0.1482054591178894,
+          "chances_of_yes": [
+            0.9315590644445109
+          ],
+          "footage_verdict": "needs my check"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 11.0,
+          "score": 0.14806777238845825,
+          "chances_of_yes": [
+            0.9701270599981079
+          ],
+          "footage_verdict": "needs my check"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 2,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9728624392094337
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 4927.643199916929,
+        "step_ms": {
+          "read_and_prepare_frames": 129.4828001409769,
+          "feature_input_prep": 166.8134997598827,
+          "vision_features": 1941.5340998675674,
+          "checker_forward": 4593.656900105998,
+          "checker_pass_1": 4927.079500164837
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328049664,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4957667328,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          }
+        },
+        "images": 10,
+        "image_tokens": 6820
+      }
+    },
+    {
+      "id": "Q09",
+      "answer": {
+        "id": "Q09",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 52.5,
+        "score": 0.16990938782691956
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V4",
+          "time_s": 12.0,
+          "score": 0.17282313108444214,
+          "chances_of_yes": [
+            0.9502387879317131
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 52.5,
+          "score": 0.16990938782691956,
+          "chances_of_yes": [
+            0.9755125884401598
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 2.5,
+          "score": 0.16612550616264343,
+          "chances_of_yes": [
+            0.9694926503396563
+          ],
+          "footage_verdict": "needs my check"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 9.0,
+          "score": 0.16382355988025665,
+          "chances_of_yes": [
+            0.9569337161219419
+          ],
+          "footage_verdict": "needs my check"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 0.5,
+          "score": 0.16381382942199707,
+          "chances_of_yes": [
+            0.9721535457572457
+          ],
+          "footage_verdict": "needs my check"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 2,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9755125884401598
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 4909.894699929282,
+        "step_ms": {
+          "read_and_prepare_frames": 114.47559972293675,
+          "feature_input_prep": 157.19479974359274,
+          "vision_features": 2006.2987997662276,
+          "checker_forward": 4600.080499891192,
+          "checker_pass_1": 4909.345400054008
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328041472,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4957667328,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5488246784,
+            "cuda_peak_allocated_bytes": 5370089472
+          }
+        },
+        "images": 10,
+        "image_tokens": 6820
+      }
+    },
+    {
+      "id": "Q10",
+      "answer": {
+        "id": "Q10",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 7.5,
+        "score": 0.1961645781993866
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V3",
+          "time_s": 36.0,
+          "score": 0.1990196853876114,
+          "chances_of_yes": [
+            0.8921005780852511
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 31.0,
+          "score": 0.1978708654642105,
+          "chances_of_yes": [
+            0.9035562500434071
+          ],
+          "footage_verdict": "unclear"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 7.5,
+          "score": 0.1961645781993866,
+          "chances_of_yes": [
+            0.9921316593438348
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 10.0,
+          "score": 0.19435393810272217,
+          "chances_of_yes": [
+            0.9317399057393339
+          ],
+          "footage_verdict": "needs my check"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 33.0,
+          "score": 0.19400489330291748,
+          "chances_of_yes": [
+            0.8143727239627521
+          ],
+          "footage_verdict": "needs my check"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 3,
+      "first_reviewed_correct_rank": 3,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9921316593438348
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 6517.7734000608325,
+        "step_ms": {
+          "read_and_prepare_frames": 120.76020031236112,
+          "feature_input_prep": 191.78520003333688,
+          "vision_features": 2499.6501998975873,
+          "checker_forward": 6166.702899849042,
+          "checker_pass_1": 6517.140200128779
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315932672,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4358043648,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315932672,
+            "cuda_reserved_bytes": 5494538240,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 10,
+        "image_tokens": 8164
+      }
+    },
+    {
+      "id": "Q11",
+      "answer": {
+        "id": "Q11",
+        "status": "NOT_FOUND"
+      },
+      "first_failure": "ranking",
+      "candidates": [
+        {
+          "video_id": "V1",
+          "time_s": 0.5,
+          "score": 0.1366032212972641,
+          "chances_of_yes": [
+            0.11225307318614088,
+            0.15780077230754244,
+            0.06532537560300766
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 10.0,
+          "score": 0.1364937722682953,
+          "chances_of_yes": [
+            0.06008655010801759,
+            0.03537740713639962,
+            0.04639138798472183
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 46.5,
+          "score": 0.13493900001049042,
+          "chances_of_yes": [
+            0.06781610190309569,
+            0.08875753410452006,
+            0.10204723112526598
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 4.0,
+          "score": 0.1337967813014984,
+          "chances_of_yes": [
+            0.052677608877304945,
+            0.052677651847955954,
+            0.03119115132927429
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 40.5,
+          "score": 0.13228009641170502,
+          "chances_of_yes": [
+            0.022463608276169653,
+            0.01669262195750902,
+            0.039402528010782444
+          ],
+          "footage_verdict": "wrong"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "not found",
+      "selected_rank": null,
+      "first_reviewed_correct_rank": null,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.11225307318614088
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.15780077230754244
+      },
+      "profile": {
+        "query_ms": 14661.451100138947,
+        "step_ms": {
+          "read_and_prepare_frames": 365.9870997071266,
+          "feature_input_prep": 499.43290022201836,
+          "vision_features": 5878.740900428966,
+          "checker_forward": 13703.77690042369,
+          "checker_pass_1": 4895.624500000849,
+          "checker_pass_2": 9764.8535000626
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328078336,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4961861632,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 30,
+        "image_tokens": 20460
+      }
+    },
+    {
+      "id": "Q12",
+      "answer": {
+        "id": "Q12",
+        "status": "NOT_FOUND"
+      },
+      "first_failure": "ranking",
+      "candidates": [
+        {
+          "video_id": "V3",
+          "time_s": 53.0,
+          "score": 0.1621643304824829,
+          "chances_of_yes": [
+            0.8796084700733526,
+            0.9399130793939892,
+            0.8505254963602108
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 59.0,
+          "score": 0.15987244248390198,
+          "chances_of_yes": [
+            0.5276939791418424,
+            0.49606218613692943,
+            0.6477688157017336
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 49.5,
+          "score": 0.15955616533756256,
+          "chances_of_yes": [
+            0.2600570619726968,
+            0.28482094061116486,
+            0.39742767985586225
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 57.0,
+          "score": 0.15938864648342133,
+          "chances_of_yes": [
+            0.7285696523490183,
+            0.6194885912644966,
+            0.4648698767201467
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 41.5,
+          "score": 0.15838085114955902,
+          "chances_of_yes": [
+            0.36453319663776873,
+            0.34203783770938856,
+            0.4562317808984952
+          ],
+          "footage_verdict": "wrong"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "not found",
+      "selected_rank": null,
+      "first_reviewed_correct_rank": null,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.8796084700733526
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.9399130793939892
+      },
+      "profile": {
+        "query_ms": 15597.222999902442,
+        "step_ms": {
+          "read_and_prepare_frames": 393.3155999984592,
+          "feature_input_prep": 534.9493001122028,
+          "vision_features": 6217.4106002785265,
+          "checker_forward": 14572.594699915498,
+          "checker_pass_1": 4924.988199956715,
+          "checker_pass_2": 10671.260299859568
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4358026240,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5488246784,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 30,
+        "image_tokens": 21132
+      }
+    },
+    {
+      "id": "Q13",
+      "answer": {
+        "id": "Q13",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 10.0,
+        "score": 0.17876353859901428
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V4",
+          "time_s": 39.0,
+          "score": 0.1902170181274414,
+          "chances_of_yes": [
+            0.9303253158058072
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 13.0,
+          "score": 0.18979379534721375,
+          "chances_of_yes": [
+            0.9618864802454076
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 27.5,
+          "score": 0.18050719797611237,
+          "chances_of_yes": [
+            0.9029527978799026
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 10.0,
+          "score": 0.17876353859901428,
+          "chances_of_yes": [
+            0.9761754167842053
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 33.5,
+          "score": 0.17840701341629028,
+          "chances_of_yes": [
+            0.9382048208982127
+          ],
+          "footage_verdict": "wrong"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 4,
+      "first_reviewed_correct_rank": 4,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9761754167842053
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 4954.4092998839915,
+        "step_ms": {
+          "read_and_prepare_frames": 112.89850017055869,
+          "feature_input_prep": 154.63789994828403,
+          "vision_features": 1979.649999877438,
+          "checker_forward": 4655.7624998968095,
+          "checker_pass_1": 4953.844400122762
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328057856,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4957667328,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 10,
+        "image_tokens": 6820
+      }
+    },
+    {
+      "id": "Q14",
+      "answer": {
+        "id": "Q14",
+        "status": "NOT_FOUND"
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V3",
+          "time_s": 35.5,
+          "score": 0.15860320627689362,
+          "chances_of_yes": [
+            0.00012355943399866098,
+            0.0001586479021781091,
+            0.00022822684931317114
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 48.5,
+          "score": 0.15676213800907135,
+          "chances_of_yes": [
+            0.00022567360206645948,
+            0.00017310161578331976,
+            0.0001777522273248671
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 25.0,
+          "score": 0.15540549159049988,
+          "chances_of_yes": [
+            0.00016291025907343447,
+            0.00014254343404253013,
+            0.00021698657411258471
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 28.0,
+          "score": 0.15533021092414856,
+          "chances_of_yes": [
+            0.000134816838794319,
+            0.00020369873439748053,
+            0.0001988692766591498
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V3",
+          "time_s": 55.0,
+          "score": 0.15435673296451569,
+          "chances_of_yes": [
+            0.0001548863476516977,
+            0.00022131200729491935,
+            0.00026153920888839164
+          ],
+          "footage_verdict": "absent, found"
+        }
+      ],
+      "footage_review": "absent",
+      "outcome": "absent, not found",
+      "selected_rank": null,
+      "first_reviewed_correct_rank": null,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.00022567360206645948
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.00026153920888839164
+      },
+      "profile": {
+        "query_ms": 17018.325900193304,
+        "step_ms": {
+          "read_and_prepare_frames": 360.1646004244685,
+          "feature_input_prep": 517.3685005865991,
+          "vision_features": 6730.46789993532,
+          "checker_forward": 16038.10300026089,
+          "checker_pass_1": 4842.122900066897,
+          "checker_pass_2": 12175.29570008628
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4357997568,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5484052480,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 30,
+        "image_tokens": 22476
+      }
+    },
+    {
+      "id": "Q15",
+      "answer": {
+        "id": "Q15",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 43.0,
+        "score": 0.13242782652378082
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V1",
+          "time_s": 40.0,
+          "score": 0.1345512866973877,
+          "chances_of_yes": [
+            0.9287954403763721
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 43.0,
+          "score": 0.13242782652378082,
+          "chances_of_yes": [
+            0.9563352787841419
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 55.5,
+          "score": 0.13100837171077728,
+          "chances_of_yes": [
+            0.9442554169812012
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 51.0,
+          "score": 0.1262219250202179,
+          "chances_of_yes": [
+            0.9444418472067361
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 28.0,
+          "score": 0.12621845304965973,
+          "chances_of_yes": [
+            0.8974987381343345
+          ],
+          "footage_verdict": "correct"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 2,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9563352787841419
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 4849.670300027356,
+        "step_ms": {
+          "read_and_prepare_frames": 114.18150016106665,
+          "feature_input_prep": 153.05950003676116,
+          "vision_features": 1903.5411996301264,
+          "checker_forward": 4553.121800068766,
+          "checker_pass_1": 4849.103299900889
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328074240,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4961861632,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 10,
+        "image_tokens": 6820
+      }
+    },
+    {
+      "id": "Q16",
+      "answer": {
+        "id": "Q16",
+        "status": "NOT_FOUND"
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V2",
+          "time_s": 19.5,
+          "score": 0.14889644086360931,
+          "chances_of_yes": [
+            0.003973804714708685,
+            0.0047391383319005135,
+            0.003643155466015024
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 16.0,
+          "score": 0.1451466679573059,
+          "chances_of_yes": [
+            0.0038799718038144003,
+            0.004976497435878455,
+            0.0050265091029018764
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 21.5,
+          "score": 0.1406344473361969,
+          "chances_of_yes": [
+            0.006695997124900872,
+            0.0050967153491403745,
+            0.005415522075602911
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 25.0,
+          "score": 0.12382473796606064,
+          "chances_of_yes": [
+            0.001447216739000004,
+            0.0013265173085690713,
+            0.0006270414452215174
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V2",
+          "time_s": 28.0,
+          "score": 0.12327960133552551,
+          "chances_of_yes": [
+            0.00172746287984217,
+            0.0018574992974158993,
+            0.0010938740701796278
+          ],
+          "footage_verdict": "absent, found"
+        }
+      ],
+      "footage_review": "absent",
+      "outcome": "absent, not found",
+      "selected_rank": null,
+      "first_reviewed_correct_rank": null,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.006695997124900872
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.005415522075602911
+      },
+      "profile": {
+        "query_ms": 18605.16949999146,
+        "step_ms": {
+          "read_and_prepare_frames": 366.74230033531785,
+          "feature_input_prep": 548.8669006153941,
+          "vision_features": 7181.367799639702,
+          "checker_forward": 17592.523098923266,
+          "checker_pass_1": 7185.696400003508,
+          "checker_pass_2": 11418.552299961448
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4357997568,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5484052480,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 30,
+        "image_tokens": 23820
+      }
+    },
+    {
+      "id": "Q17",
+      "answer": {
+        "id": "Q17",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 0.0,
+        "score": 0.1326715350151062
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V1",
+          "time_s": 6.0,
+          "score": 0.1358519345521927,
+          "chances_of_yes": [
+            0.9046498735211776
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 0.0,
+          "score": 0.1326715350151062,
+          "chances_of_yes": [
+            0.9229016481313538
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 8.5,
+          "score": 0.1323583424091339,
+          "chances_of_yes": [
+            0.913524090207245
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 4.0,
+          "score": 0.1289425492286682,
+          "chances_of_yes": [
+            0.8690451909130299
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 45.5,
+          "score": 0.12742599844932556,
+          "chances_of_yes": [
+            0.9149005851304814
+          ],
+          "footage_verdict": "correct"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "correct",
+      "selected_rank": 2,
+      "first_reviewed_correct_rank": 1,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.9229016481313538
+      },
+      "second_pass": {
+        "close_ups": 0,
+        "peak_new_probability": null
+      },
+      "profile": {
+        "query_ms": 4909.933299990371,
+        "step_ms": {
+          "read_and_prepare_frames": 113.60130039975047,
+          "feature_input_prep": 148.428900167346,
+          "vision_features": 1944.7637998964638,
+          "checker_forward": 4618.242500117049,
+          "checker_pass_1": 4909.392700064927
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328066048,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4961861632,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 10,
+        "image_tokens": 6820
+      }
+    },
+    {
+      "id": "Q18",
+      "answer": {
+        "id": "Q18",
+        "status": "NOT_FOUND"
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V4",
+          "time_s": 8.5,
+          "score": 0.14652210474014282,
+          "chances_of_yes": [
+            0.008493338496672744,
+            0.0060277088916392075,
+            0.007224405341397825
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 0.5,
+          "score": 0.14338450133800507,
+          "chances_of_yes": [
+            0.00820858103865334,
+            0.009732310419188345,
+            0.008626978840082478
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 50.0,
+          "score": 0.13891485333442688,
+          "chances_of_yes": [
+            0.00746937883890939,
+            0.006027709785908766,
+            0.014097996284761119
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 3.5,
+          "score": 0.13677525520324707,
+          "chances_of_yes": [
+            0.011671635362246323,
+            0.009257324917987303,
+            0.007469378305665475
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 26.5,
+          "score": 0.13546589016914368,
+          "chances_of_yes": [
+            0.0086269825676768,
+            0.0074693787879283055,
+            0.007296842812987682
+          ],
+          "footage_verdict": "absent, found"
+        }
+      ],
+      "footage_review": "absent",
+      "outcome": "absent, not found",
+      "selected_rank": null,
+      "first_reviewed_correct_rank": null,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.011671635362246323
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.014097996284761119
+      },
+      "profile": {
+        "query_ms": 14863.32880007103,
+        "step_ms": {
+          "read_and_prepare_frames": 343.18700060248375,
+          "feature_input_prep": 480.803000042215,
+          "vision_features": 5949.8755999375135,
+          "checker_forward": 13951.21380011551,
+          "checker_pass_1": 4902.5887998286635,
+          "checker_pass_2": 9959.811799926683
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4328049664,
+            "cuda_reserved_bytes": 4624220160,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4299111424,
+            "cuda_reserved_bytes": 4957667328,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 30,
+        "image_tokens": 20460
+      }
+    },
+    {
+      "id": "Q19",
+      "answer": {
+        "id": "Q19",
+        "status": "NOT_FOUND"
+      },
+      "first_failure": "first and second checker passes",
+      "candidates": [
+        {
+          "video_id": "V4",
+          "time_s": 28.0,
+          "score": 0.1476522535085678,
+          "chances_of_yes": [
+            0.2225898340816768,
+            0.296203170276454,
+            0.25345665619530683
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 13.0,
+          "score": 0.1472381353378296,
+          "chances_of_yes": [
+            0.5406072120666096,
+            0.44714522147557295,
+            0.4895425980899033
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 18.5,
+          "score": 0.1461465060710907,
+          "chances_of_yes": [
+            0.7499745227973952,
+            0.6727770416450166,
+            0.6656688455802713
+          ],
+          "footage_verdict": "wrong"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 51.0,
+          "score": 0.1460723876953125,
+          "chances_of_yes": [
+            0.8519519907556576,
+            0.8175732550498122,
+            0.7692933806172771
+          ],
+          "footage_verdict": "correct"
+        },
+        {
+          "video_id": "V4",
+          "time_s": 31.5,
+          "score": 0.14462730288505554,
+          "chances_of_yes": [
+            0.2449670206185313,
+            0.28043626510464015,
+            0.23284801352459308
+          ],
+          "footage_verdict": "wrong"
+        }
+      ],
+      "footage_review": "present",
+      "outcome": "not found",
+      "selected_rank": null,
+      "first_reviewed_correct_rank": 4,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.8519519907556576
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.8175732550498122
+      },
+      "profile": {
+        "query_ms": 18624.592799926177,
+        "step_ms": {
+          "read_and_prepare_frames": 334.8519999999553,
+          "feature_input_prep": 542.9358000401407,
+          "vision_features": 7241.947500035167,
+          "checker_forward": 17641.706100432202,
+          "checker_pass_1": 4896.742400014773,
+          "checker_pass_2": 13726.903599919751
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4358022144,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5488246784,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 30,
+        "image_tokens": 23820
+      }
+    },
+    {
+      "id": "Q20",
+      "answer": {
+        "id": "Q20",
+        "status": "NOT_FOUND"
+      },
+      "first_failure": null,
+      "candidates": [
+        {
+          "video_id": "V1",
+          "time_s": 3.0,
+          "score": 0.1439746618270874,
+          "chances_of_yes": [
+            0.005286371255839797,
+            0.003910627346276657,
+            0.002577972327999871
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 54.0,
+          "score": 0.13803556561470032,
+          "chances_of_yes": [
+            0.0036392822712855806,
+            0.003015438370261883,
+            0.0028365598510079353
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 38.5,
+          "score": 0.13713036477565765,
+          "chances_of_yes": [
+            0.003389145543294424,
+            0.0026496804405200234,
+            0.0023755713606962033
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 36.5,
+          "score": 0.13469725847244263,
+          "chances_of_yes": [
+            0.002486646413355252,
+            0.0028365600108867534,
+            0.0020088724577273565
+          ],
+          "footage_verdict": "absent, found"
+        },
+        {
+          "video_id": "V1",
+          "time_s": 40.5,
+          "score": 0.13347852230072021,
+          "chances_of_yes": [
+            0.002504089591407655,
+            0.002504089645545171,
+            0.0018311284108515169
+          ],
+          "footage_verdict": "absent, found"
+        }
+      ],
+      "footage_review": "absent",
+      "outcome": "absent, not found",
+      "selected_rank": null,
+      "first_reviewed_correct_rank": null,
+      "first_pass": {
+        "candidates": 5,
+        "peak_probability": 0.005286371255839797
+      },
+      "second_pass": {
+        "close_ups": 10,
+        "peak_new_probability": 0.003910627346276657
+      },
+      "profile": {
+        "query_ms": 18517.42560020648,
+        "step_ms": {
+          "read_and_prepare_frames": 351.30699910223484,
+          "feature_input_prep": 574.7966002672911,
+          "vision_features": 7272.671801038086,
+          "checker_forward": 17488.052000291646,
+          "checker_pass_1": 5684.575499966741,
+          "checker_pass_2": 12831.96479990147
+        },
+        "step_memory": {
+          "read_and_prepare_frames": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "feature_input_prep": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 4334813184,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "vision_features": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4358005760,
+            "cuda_reserved_bytes": 4745854976,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_forward": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4315931648,
+            "cuda_reserved_bytes": 5488246784,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_1": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          },
+          "checker_pass_2": {
+            "process_peak_rss_bytes": 6320996352,
+            "cuda_allocated_bytes": 4265565696,
+            "cuda_reserved_bytes": 4332716032,
+            "cuda_high_water_bytes": 5494538240,
+            "cuda_peak_allocated_bytes": 5374850560
+          }
+        },
+        "images": 30,
+        "image_tokens": 23820
+      }
+    }
+  ],
+  "replay_runtime": {
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "checker_device": "cuda",
+    "checker_peak_gpu_gb": 5.49453824,
+    "queries": 20,
+    "close_ups_checked": 200,
+    "unchecked_queries": 0,
+    "checker_setup_seconds": 6.885749100008979,
+    "ranking_ms_median": 4.792049992829561,
+    "query_ms_median": 11330.253500142135,
+    "query_ms_p95": 18094.869725056924,
+    "query_ms_max": 18134.57449991256,
+    "query_ms": [
+      9072.64139992185,
+      5716.768800048158,
+      7141.3752001244575,
+      4291.973399929702,
+      15276.92009974271,
+      13587.86560036242,
+      17751.335699809715,
+      4795.046500163153,
+      4804.734900128096,
+      6371.750800171867,
+      14237.540499772877,
+      15292.842000024393,
+      4731.470100115985,
+      16439.587299944833,
+      4748.271899763495,
+      18080.379600171,
+      4787.458400242031,
+      14378.824200015515,
+      18092.780000064522,
+      18134.57449991256
+    ]
+  },
+  "profile_totals": {
+    "device": "cuda",
+    "ranking_scores_compared": 100,
+    "max_ranking_score_error": 0.0,
+    "checker_scores_compared": 200,
+    "max_checker_score_error": 0.0,
+    "images": 400,
+    "image_tokens": 299680,
+    "setup_ms": {
+      "load_index": 206.41160011291504,
+      "load_encoder": 6005.128999939188,
+      "text_encoding": 213.44650047831237,
+      "ranking": 7.502000080421567,
+      "load_checker": 5638.987800106406
+    },
+    "query_step_ms": {
+      "read_and_prepare_frames": 4857.581002172083,
+      "feature_input_prep": 7213.568101637065,
+      "vision_features": 89496.93949962966,
+      "checker_forward": 212552.23989929073,
+      "checker_pass_1": 116573.68799997494,
+      "checker_pass_2": 109381.16939971223
+    }
+  }
+}

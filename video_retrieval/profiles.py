@@ -1,0 +1,23 @@
+from dataclasses import dataclass
+
+from .checker import MIN_YES, MIN_YES_THREE_CLOSE_UPS
+
+
+@dataclass(frozen=True)
+class SearchProfile:
+    name: str
+    temporal: bool
+    first_threshold: float = MIN_YES
+    second_threshold: float = MIN_YES_THREE_CLOSE_UPS
+    full_side: int = 1280
+    motion_side: int = 896
+    condition_probes: int = 4
+    condition_threshold: float = 0.88
+    motion_threshold: float = 0.86
+    improvement: str = "off"
+
+
+STAGE3 = SearchProfile("stage3", temporal=False)
+STAGE4_IMPROVEMENT = "reuse"
+STAGE4 = SearchProfile("stage4", temporal=True)
+PROFILES = {profile.name: profile for profile in (STAGE3, STAGE4)}

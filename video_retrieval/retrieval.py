@@ -1,6 +1,7 @@
 import json
 import sys
 from dataclasses import dataclass
+from collections.abc import Callable
 from io import BytesIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -101,13 +102,18 @@ class FrameIndex:
 
     def frame_and_view(self, frame: int, view: int) -> tuple[Image.Image, Image.Image]:
         """Return a shrunken frame and, in full detail, the part of it that one of its views covers."""
-        start = self.jpeg_ends[frame - 1] if frame else 0
-        image = Image.open(BytesIO(self.jpegs[start:self.jpeg_ends[frame]].tobytes())).convert("RGB")
+        image = self.frame_image(frame)
         width, height = map(int, self.sizes[frame])
         box = view_boxes(width, height)[view]
         close_up = image.crop(tuple(round(edge * image.width / width) for edge in box))
         image.thumbnail((WHOLE_FRAME_SIDE, WHOLE_FRAME_SIDE))
         return image, close_up
+
+    def frame_image(self, frame: int) -> Image.Image:
+        """Read a frame at its stored resolution."""
+        start = self.jpeg_ends[frame - 1] if frame else 0
+        with Image.open(BytesIO(self.jpegs[start:self.jpeg_ends[frame]].tobytes())) as image:
+            return image.convert("RGB")
 
     def best_moments(self, query: np.ndarray) -> list[tuple[int, list[int], dict]]:
         """Return the best-ranked moments, best first: the frame, its best views and the match to report.
@@ -201,6 +207,7 @@ def read_queries(path: Path) -> list[dict]:
 
 def search_index(
     directory: Path, queries: list[dict], device: str, include_top_matches: bool,
+    on_result: Callable[[dict, dict], None] | None = None,
 ) -> tuple[list[dict], dict, list[dict]]:
     index = FrameIndex.load(directory)
     if not queries:
@@ -263,12 +270,16 @@ def search_index(
         timings.append(ranking_ms[place - 1] + (perf_counter() - start) * 1000)
         note = ", unchecked" if unchecked else ""
         show_progress(f"[{place}/{len(queries)}] {query['id']}: {answer['status']}{note} ({timings[-1] / 1000:.1f} s)")
-        if include_top_matches:
+        if include_top_matches or on_result:
             matches = [dict(match) for _, _, match in best]
             for match, moment in zip(matches, chances):
                 if moment:
                     match["chances_of_yes"] = moment
-            top_matches.append({"id": query["id"], "matches": matches})
+            result = {"id": query["id"], "matches": matches}
+            if include_top_matches:
+                top_matches.append(result)
+            if on_result:
+                on_result(answer, {**result, "query_ms": timings[-1]})
 
     if checker is None:
         show_progress(warning)  # Again, because the lines above may have hidden it.

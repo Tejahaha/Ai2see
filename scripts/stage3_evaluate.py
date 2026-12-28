@@ -1,4 +1,4 @@
-"""Choose the Stage 3 rejection rule on the calibration queries.
+"""Choose the Stage 3 rejection rule on the calibration queries, then evaluate it.
 
 `calibrate` compares three signals. All use the current model, and a higher value means a likelier match:
 
@@ -9,15 +9,21 @@
 Fixed before scoring: a cutoff may lose at most 1 in 10 genuine matches and should then reject as many
 absent requests as possible. Another signal replaces raw_score only if its AUC is at least 0.10 higher
 and it rejects at least two more absent requests. Signals are never combined.
+
+`compare` joins the answers before and after the rule with the human labels. Each label file is one group.
+The labels are used here and never by the search.
 """
 
 from argparse import ArgumentParser
+from collections import Counter
 import json
 from pathlib import Path
 import sys
 from time import perf_counter
 
 import numpy as np
+
+from stage2_compare import read, verdict
 
 
 # General English function words and request verbs. Every other word counts as descriptive.
@@ -27,10 +33,6 @@ SKIPPED_WORDS = set(
     "is are was were be been being am do does did has have had it its he she they them his her their who "
     "which what where when there here not no find show search locate get give look see display".split()
 )
-
-
-def read(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def without_each_word(text: str) -> list[str]:
@@ -105,6 +107,31 @@ def summarize(rows: dict, labels: dict, signal: str) -> dict:
     }
 
 
+OUTCOMES = {  # Truth: (still FOUND, now NOT_FOUND)
+    "absent": ("false match accepted", "false match rejected"),
+    "correct": ("genuine match kept", "genuine match lost"),
+    "borderline": ("borderline match kept", "borderline match lost"),
+    "wrong": ("wrong frame returned", "wrong frame rejected"),
+    "unclear": ("unclear, returned", "unclear, rejected"),
+}
+
+
+def compare(before: list[dict], after: list[dict], labels: dict) -> dict:
+    """Judge each baseline frame, then report whether the rule kept or rejected it."""
+    old, new = ({answer["id"]: answer for answer in answers} for answers in (before, after))
+    rows = []
+    for query, label in labels.items():
+        first, second = old[query], new[query]
+        if second["status"] == "FOUND" and second != first:
+            raise ValueError(f"{query}: the rule changed a returned frame or score")
+        truth = label.get("frame") or label.get("evidence") or verdict(label, first["video_id"], first["time_s"])
+        rows.append({
+            "id": query, "baseline_frame_is": truth, "before": first, "after": second,
+            "outcome": OUTCOMES[truth][second["status"] == "NOT_FOUND"],
+        })
+    return {"totals": dict(Counter(row["outcome"] for row in rows)), "queries": rows}
+
+
 def main() -> None:
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -112,7 +139,19 @@ def main() -> None:
     for name in ("index", "queries", "labels", "out"):
         calibrate.add_argument(f"--{name}", type=Path, required=True)
     calibrate.add_argument("--device", default="auto")
+    comparison = commands.add_parser("compare")
+    for name in ("before", "after", "out"):
+        comparison.add_argument(f"--{name}", type=Path, required=True)
+    comparison.add_argument("--labels", type=Path, nargs="+", required=True)
     args = parser.parse_args()
+
+    if args.command == "compare":
+        before, after = read(args.before), read(args.after)
+        groups = {path.as_posix(): compare(before, after, read(path)) for path in args.labels}
+        for name, group in groups.items():
+            print(name, json.dumps(group["totals"]))
+        args.out.write_text(json.dumps(groups, indent=2) + "\n", encoding="utf-8")
+        return
 
     rows, labels = measure(args.index, read(args.queries), args.device), read(args.labels)
     summary = {signal: summarize(rows, labels, signal) for signal in ("raw_score", "above_typical", "drop_a_word")}

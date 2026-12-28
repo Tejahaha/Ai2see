@@ -13,6 +13,8 @@ from .frames import sampled_frames, video_paths, view_boxes
 
 INDEX_FILE = "frames.npz"
 INDEX_VERSION = 2
+# A best frame below this score means NOT_FOUND. Chosen on the Stage 3 calibration queries for this model only.
+MIN_SCORE = 0.1085
 
 
 @dataclass
@@ -158,9 +160,12 @@ def search_index(
         scores = np.maximum.reduceat(view_scores, frame_rows)
         # Frames are in video ID and timestamp order, so argmax breaks ties consistently.
         winner = int(np.argmax(scores))
-        answers.append({
-            "id": query["id"], "status": "FOUND", **index.match(frame_rows[winner], scores[winner]),
-        })
+        if scores[winner] < MIN_SCORE:
+            answers.append({"id": query["id"], "status": "NOT_FOUND"})
+        else:
+            answers.append({
+                "id": query["id"], "status": "FOUND", **index.match(frame_rows[winner], scores[winner]),
+            })
         timings.append((perf_counter() - start) * 1000)
         if include_top_matches:
             best = np.argsort(-scores, kind="stable")[:5]

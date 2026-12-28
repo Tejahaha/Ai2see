@@ -25,7 +25,7 @@ def main() -> None:
     index.add_argument("--sample-hz", type=positive_int, default=2)
     index.add_argument("--batch-size", type=positive_int, default=32)
 
-    search = commands.add_parser("search", help="Return one frame per query from a saved index.")
+    search = commands.add_parser("search", help="Return one frame or NOT_FOUND per query from a saved index.")
     search.add_argument("--index", type=Path, required=True)
     search.add_argument("--queries", type=Path, required=True)
     search.add_argument("--out", type=Path, required=True)

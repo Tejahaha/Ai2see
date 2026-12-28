@@ -2,9 +2,13 @@
 
 ## Stage 3
 
-- Search returns `NOT_FOUND` when the best frame scores below 0.1085. The index and the `FOUND` answers are unchanged.
-- Chose the cutoff on 28 separate calibration requests. Two other signals were tested and not clearly better.
-- The rule rejects 4 of 14 absent calibration requests, but none of the four absent requests in Q14–Q20. It loses no genuine match.
+- Search asks a small vision model, Qwen3-VL-2B, whether each of the top three frames shows the request. It returns the best-ranked frame that passes, or `NOT_FOUND`.
+- Chose the threshold on 28 separate calibration requests: 14 of 14 false requests rejected, 1 of 10 genuine matches lost.
+- The checker rejects all four absent requests in Q14–Q20 and four of five near-matches in the new test set. In Q01–Q13, three correct answers become `NOT_FOUND`.
+- It replaces a first rule, a score cutoff of 0.1085, which rejected none of the four absent requests in Q14–Q20.
+- The index keeps a shrunken copy of each frame and grows from 10 to 100 MB for the four clips. Raised the index version. Rebuild any Stage 2 index.
+- The first search downloads another 4.3 GB. Both commands show progress on stderr.
+- Renamed the search metrics from `warm_query_ms_*` to `query_ms_*`, because they now include the checker.
 - The contact sheet labels rejected queries, and new tests cover the rule without a video or model.
 
 ## Stage 2

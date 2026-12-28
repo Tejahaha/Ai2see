@@ -1,70 +1,95 @@
 # Stage 3 · When should search return nothing?
 
-Search now returns `NOT_FOUND` when the best frame scores below **0.1085**. **On the 20 supplied queries this changes nothing: none of the four absent requests is rejected, and no genuine match is lost.** The rule only works on requests that have nothing to do with the videos.
+Search still ranks frames as in Stage 2. A small vision model, the checker, now looks at the top three and answers yes or no. Search returns the best-ranked frame that passes, or `NOT_FOUND` if none does.
 
-| Group | False matches rejected | Genuine matches lost |
-| --- | ---: | ---: |
-| Calibration, used to choose the cutoff | 4 of 14 | 0 of 10 |
-| Q01–Q13, not used for tuning | None to reject | 0 of 8 |
-| Q14–Q20, not scored until the cutoff was fixed | **0 of 4** | 0 of 2 |
+**It rejects most false requests, but it also rejects some real matches.** It rejects all four absent requests in Q14–Q20 and four of the five new near-matches. In Q01–Q13 it turns three correct answers into `NOT_FOUND`.
 
-Q03, a borderline match, is also kept. Q10–Q13 and Q19 have evidence in the videos, but the search returns the wrong frame. The cutoff does not reject those either.
+## Results
+
+Each group is separate, because the groups are not equally independent.
+
+| Group | System | Right frame | Wrong frame | Evidence exists, but `NOT_FOUND` | False request accepted |
+| --- | --- | ---: | ---: | ---: | ---: |
+| **T01–T10**, new and scored once | Always `FOUND` | 2, and 3 to check | 0 | 0 | 5 of 5 |
+| 5 present, 5 near-matches | Score cutoff | 1, and 3 to check | 0 | 1 | 5 of 5 |
+| | **Checker** | 3, and 1 to check | 0 | 1 | **1 of 5** |
+| **Q14–Q20**, already seen | Always `FOUND` | 2 | 1 | 0 | 4 of 4 |
+| 3 present, 4 absent | Score cutoff | 2 | 1 | 0 | 4 of 4 |
+| | **Checker** | 2 | 0 | 1 | **0 of 4** |
+| **Q01–Q13**, already seen | Always `FOUND` | 8, and 1 borderline | 4 | 0 | None to reject |
+| All present | Score cutoff | 8, and 1 borderline | 4 | 0 | None to reject |
+| | **Checker** | **5**, and 1 borderline | 2, and 1 to check | **4** | None to reject |
+| **Calibration**, used to choose the threshold | Always `FOUND` | 10 | 3 | 0 | 14 of 14 |
+| 13 present, 14 absent, 1 unclear | Score cutoff | 10 | 2 | 1 | 10 of 14 |
+| | **Checker** | 9 | 0 | 4 | **0 of 14** |
+
+**Q14–Q20 are not an independent test of the checker.** I had already seen the cutoff fail on them, and that failure is why I tried a checker. T01–T10 are the only requests that were unseen when the wording and threshold were fixed. Q01–Q13 were not used for tuning, but their Stage 2 results were known.
+
+"To check" means that I have not judged that frame yet. They are Q10 at V3 31.0, T08 at V3 7.5, and the frames ranked first for T03 (V1 44.0) and T06 (V2 15.5).
+
+## Evidence exists, but the answer is NOT_FOUND
+
+| Request | Frame ranked first | What was lost |
+| --- | --- | --- |
+| Q05, pedestrian after the bus and bicycle are gone | Right | **A correct answer** |
+| Q06, camouflage backpack on a black bench | Right | **A correct answer** |
+| Q07, small red fire hydrant | Right | **A correct answer** |
+| C07, wire magazine rack | Right | **A correct answer** |
+| T06, silver sedan beside a dark gray coupe | To check. The agent reads it as right | Probably a correct answer |
+| Q11, Q19, C05, C08, C11 | Wrong | Nothing. The search had the wrong frame |
+
+Two likely reasons, which I did not test:
+- Q05 asks about something that happened earlier. One frame cannot show that the bus is gone.
+- Q06, Q07 and C07 are about small or dark objects, and the checker gave them middling scores.
+
+The checker also accepts wrong frames: Q12 and Q13 are still wrong, and T04 is a false match. T04 asks for a man in a gray sweatshirt sitting behind the table. He is standing, and a woman is sitting.
 
 ## The rule and how it was chosen
 
-The rule compares one number, the best frame's score, with one fixed cutoff. I chose the cutoff on 28 separate calibration requests, not on the supplied queries: 14 with evidence in the videos and 14 without.
+- **Model:** [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/tree/89644892e4d85e24eaac8bacfd4f463576704203) at a pinned revision, in half precision.
+- **Input:** the whole frame and the view that matched best, both from the index.
+- **Question:** "Is every object, color, action and place in this request clearly visible? Answer yes or no."
+- **Score:** P(yes) / (P(yes) + P(no)) for the first word of the reply. A frame passes at **0.8982** or more.
 
-The selection method was fixed first: lose at most 1 in 10 genuine matches, then reject as many absent requests as possible, and place the cutoff midway between the two neighboring scores. A match is genuine only if the returned frame is right. Three requests with evidence but a wrong frame, and one unclear request, were left out.
+I chose the threshold on 28 separate calibration requests. The method was fixed before scoring: lose at most one genuine match, then reject as many false requests as possible, and place the threshold midway between the two neighboring scores. I would continue only if it rejected at least 9 of 14 false requests and lost at most 1 of 10 genuine matches.
 
-I compared three signals from the same model. Another signal would replace the raw score only if its AUC was at least 0.10 higher and it rejected at least two more absent requests.
-
-| Signal | AUC | Absent rejected | Genuine lost | Added time per query, GPU / CPU |
+| Calibration run | Frames checked | False requests rejected | Genuine matches lost | Threshold |
 | --- | ---: | ---: | ---: | ---: |
-| **Raw score of the best frame** | 0.664 | 4 of 14 | 0 of 10 | None |
-| Best score minus the query's median frame score | 0.693 | 6 of 14 | 1 of 10 | 0.1 / 0.1 ms |
-| Largest rise when one word is removed | 0.693 | 5 of 14 | 1 of 10 | 12.3 / 91 ms |
+| Trial, frames read from the videos | 5 | 14 of 14 | 1 of 10 | 0.9411 |
+| Trial, a stricter question | 5 | 13 of 14 | 1 of 10 | 0.9742 |
+| **Final code, frames read from the index** | 3 | 14 of 14 | 1 of 10 | **0.8982** |
 
-**Neither of the other two signals was clearly better, so I kept the raw score.** An AUC of 0.5 is chance, so all three are weak.
+**The old score cutoff is gone.** My first rule returned `NOT_FOUND` below a score of 0.1085. It rejected 4 of 14 false calibration requests and none of the four in Q14–Q20. The checker rejects everything that the cutoff rejected in calibration, so I removed it before scoring T01–T10. It would also have lost T01, a real match with a score of 0.087. Two other signals from the ranking model were no better, and [signals.json](calibration/signals.json) has the numbers.
 
-**A separate checker model was considered and not used.** Qwen3-VL-2B could answer yes or no for the top frames. I left it out because of its size and speed: a 4.3 GB download, 90 to 170 MB of stored frames in the index, and slow searches without a GPU. I did not measure its accuracy or speed.
+## Cost
 
-## Results on all 20 queries
+Measured on the test laptop, an RTX 5050 with 8 GB.
 
-The answers are identical before and after the rule, so one column covers both.
+| | Stage 2 | Now, GPU | Now, CPU |
+| --- | ---: | ---: | ---: |
+| Search, first frame passes | 5 ms | 0.7 s | about 7 s |
+| Search, `NOT_FOUND` after three frames | 5 ms | 2.0 to 2.6 s | 20 to 24 s |
+| Loading the checker, once per run | None | 6 s | 5 s |
+| Peak GPU memory of the checker | None | 5.0 GB | None |
+| Peak RAM during search | Not measured | 6.2 GB | 5.6 GB |
+| Indexing the four clips | 43 s | 56 s | 96 s |
+| Index size | 10.4 MB | 99.5 MB | 99.5 MB |
+| Download, once | 1.5 GB | 5.8 GB | 5.8 GB |
 
-| Query | Answer, before and after | Score | Judgment |
-| --- | --- | ---: | --- |
-| Q01 | V1 51.0 | 0.158 | Genuine match kept |
-| Q02 | V2 16.5 | 0.169 | Genuine match kept |
-| Q03 | V2 32.5 | 0.163 | Borderline match kept |
-| Q04 | V1 28.5 | 0.162 | Genuine match kept |
-| Q05 | V2 49.5 | 0.145 | Genuine match kept |
-| Q06 | V1 2.0 | 0.126 | Genuine match kept |
-| Q07 | V2 47.0 | 0.123 | Genuine match kept |
-| Q08 | V3 34.0 | 0.151 | Genuine match kept |
-| Q09 | V4 12.0 | 0.173 | Genuine match kept |
-| Q10 | V3 36.0 | 0.199 | Wrong frame |
-| Q11 | V1 0.5 | 0.137 | Wrong frame |
-| Q12 | V3 53.0 | 0.162 | Wrong frame |
-| Q13 | V4 39.0 | 0.190 | Wrong frame |
-| Q14 | V3 35.5 | 0.159 | **False match accepted.** No cyclist in the gym |
-| Q15 | V1 40.0 | 0.135 | Genuine match kept |
-| Q16 | V2 19.5 | 0.149 | **False match accepted.** The bus is white, not yellow |
-| Q17 | V1 6.0 | 0.136 | Genuine match kept |
-| Q18 | V4 8.5 | 0.147 | **False match accepted.** No motorcycle helmet |
-| Q19 | V4 28.0 | 0.148 | Wrong frame. The exchange is at 51.0 to 51.5 s |
-| Q20 | V1 3.0 | 0.144 | **False match accepted.** No bicycle by the pink bench |
-
-**Why it fails on these.** The four absent requests describe the right place with one wrong detail, and the score mostly rewards the place. All four score higher than both genuine matches in the same group, Q15 and Q17. I checked this after the evaluation and did not change the cutoff: rejecting even one of the four would lose 4 of the 10 genuine matches, and rejecting all four would lose 7.
+- The 20 queries took 30 s on the GPU and 5.0 minutes on the CPU, without loading.
+- The index grew because it now holds one JPEG per sampled frame, at most 1280 pixels on the longer side. Search does not need the videos.
+- The first version of the checker took 2.4 s per frame and reserved 13.5 GB over a full run. Smaller images and freeing the memory after each frame fixed both.
+- Q05 to Q07 took 23 to 28 s on the CPU because tests were running at the same time.
+- The checker runs on the CPU if less than 6 GB of GPU memory is free.
 
 ## Limits
 
-- **The cutoff is fragile.** It sits in a gap of only 0.0011, between "police car" at 0.1079 (absent) and "trash can" at 0.1091 (genuine). One more calibration request could move it.
-- **It rejects unrelated requests better than near-matches.** In calibration it rejected the elephant, the swing, the police car and the motorcycle. It accepted near-matches such as pizza boxes by the lockers, a blue hydrant and a person in an orange top.
-- It also rejected one calibration request that does have evidence, camouflage pants in the hallway. The search had returned the wrong frame for it.
-- The groups are small, and the calibration requests come from the same four videos. The cutoff fits only this model.
+- **The checker costs correct answers.** On Q01–Q20 the right frames fall from 10 to 7, while the accepted false requests fall from 4 to 0.
+- The groups are small, and all requests come from the same four videos. The threshold fits only this model, question and image size.
+- It can only pick from three frames. If the search ranks the right frame lower, the best result is `NOT_FOUND`.
+- GPU and CPU gave the same 20 answers, but the checker's score differed by up to 0.08. A request close to the threshold could get a different answer on another machine.
 - C14, a person talking on a phone in the gym, is unclear and was left out. No phone is visible, and he may be drinking.
-- 22 of the 28 calibration requests were scored while planning, before I confirmed their labels. The scores of Q01–Q13 had also been seen, but were not used to choose the cutoff.
+- I confirmed the first-ranked calibration frames by eye, and the two lower-ranked frames that the checker returned, C04 and C06. The agent judged the other lower-ranked frames, before any checker score.
 - Absence was judged from one frame per second in V2, V3 and V4, and one every 6 seconds in V1. A very short event could have been missed.
 
 ## Reproduce
@@ -72,35 +97,41 @@ The answers are identical before and after the rule, so one column covers both.
 ```powershell
 python main.py index --videos videos --out index
 python main.py search --index index --queries submission/stage3/queries.json --out answers.json
-python scripts/stage3_evaluate.py calibrate --index index --queries submission/stage3/calibration/queries.json --labels submission/stage3/calibration/labels.json --out signals.json
+python scripts/stage3_checker_evaluate.py calibrate --index index --queries submission/stage3/calibration/queries.json --review submission/stage3/calibration/review.json --out checker-scores.json
 python -m unittest discover -s tests -v
 ```
 
-The rule adds no measurable search time and does not change the index. The unchanged Stage 2 system is the tag `stage-2`.
+The unchanged Stage 2 system is the tag `stage-2`. The version with the score cutoff is commit `4be1a21`.
 
 | File | Content |
 | --- | --- |
-| [calibration/queries.json](calibration/queries.json), [labels.json](calibration/labels.json) | The 28 calibration requests and my labels |
-| [calibration/signals.json](calibration/signals.json) | The three signals for each request, and the cutoffs |
-| [calibration/compared-with-baseline.json](calibration/compared-with-baseline.json) | The rule applied to the calibration requests |
-| [baseline/answers.json](baseline/answers.json) | Answers from the unchanged Stage 2 system |
-| [with-cutoff/answers.json](with-cutoff/answers.json) | Answers with the rule |
-| [with-cutoff/compared-with-baseline.json](with-cutoff/compared-with-baseline.json) | Judgment for each of the 20 queries |
+| [with-checker/answers.json](with-checker/answers.json), [top-matches.json](with-checker/top-matches.json) | Answers for the 20 queries, and the checker's score for each frame |
+| [with-checker/three-systems.json](with-checker/three-systems.json) | The three systems on Q01–Q13 and Q14–Q20 |
+| [test/](test/) | T01–T10: requests, labels, accepted time ranges, answers and comparison |
+| [calibration/checker-scores.json](calibration/checker-scores.json) | The final calibration run and the chosen threshold |
+| [calibration/review.json](calibration/review.json), [labels.json](calibration/labels.json) | Judgments of the checked frames, and my labels |
+| [trial/](trial/) | Raw scores of the trial |
+| [baseline/](baseline/), [with-cutoff/](with-cutoff/) | Answers of the Stage 2 system and of the first rule |
 | [review.json](review.json) | My labels for Q14–Q20. Q01–Q13 use the [Stage 2 labels](../stage2/review.json) |
 
-Contact sheets: [baseline](baseline/contact-sheet.jpg) and [with the cutoff](with-cutoff/contact-sheet.jpg).
+Contact sheets: [baseline](baseline/contact-sheet.jpg), [checker](with-checker/contact-sheet.jpg) and [T01–T10](test/contact-sheet.jpg).
 
 ## Agent log
 
-**Instruction:** test three signals on the calibration set only, and keep the raw score unless another is clearly better. **Check:** the agent committed the signals and the selection rule before scoring them, then compared AUC and rejections at the same loss limit. **Decision:** keep the raw score, fix the cutoff at 0.1085, and leave it there after the evaluation showed that it rejects none of the four.
+**Instruction 1:** test three signals from the ranking model on the calibration set only. **Decision:** keep the raw score with a cutoff of 0.1085. It then rejected none of the four near-matches.
 
-**My checks:** I confirmed every label by eye. The agent had marked C14 correct, and I changed it to unclear.
+**Instruction 2:** try a small local vision model as a checker, with at most two questions, and stop if it misses the limits. **Decision:** it passed, so I had it built in.
+
+**Instruction 3:** store the frames, make the checker fit in 8 GB, calibrate again with the same rule, then score T01–T10 once. **Decision:** the threshold became 0.8982, and nothing changed after T01–T10.
+
+**My checks:** I confirmed every calibration and test label by eye. The agent had marked C14 correct, and I changed it to unclear. The agent had proposed T03 as a newspaper, and I corrected it to a magazine.
 
 **The agent's checks:**
-- Git history shows the order: signals and rule in `d007042`, labels and cutoff in `75539b6`, and the first scores for Q14–Q20 in `f4c4849`.
-- The baseline answers for Q01–Q13 are the same as in Stage 2.
-- Both required commands ran as written in a clean clone, and search ran with the videos moved away. GPU and CPU gave the same 20 answers.
-- A renamed clip and new query IDs worked, including one `NOT_FOUND`.
-- The new test fails when the rule is switched off. The Q12 footage test from Stage 2 is still an expected failure.
+- Git history shows the order: rule in `7de90b9`, threshold in `47f8ad3`, accepted time ranges for T01–T10 in `5b97b4c`, and their only scores in `a446000`. The search code did not change between `7f08c30` and that run.
+- The ranking is unchanged. The first-ranked frame and score of all 20 queries and 28 calibration requests match the earlier version.
+- `main.py search` gave the same 28 calibration answers as the calibration script.
+- A clean copy with a fresh install, on the CPU build of PyTorch, ran both required commands. Search ran with the videos moved away. The large weights were copied in to save a second 5.8 GB download, and the checker's small files were downloaded.
+- Search also ran with the network blocked, once the weights were there.
+- The new tests fail when the threshold is ignored or when more than three frames are checked. The Q12 footage test from Stage 2 is still an expected failure.
 
 Dataset attribution is in [CREDIT.txt](CREDIT.txt).

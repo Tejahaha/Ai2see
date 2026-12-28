@@ -1,4 +1,4 @@
-"""Choose the checker's first threshold on the calibration queries, then compare four systems.
+"""Choose the checker's first threshold on the calibration queries, then compare five systems.
 
 `calibrate` belongs to the first round. Run it at commit 7f08c30. It scores the frames that the search would check, with the search's own code and stored images.
 The rule is the one from the trial, fixed before scoring: the threshold may lose at most one genuine match
@@ -6,7 +6,7 @@ and then rejects as many false requests as possible. Fewer lost matches break a 
 between two neighboring scores. Go only if at least 9 of 14 false requests are rejected and at most 1
 genuine match is lost.
 
-`compare` judges always answering FOUND, the old score cutoff, the first checker settings and the final ones.
+`compare` judges always answering FOUND, the old score cutoff, the two earlier checker versions and the final one.
 With --labels it also counts the pairs in which both answers are right.
 The human reviews are used here and never by the search.
 """
@@ -24,7 +24,7 @@ from stage2_compare import read, verdict
 
 
 OLD_CUTOFF = 0.1085
-SYSTEMS = ("always_found", "cutoff", "first_checker", "checker")
+SYSTEMS = ("always_found", "cutoff", "first_checker", "second_checker", "checker")
 
 
 def returned(matches: list[dict], threshold: float) -> dict | None:
@@ -77,14 +77,16 @@ def judge(review: dict, answer: dict | None) -> str:
     return verdict(review, answer["video_id"], answer["time_s"])
 
 
-def compare(answers: list[dict], first: list[dict], top_matches: list[dict], reviews: dict, labels: dict) -> dict:
-    checked, earlier = ({answer["id"]: answer for answer in one} for one in (answers, first))
+def compare(
+    answers: list[dict], first: list[dict], second: list[dict], top_matches: list[dict], reviews: dict, labels: dict,
+) -> dict:
+    final, one, two = ({answer["id"]: answer for answer in run} for run in (answers, first, second))
     rows = {}
     for query in (query for query in top_matches if query["id"] in reviews):
         name, best = query["id"], query["matches"][0]
         systems = {
             "always_found": best, "cutoff": best if best["score"] >= OLD_CUTOFF else None,
-            "first_checker": earlier[name], "checker": checked[name],
+            "first_checker": one[name], "second_checker": two[name], "checker": final[name],
         }
         rows[name] = {
             system: {**({key: match[key] for key in ("video_id", "time_s")} if match and "time_s" in match else {}),
@@ -112,7 +114,7 @@ def main() -> None:
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     calibration, comparison = commands.add_parser("calibrate"), commands.add_parser("compare")
-    for command, names in ((calibration, ("index", "queries", "review")), (comparison, ("answers", "first", "top-matches"))):
+    for command, names in ((calibration, ("index", "queries", "review")), (comparison, ("answers", "first", "second", "top-matches"))):
         for name in (*names, "out"):
             command.add_argument(f"--{name}", type=Path, required=True)
     calibration.add_argument("--device", default="auto")
@@ -126,7 +128,7 @@ def main() -> None:
     else:
         result = {
             path.as_posix(): compare(
-                read(args.answers), read(args.first), read(args.top_matches), read(path),
+                read(args.answers), read(args.first), read(args.second), read(args.top_matches), read(path),
                 read(args.labels) if args.labels else {},
             ) for path in args.review
         }

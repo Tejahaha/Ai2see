@@ -21,6 +21,12 @@
         "not found": 4,
         "unclear, found": 1
       },
+      "second_checker": {
+        "absent, not found": 14,
+        "correct": 10,
+        "not found": 3,
+        "unclear, found": 1
+      },
       "checker": {
         "absent, not found": 14,
         "correct": 10,
@@ -35,6 +41,11 @@
         "C07": "correct",
         "C08": "wrong",
         "C11": "wrong"
+      },
+      "evidence_exists_but_second_checker_says_not_found": {
+        "C05": "wrong",
+        "C07": "correct",
+        "C08": "wrong"
       },
       "evidence_exists_but_checker_says_not_found": {
         "C05": "wrong",
@@ -59,9 +70,14 @@
           "time_s": 8.5,
           "outcome": "correct"
         },
-        "checker": {
+        "second_checker": {
           "video_id": "V1",
           "time_s": 8.5,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V1",
+          "time_s": 4.5,
           "outcome": "correct"
         }
       },
@@ -81,9 +97,14 @@
           "time_s": 5.5,
           "outcome": "correct"
         },
-        "checker": {
+        "second_checker": {
           "video_id": "V2",
           "time_s": 5.5,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V2",
+          "time_s": 47.0,
           "outcome": "correct"
         }
       },
@@ -103,9 +124,14 @@
           "time_s": 39.5,
           "outcome": "correct"
         },
-        "checker": {
+        "second_checker": {
           "video_id": "V4",
           "time_s": 39.5,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V4",
+          "time_s": 28.0,
           "outcome": "correct"
         }
       },
@@ -125,9 +151,14 @@
           "time_s": 20.0,
           "outcome": "correct"
         },
-        "checker": {
+        "second_checker": {
           "video_id": "V2",
           "time_s": 20.0,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V2",
+          "time_s": 50.5,
           "outcome": "correct"
         }
       },
@@ -143,6 +174,9 @@
           "outcome": "wrong"
         },
         "first_checker": {
+          "outcome": "not found"
+        },
+        "second_checker": {
           "outcome": "not found"
         },
         "checker": {
@@ -161,6 +195,11 @@
           "outcome": "correct"
         },
         "first_checker": {
+          "video_id": "V4",
+          "time_s": 11.5,
+          "outcome": "correct"
+        },
+        "second_checker": {
           "video_id": "V4",
           "time_s": 11.5,
           "outcome": "correct"
@@ -185,6 +224,9 @@
         "first_checker": {
           "outcome": "not found"
         },
+        "second_checker": {
+          "outcome": "not found"
+        },
         "checker": {
           "outcome": "not found"
         }
@@ -199,6 +241,9 @@
           "outcome": "not found"
         },
         "first_checker": {
+          "outcome": "not found"
+        },
+        "second_checker": {
           "outcome": "not found"
         },
         "checker": {
@@ -221,9 +266,14 @@
           "time_s": 51.0,
           "outcome": "correct"
         },
-        "checker": {
+        "second_checker": {
           "video_id": "V1",
           "time_s": 51.0,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V1",
+          "time_s": 42.5,
           "outcome": "correct"
         }
       },
@@ -243,9 +293,14 @@
           "time_s": 5.0,
           "outcome": "correct"
         },
-        "checker": {
+        "second_checker": {
           "video_id": "V1",
           "time_s": 5.0,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V1",
+          "time_s": 1.5,
           "outcome": "correct"
         }
       },
@@ -263,9 +318,14 @@
         "first_checker": {
           "outcome": "not found"
         },
-        "checker": {
+        "second_checker": {
           "video_id": "V2",
           "time_s": 23.0,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V2",
+          "time_s": 47.5,
           "outcome": "correct"
         }
       },
@@ -285,9 +345,14 @@
           "time_s": 50.0,
           "outcome": "correct"
         },
-        "checker": {
+        "second_checker": {
           "video_id": "V4",
           "time_s": 50.0,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V4",
+          "time_s": 32.5,
           "outcome": "correct"
         }
       },
@@ -303,6 +368,11 @@
           "outcome": "correct"
         },
         "first_checker": {
+          "video_id": "V3",
+          "time_s": 9.5,
+          "outcome": "correct"
+        },
+        "second_checker": {
           "video_id": "V3",
           "time_s": 9.5,
           "outcome": "correct"
@@ -329,6 +399,11 @@
           "time_s": 37.0,
           "outcome": "unclear, found"
         },
+        "second_checker": {
+          "video_id": "V3",
+          "time_s": 37.0,
+          "outcome": "unclear, found"
+        },
         "checker": {
           "video_id": "V3",
           "time_s": 37.0,
@@ -349,6 +424,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -367,6 +445,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -381,6 +462,9 @@
           "outcome": "absent, not found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {
@@ -401,6 +485,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -417,6 +504,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -431,6 +521,9 @@
           "outcome": "absent, not found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {
@@ -451,6 +544,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -467,6 +563,9 @@
           "outcome": "absent, found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {
@@ -487,6 +586,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -503,6 +605,9 @@
           "outcome": "absent, found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {
@@ -523,6 +628,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -539,6 +647,9 @@
           "outcome": "absent, found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {
@@ -559,6 +670,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -573,6 +687,9 @@
           "outcome": "absent, not found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {
@@ -599,6 +716,11 @@
         "correct": 2,
         "not found": 4
       },
+      "second_checker": {
+        "absent, not found": 6,
+        "correct": 2,
+        "not found": 4
+      },
       "checker": {
         "absent, not found": 6,
         "correct": 2,
@@ -610,6 +732,12 @@
         "C31": "correct"
       },
       "evidence_exists_but_first_checker_says_not_found": {
+        "C30": "correct",
+        "C31": "correct",
+        "C33": "correct",
+        "C34": "correct"
+      },
+      "evidence_exists_but_second_checker_says_not_found": {
         "C30": "correct",
         "C31": "correct",
         "C33": "correct",
@@ -637,6 +765,11 @@
           "time_s": 3.5,
           "outcome": "correct"
         },
+        "second_checker": {
+          "video_id": "V1",
+          "time_s": 3.5,
+          "outcome": "correct"
+        },
         "checker": {
           "video_id": "V1",
           "time_s": 3.5,
@@ -655,6 +788,9 @@
         "first_checker": {
           "outcome": "not found"
         },
+        "second_checker": {
+          "outcome": "not found"
+        },
         "checker": {
           "outcome": "not found"
         }
@@ -669,6 +805,9 @@
           "outcome": "not found"
         },
         "first_checker": {
+          "outcome": "not found"
+        },
+        "second_checker": {
           "outcome": "not found"
         },
         "checker": {
@@ -687,6 +826,11 @@
           "outcome": "correct"
         },
         "first_checker": {
+          "video_id": "V3",
+          "time_s": 35.5,
+          "outcome": "correct"
+        },
+        "second_checker": {
           "video_id": "V3",
           "time_s": 35.5,
           "outcome": "correct"
@@ -711,6 +855,9 @@
         "first_checker": {
           "outcome": "not found"
         },
+        "second_checker": {
+          "outcome": "not found"
+        },
         "checker": {
           "outcome": "not found"
         }
@@ -727,6 +874,9 @@
           "outcome": "correct"
         },
         "first_checker": {
+          "outcome": "not found"
+        },
+        "second_checker": {
           "outcome": "not found"
         },
         "checker": {
@@ -747,6 +897,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -761,6 +914,9 @@
           "outcome": "absent, not found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {
@@ -781,6 +937,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -797,6 +956,9 @@
           "outcome": "absent, found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {
@@ -817,6 +979,9 @@
         "first_checker": {
           "outcome": "absent, not found"
         },
+        "second_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -833,6 +998,9 @@
           "outcome": "absent, found"
         },
         "first_checker": {
+          "outcome": "absent, not found"
+        },
+        "second_checker": {
           "outcome": "absent, not found"
         },
         "checker": {

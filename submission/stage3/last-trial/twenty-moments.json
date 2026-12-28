@@ -1,0 +1,2042 @@
+{
+ "Q01": [
+  {
+   "video_id": "V1",
+   "time_s": 51.0,
+   "chance_of_yes": 0.9669137999626533
+  },
+  {
+   "video_id": "V1",
+   "time_s": 48.5,
+   "chance_of_yes": 0.9796675204931348
+  },
+  {
+   "video_id": "V1",
+   "time_s": 55.5,
+   "chance_of_yes": 0.9770225223867096
+  },
+  {
+   "video_id": "V1",
+   "time_s": 57.5,
+   "chance_of_yes": 0.9740425118306575
+  },
+  {
+   "video_id": "V1",
+   "time_s": 43.0,
+   "chance_of_yes": 0.9740425201219732
+  },
+  {
+   "video_id": "V1",
+   "time_s": 9.0,
+   "chance_of_yes": 0.9669138554633051
+  },
+  {
+   "video_id": "V1",
+   "time_s": 59.5,
+   "chance_of_yes": 0.9757155362007089
+  },
+  {
+   "video_id": "V1",
+   "time_s": 3.0,
+   "chance_of_yes": 0.9848433343415679
+  },
+  {
+   "video_id": "V1",
+   "time_s": 0.5,
+   "chance_of_yes": 0.9796675196252141
+  },
+  {
+   "video_id": "V1",
+   "time_s": 21.5,
+   "chance_of_yes": 0.9740425297241545
+  },
+  {
+   "video_id": "V1",
+   "time_s": 14.5,
+   "chance_of_yes": 0.9796675399491336
+  },
+  {
+   "video_id": "V1",
+   "time_s": 53.5,
+   "chance_of_yes": 0.9706876279953874
+  },
+  {
+   "video_id": "V1",
+   "time_s": 45.5,
+   "chance_of_yes": 0.9706876000984894
+  },
+  {
+   "video_id": "V1",
+   "time_s": 11.5,
+   "chance_of_yes": 0.9758952830734713
+  },
+  {
+   "video_id": "V1",
+   "time_s": 41.0,
+   "chance_of_yes": 0.9811266226153741
+  },
+  {
+   "video_id": "V1",
+   "time_s": 19.5,
+   "chance_of_yes": 0.9684474729484543
+  },
+  {
+   "video_id": "V1",
+   "time_s": 36.0,
+   "chance_of_yes": 0.9787437322001602
+  },
+  {
+   "video_id": "V1",
+   "time_s": 5.0,
+   "chance_of_yes": 0.9740424797695454
+  },
+  {
+   "video_id": "V1",
+   "time_s": 16.5,
+   "chance_of_yes": 0.9706876298083094
+  },
+  {
+   "video_id": "V1",
+   "time_s": 25.5,
+   "chance_of_yes": 0.9653083485813062
+  }
+ ],
+ "Q02": [
+  {
+   "video_id": "V2",
+   "time_s": 16.5,
+   "chance_of_yes": 0.97032652791327
+  },
+  {
+   "video_id": "V2",
+   "time_s": 21.5,
+   "chance_of_yes": 0.9571987861473649
+  },
+  {
+   "video_id": "V2",
+   "time_s": 19.0,
+   "chance_of_yes": 0.9814787538319844
+  },
+  {
+   "video_id": "V2",
+   "time_s": 14.5,
+   "chance_of_yes": 0.893308780657106
+  },
+  {
+   "video_id": "V2",
+   "time_s": 23.5,
+   "chance_of_yes": 0.2794499170244412
+  },
+  {
+   "video_id": "V2",
+   "time_s": 42.0,
+   "chance_of_yes": 0.00025533875363321023
+  },
+  {
+   "video_id": "V2",
+   "time_s": 26.0,
+   "chance_of_yes": 0.0003448182225851447
+  },
+  {
+   "video_id": "V2",
+   "time_s": 50.0,
+   "chance_of_yes": 0.020081304246088005
+  },
+  {
+   "video_id": "V2",
+   "time_s": 58.5,
+   "chance_of_yes": 0.11057643693038259
+  },
+  {
+   "video_id": "V2",
+   "time_s": 31.5,
+   "chance_of_yes": 0.00023499266327372092
+  },
+  {
+   "video_id": "V2",
+   "time_s": 45.5,
+   "chance_of_yes": 0.00026153924188114974
+  },
+  {
+   "video_id": "V2",
+   "time_s": 55.5,
+   "chance_of_yes": 0.06932187273806598
+  },
+  {
+   "video_id": "V2",
+   "time_s": 37.5,
+   "chance_of_yes": 0.0003278376827341824
+  },
+  {
+   "video_id": "V2",
+   "time_s": 7.0,
+   "chance_of_yes": 0.0003448182079792202
+  },
+  {
+   "video_id": "V2",
+   "time_s": 28.5,
+   "chance_of_yes": 0.00023061586706709603
+  },
+  {
+   "video_id": "V2",
+   "time_s": 4.0,
+   "chance_of_yes": 0.0003208125601093221
+  },
+  {
+   "video_id": "V2",
+   "time_s": 0.0,
+   "chance_of_yes": 0.0002282268324026424
+  },
+  {
+   "video_id": "V2",
+   "time_s": 33.5,
+   "chance_of_yes": 0.0003017164413833453
+  },
+  {
+   "video_id": "V2",
+   "time_s": 53.5,
+   "chance_of_yes": 0.08115345025629722
+  },
+  {
+   "video_id": "V2",
+   "time_s": 40.0,
+   "chance_of_yes": 0.0003017164442201418
+  }
+ ],
+ "Q03": [
+  {
+   "video_id": "V2",
+   "time_s": 32.5,
+   "chance_of_yes": 0.9955104869489503
+  },
+  {
+   "video_id": "V2",
+   "time_s": 35.5,
+   "chance_of_yes": 0.9937703095739863
+  },
+  {
+   "video_id": "V2",
+   "time_s": 57.0,
+   "chance_of_yes": 0.02238503330824516
+  },
+  {
+   "video_id": "V2",
+   "time_s": 37.5,
+   "chance_of_yes": 0.9938340538795983
+  },
+  {
+   "video_id": "V2",
+   "time_s": 49.5,
+   "chance_of_yes": 0.026020020179633566
+  },
+  {
+   "video_id": "V2",
+   "time_s": 54.0,
+   "chance_of_yes": 0.03777957504959637
+  },
+  {
+   "video_id": "V2",
+   "time_s": 51.5,
+   "chance_of_yes": 0.022385034887586353
+  },
+  {
+   "video_id": "V2",
+   "time_s": 15.0,
+   "chance_of_yes": 0.012352373847841172
+  },
+  {
+   "video_id": "V2",
+   "time_s": 30.5,
+   "chance_of_yes": 0.9946392488785751
+  },
+  {
+   "video_id": "V2",
+   "time_s": 20.5,
+   "chance_of_yes": 0.022139780405181716
+  },
+  {
+   "video_id": "V2",
+   "time_s": 3.5,
+   "chance_of_yes": 0.025603031776866833
+  },
+  {
+   "video_id": "V2",
+   "time_s": 47.5,
+   "chance_of_yes": 0.02856135741621117
+  },
+  {
+   "video_id": "V2",
+   "time_s": 11.0,
+   "chance_of_yes": 0.017738720001344466
+  },
+  {
+   "video_id": "V2",
+   "time_s": 7.5,
+   "chance_of_yes": 0.014439298320356968
+  },
+  {
+   "video_id": "V2",
+   "time_s": 23.0,
+   "chance_of_yes": 0.02326024276273172
+  },
+  {
+   "video_id": "V2",
+   "time_s": 59.5,
+   "chance_of_yes": 0.03789680335059259
+  },
+  {
+   "video_id": "V2",
+   "time_s": 25.5,
+   "chance_of_yes": 0.04152260322148319
+  },
+  {
+   "video_id": "V2",
+   "time_s": 5.5,
+   "chance_of_yes": 0.017872151397457396
+  },
+  {
+   "video_id": "V2",
+   "time_s": 28.5,
+   "chance_of_yes": 0.9730645851130719
+  },
+  {
+   "video_id": "V2",
+   "time_s": 39.5,
+   "chance_of_yes": 0.025013936214028677
+  }
+ ],
+ "Q04": [
+  {
+   "video_id": "V1",
+   "time_s": 28.5,
+   "chance_of_yes": 0.9123666536334153
+  },
+  {
+   "video_id": "V1",
+   "time_s": 36.5,
+   "chance_of_yes": 0.9542242362982716
+  },
+  {
+   "video_id": "V1",
+   "time_s": 38.5,
+   "chance_of_yes": 0.9725953160667136
+  },
+  {
+   "video_id": "V1",
+   "time_s": 40.5,
+   "chance_of_yes": 0.9586823082455761
+  },
+  {
+   "video_id": "V1",
+   "time_s": 54.0,
+   "chance_of_yes": 0.9497247821574561
+  },
+  {
+   "video_id": "V1",
+   "time_s": 17.0,
+   "chance_of_yes": 0.9128129860993095
+  },
+  {
+   "video_id": "V1",
+   "time_s": 26.5,
+   "chance_of_yes": 0.9359978784958807
+  },
+  {
+   "video_id": "V1",
+   "time_s": 30.5,
+   "chance_of_yes": 0.9302027083528994
+  },
+  {
+   "video_id": "V1",
+   "time_s": 9.5,
+   "chance_of_yes": 0.9803944837660924
+  },
+  {
+   "video_id": "V1",
+   "time_s": 34.5,
+   "chance_of_yes": 0.9497247618354528
+  },
+  {
+   "video_id": "V1",
+   "time_s": 47.5,
+   "chance_of_yes": 0.9494392931323691
+  },
+  {
+   "video_id": "V1",
+   "time_s": 44.0,
+   "chance_of_yes": 0.9359978948968052
+  },
+  {
+   "video_id": "V1",
+   "time_s": 0.0,
+   "chance_of_yes": 0.949991267694238
+  },
+  {
+   "video_id": "V1",
+   "time_s": 50.0,
+   "chance_of_yes": 0.9430903230321154
+  },
+  {
+   "video_id": "V1",
+   "time_s": 22.0,
+   "chance_of_yes": 0.8636298516034521
+  },
+  {
+   "video_id": "V1",
+   "time_s": 56.0,
+   "chance_of_yes": 0.9434094998190928
+  },
+  {
+   "video_id": "V1",
+   "time_s": 12.5,
+   "chance_of_yes": 0.9497247667058887
+  },
+  {
+   "video_id": "V1",
+   "time_s": 24.5,
+   "chance_of_yes": 0.9280888875188846
+  },
+  {
+   "video_id": "V1",
+   "time_s": 19.0,
+   "chance_of_yes": 0.8992264981205803
+  },
+  {
+   "video_id": "V1",
+   "time_s": 3.0,
+   "chance_of_yes": 0.9707434878206613
+  }
+ ],
+ "Q05": [
+  {
+   "video_id": "V2",
+   "time_s": 49.5,
+   "chance_of_yes": 0.1145795941011637
+  },
+  {
+   "video_id": "V2",
+   "time_s": 34.5,
+   "chance_of_yes": 0.011886698150215877
+  },
+  {
+   "video_id": "V2",
+   "time_s": 17.0,
+   "chance_of_yes": 0.006044786867359546
+  },
+  {
+   "video_id": "V2",
+   "time_s": 52.5,
+   "chance_of_yes": 0.12242046966153938
+  },
+  {
+   "video_id": "V2",
+   "time_s": 15.0,
+   "chance_of_yes": 0.004887284518186469
+  },
+  {
+   "video_id": "V2",
+   "time_s": 23.5,
+   "chance_of_yes": 0.017763614863471732
+  },
+  {
+   "video_id": "V2",
+   "time_s": 42.0,
+   "chance_of_yes": 0.0030482373874591395
+  },
+  {
+   "video_id": "V2",
+   "time_s": 46.0,
+   "chance_of_yes": 0.013202350255034061
+  },
+  {
+   "video_id": "V2",
+   "time_s": 26.0,
+   "chance_of_yes": 0.012570538509090555
+  },
+  {
+   "video_id": "V2",
+   "time_s": 32.5,
+   "chance_of_yes": 0.023231311434425504
+  },
+  {
+   "video_id": "V2",
+   "time_s": 2.5,
+   "chance_of_yes": 0.004226242515999655
+  },
+  {
+   "video_id": "V2",
+   "time_s": 9.0,
+   "chance_of_yes": 0.0015558358332472015
+  },
+  {
+   "video_id": "V2",
+   "time_s": 11.0,
+   "chance_of_yes": 0.002161990672004989
+  },
+  {
+   "video_id": "V2",
+   "time_s": 55.0,
+   "chance_of_yes": 0.13389190246081845
+  },
+  {
+   "video_id": "V2",
+   "time_s": 21.0,
+   "chance_of_yes": 0.003922882127260195
+  },
+  {
+   "video_id": "V2",
+   "time_s": 0.0,
+   "chance_of_yes": 0.005693078328918267
+  },
+  {
+   "video_id": "V2",
+   "time_s": 4.5,
+   "chance_of_yes": 0.007748353893338961
+  },
+  {
+   "video_id": "V2",
+   "time_s": 29.0,
+   "chance_of_yes": 0.05315675919021671
+  },
+  {
+   "video_id": "V2",
+   "time_s": 38.0,
+   "chance_of_yes": 0.008200082314249589
+  },
+  {
+   "video_id": "V2",
+   "time_s": 13.0,
+   "chance_of_yes": 0.0018542352057395678
+  }
+ ],
+ "Q06": [
+  {
+   "video_id": "V1",
+   "time_s": 2.0,
+   "chance_of_yes": 0.696212292613358
+  },
+  {
+   "video_id": "V1",
+   "time_s": 5.5,
+   "chance_of_yes": 0.322906919778906
+  },
+  {
+   "video_id": "V1",
+   "time_s": 8.0,
+   "chance_of_yes": 0.7267757765016221
+  },
+  {
+   "video_id": "V1",
+   "time_s": 48.5,
+   "chance_of_yes": 0.6920675792980003
+  },
+  {
+   "video_id": "V1",
+   "time_s": 46.5,
+   "chance_of_yes": 0.7921480882632965
+  },
+  {
+   "video_id": "V1",
+   "time_s": 54.5,
+   "chance_of_yes": 0.7665012877735533
+  },
+  {
+   "video_id": "V1",
+   "time_s": 0.0,
+   "chance_of_yes": 0.7025029239682071
+  },
+  {
+   "video_id": "V1",
+   "time_s": 20.0,
+   "chance_of_yes": 0.8321572056784385
+  },
+  {
+   "video_id": "V1",
+   "time_s": 44.0,
+   "chance_of_yes": 0.789925784434072
+  },
+  {
+   "video_id": "V1",
+   "time_s": 51.0,
+   "chance_of_yes": 0.7684316564833633
+  },
+  {
+   "video_id": "V1",
+   "time_s": 40.5,
+   "chance_of_yes": 0.8318052768351193
+  },
+  {
+   "video_id": "V1",
+   "time_s": 15.0,
+   "chance_of_yes": 0.7735253534113884
+  },
+  {
+   "video_id": "V1",
+   "time_s": 59.5,
+   "chance_of_yes": 0.7504463382830171
+  },
+  {
+   "video_id": "V1",
+   "time_s": 18.0,
+   "chance_of_yes": 0.6615610504988529
+  },
+  {
+   "video_id": "V1",
+   "time_s": 56.5,
+   "chance_of_yes": 0.8622144049574779
+  },
+  {
+   "video_id": "V1",
+   "time_s": 25.5,
+   "chance_of_yes": 0.8284208325403422
+  },
+  {
+   "video_id": "V1",
+   "time_s": 12.5,
+   "chance_of_yes": 0.20335713298554806
+  },
+  {
+   "video_id": "V1",
+   "time_s": 23.0,
+   "chance_of_yes": 0.6718796070456572
+  },
+  {
+   "video_id": "V1",
+   "time_s": 10.5,
+   "chance_of_yes": 0.7210098600279979
+  },
+  {
+   "video_id": "V1",
+   "time_s": 36.0,
+   "chance_of_yes": 0.862214342046293
+  }
+ ],
+ "Q07": [
+  {
+   "video_id": "V2",
+   "time_s": 47.0,
+   "chance_of_yes": 0.4246428020534134
+  },
+  {
+   "video_id": "V2",
+   "time_s": 27.0,
+   "chance_of_yes": 0.3426006709905625
+  },
+  {
+   "video_id": "V2",
+   "time_s": 5.5,
+   "chance_of_yes": 0.4939970951513153
+  },
+  {
+   "video_id": "V2",
+   "time_s": 56.0,
+   "chance_of_yes": 0.4582288952250722
+  },
+  {
+   "video_id": "V2",
+   "time_s": 3.5,
+   "chance_of_yes": 0.3649968745379513
+  },
+  {
+   "video_id": "V2",
+   "time_s": 53.5,
+   "chance_of_yes": 0.4538752576928957
+  },
+  {
+   "video_id": "V2",
+   "time_s": 59.0,
+   "chance_of_yes": 0.18042382443336108
+  },
+  {
+   "video_id": "V2",
+   "time_s": 7.5,
+   "chance_of_yes": 0.23807852295156015
+  },
+  {
+   "video_id": "V2",
+   "time_s": 44.5,
+   "chance_of_yes": 0.49331866268745117
+  },
+  {
+   "video_id": "V2",
+   "time_s": 0.0,
+   "chance_of_yes": 0.25455016562851096
+  },
+  {
+   "video_id": "V2",
+   "time_s": 25.0,
+   "chance_of_yes": 0.33795810095083895
+  },
+  {
+   "video_id": "V2",
+   "time_s": 11.0,
+   "chance_of_yes": 0.3649972414814405
+  },
+  {
+   "video_id": "V2",
+   "time_s": 36.0,
+   "chance_of_yes": 0.2586838398236466
+  },
+  {
+   "video_id": "V2",
+   "time_s": 34.0,
+   "chance_of_yes": 0.38948194571464484
+  },
+  {
+   "video_id": "V2",
+   "time_s": 41.0,
+   "chance_of_yes": 0.48799124644160313
+  },
+  {
+   "video_id": "V2",
+   "time_s": 29.0,
+   "chance_of_yes": 0.26067324368938594
+  },
+  {
+   "video_id": "V2",
+   "time_s": 23.0,
+   "chance_of_yes": 0.4000456938614049
+  },
+  {
+   "video_id": "V2",
+   "time_s": 39.0,
+   "chance_of_yes": 0.3959410100683132
+  },
+  {
+   "video_id": "V2",
+   "time_s": 31.0,
+   "chance_of_yes": 0.6452607589149545
+  },
+  {
+   "video_id": "V2",
+   "time_s": 13.5,
+   "chance_of_yes": 0.2596012864149205
+  }
+ ],
+ "Q08": [
+  {
+   "video_id": "V3",
+   "time_s": 34.0,
+   "chance_of_yes": 0.9601778793253428
+  },
+  {
+   "video_id": "V3",
+   "time_s": 8.5,
+   "chance_of_yes": 0.9728624392094337
+  },
+  {
+   "video_id": "V3",
+   "time_s": 13.0,
+   "chance_of_yes": 0.9661374236887658
+  },
+  {
+   "video_id": "V3",
+   "time_s": 3.0,
+   "chance_of_yes": 0.9315590644445109
+  },
+  {
+   "video_id": "V3",
+   "time_s": 11.0,
+   "chance_of_yes": 0.9701270599981079
+  },
+  {
+   "video_id": "V3",
+   "time_s": 0.5,
+   "chance_of_yes": 0.9618008526753715
+  },
+  {
+   "video_id": "V3",
+   "time_s": 22.5,
+   "chance_of_yes": 0.9657071746016292
+  },
+  {
+   "video_id": "V3",
+   "time_s": 29.0,
+   "chance_of_yes": 0.9700647286333212
+  },
+  {
+   "video_id": "V3",
+   "time_s": 16.0,
+   "chance_of_yes": 0.9444754790392862
+  },
+  {
+   "video_id": "V3",
+   "time_s": 26.5,
+   "chance_of_yes": 0.9865503060931188
+  },
+  {
+   "video_id": "V3",
+   "time_s": 36.5,
+   "chance_of_yes": 0.9757373820295664
+  },
+  {
+   "video_id": "V3",
+   "time_s": 31.0,
+   "chance_of_yes": 0.9693598389314866
+  },
+  {
+   "video_id": "V3",
+   "time_s": 5.5,
+   "chance_of_yes": 0.9516841121269691
+  },
+  {
+   "video_id": "V3",
+   "time_s": 19.0,
+   "chance_of_yes": 0.9457022418529449
+  },
+  {
+   "video_id": "V3",
+   "time_s": 59.5,
+   "chance_of_yes": 0.9908499667946603
+  },
+  {
+   "video_id": "V3",
+   "time_s": 56.5,
+   "chance_of_yes": 0.9852636698917987
+  },
+  {
+   "video_id": "V3",
+   "time_s": 24.5,
+   "chance_of_yes": 0.981002298146896
+  },
+  {
+   "video_id": "V3",
+   "time_s": 51.5,
+   "chance_of_yes": 0.9912159637950196
+  },
+  {
+   "video_id": "V3",
+   "time_s": 54.5,
+   "chance_of_yes": 0.9850031622063944
+  },
+  {
+   "video_id": "V3",
+   "time_s": 48.0,
+   "chance_of_yes": 0.9885055022491754
+  }
+ ],
+ "Q09": [
+  {
+   "video_id": "V4",
+   "time_s": 12.0,
+   "chance_of_yes": 0.9502387879317131
+  },
+  {
+   "video_id": "V4",
+   "time_s": 52.5,
+   "chance_of_yes": 0.9755125884401598
+  },
+  {
+   "video_id": "V4",
+   "time_s": 2.5,
+   "chance_of_yes": 0.9694926503396563
+  },
+  {
+   "video_id": "V4",
+   "time_s": 9.0,
+   "chance_of_yes": 0.9569337161219419
+  },
+  {
+   "video_id": "V4",
+   "time_s": 0.5,
+   "chance_of_yes": 0.9721535457572457
+  },
+  {
+   "video_id": "V4",
+   "time_s": 55.5,
+   "chance_of_yes": 0.973088545551446
+  },
+  {
+   "video_id": "V4",
+   "time_s": 14.0,
+   "chance_of_yes": 0.9504674664966528
+  },
+  {
+   "video_id": "V4",
+   "time_s": 5.0,
+   "chance_of_yes": 0.9549035253804201
+  },
+  {
+   "video_id": "V4",
+   "time_s": 16.0,
+   "chance_of_yes": 0.9650835049414193
+  },
+  {
+   "video_id": "V4",
+   "time_s": 58.5,
+   "chance_of_yes": 0.9654212450863776
+  },
+  {
+   "video_id": "V4",
+   "time_s": 39.0,
+   "chance_of_yes": 0.9693598315802974
+  },
+  {
+   "video_id": "V4",
+   "time_s": 43.5,
+   "chance_of_yes": 0.9751626363179382
+  },
+  {
+   "video_id": "V4",
+   "time_s": 25.5,
+   "chance_of_yes": 0.9775461988647113
+  },
+  {
+   "video_id": "V4",
+   "time_s": 41.0,
+   "chance_of_yes": 0.9832452519590702
+  },
+  {
+   "video_id": "V4",
+   "time_s": 31.5,
+   "chance_of_yes": 0.9728624950157605
+  },
+  {
+   "video_id": "V4",
+   "time_s": 33.5,
+   "chance_of_yes": 0.9835638239668678
+  },
+  {
+   "video_id": "V4",
+   "time_s": 47.0,
+   "chance_of_yes": 0.9510467315538691
+  },
+  {
+   "video_id": "V4",
+   "time_s": 7.0,
+   "chance_of_yes": 0.9751626334795792
+  },
+  {
+   "video_id": "V4",
+   "time_s": 50.0,
+   "chance_of_yes": 0.9697252236461441
+  },
+  {
+   "video_id": "V4",
+   "time_s": 35.5,
+   "chance_of_yes": 0.981271559890008
+  }
+ ],
+ "Q10": [
+  {
+   "video_id": "V3",
+   "time_s": 36.0,
+   "chance_of_yes": 0.8921005780852511
+  },
+  {
+   "video_id": "V3",
+   "time_s": 31.0,
+   "chance_of_yes": 0.9035562500434071
+  },
+  {
+   "video_id": "V3",
+   "time_s": 7.5,
+   "chance_of_yes": 0.9921316593438348
+  },
+  {
+   "video_id": "V3",
+   "time_s": 10.0,
+   "chance_of_yes": 0.9317399057393339
+  },
+  {
+   "video_id": "V3",
+   "time_s": 33.0,
+   "chance_of_yes": 0.8143727239627521
+  },
+  {
+   "video_id": "V3",
+   "time_s": 1.0,
+   "chance_of_yes": 0.9514831908855296
+  },
+  {
+   "video_id": "V3",
+   "time_s": 39.0,
+   "chance_of_yes": 0.9569386574633238
+  },
+  {
+   "video_id": "V3",
+   "time_s": 29.0,
+   "chance_of_yes": 0.9141148791068193
+  },
+  {
+   "video_id": "V3",
+   "time_s": 50.5,
+   "chance_of_yes": 0.8272482092937108
+  },
+  {
+   "video_id": "V3",
+   "time_s": 5.5,
+   "chance_of_yes": 0.9767376220614283
+  },
+  {
+   "video_id": "V3",
+   "time_s": 3.0,
+   "chance_of_yes": 0.914900736501838
+  },
+  {
+   "video_id": "V3",
+   "time_s": 53.0,
+   "chance_of_yes": 0.7748471879897698
+  },
+  {
+   "video_id": "V3",
+   "time_s": 25.5,
+   "chance_of_yes": 0.793847096282217
+  },
+  {
+   "video_id": "V3",
+   "time_s": 19.0,
+   "chance_of_yes": 0.7951073556762955
+  },
+  {
+   "video_id": "V3",
+   "time_s": 41.0,
+   "chance_of_yes": 0.24752518636937326
+  },
+  {
+   "video_id": "V3",
+   "time_s": 12.5,
+   "chance_of_yes": 0.914019103633073
+  },
+  {
+   "video_id": "V3",
+   "time_s": 43.0,
+   "chance_of_yes": 0.9231464689166827
+  },
+  {
+   "video_id": "V3",
+   "time_s": 59.0,
+   "chance_of_yes": 0.9383858015449037
+  },
+  {
+   "video_id": "V3",
+   "time_s": 17.0,
+   "chance_of_yes": 0.7772990348252357
+  },
+  {
+   "video_id": "V3",
+   "time_s": 45.0,
+   "chance_of_yes": 0.9453760438315602
+  }
+ ],
+ "Q11": [
+  {
+   "video_id": "V1",
+   "time_s": 0.5,
+   "chance_of_yes": 0.11225307318614088
+  },
+  {
+   "video_id": "V1",
+   "time_s": 10.0,
+   "chance_of_yes": 0.06008655010801759
+  },
+  {
+   "video_id": "V1",
+   "time_s": 46.5,
+   "chance_of_yes": 0.06781610190309569
+  },
+  {
+   "video_id": "V1",
+   "time_s": 4.0,
+   "chance_of_yes": 0.052677608877304945
+  },
+  {
+   "video_id": "V1",
+   "time_s": 40.5,
+   "chance_of_yes": 0.022463608276169653
+  },
+  {
+   "video_id": "V1",
+   "time_s": 7.0,
+   "chance_of_yes": 0.05062886396674357
+  },
+  {
+   "video_id": "V1",
+   "time_s": 43.0,
+   "chance_of_yes": 0.07615802236052874
+  },
+  {
+   "video_id": "V1",
+   "time_s": 56.0,
+   "chance_of_yes": 0.05267760687162937
+  },
+  {
+   "video_id": "V1",
+   "time_s": 27.5,
+   "chance_of_yes": 0.02297734271810211
+  },
+  {
+   "video_id": "V1",
+   "time_s": 38.5,
+   "chance_of_yes": 0.025378700906926153
+  },
+  {
+   "video_id": "V1",
+   "time_s": 12.0,
+   "chance_of_yes": 0.03469142000695947
+  },
+  {
+   "video_id": "V1",
+   "time_s": 54.0,
+   "chance_of_yes": 0.06664228664665338
+  },
+  {
+   "video_id": "V1",
+   "time_s": 58.0,
+   "chance_of_yes": 0.06664225614457071
+  },
+  {
+   "video_id": "V1",
+   "time_s": 21.0,
+   "chance_of_yes": 0.026548781327564448
+  },
+  {
+   "video_id": "V1",
+   "time_s": 49.5,
+   "chance_of_yes": 0.05361955633434487
+  },
+  {
+   "video_id": "V1",
+   "time_s": 51.5,
+   "chance_of_yes": 0.0346914196981362
+  },
+  {
+   "video_id": "V4",
+   "time_s": 17.5,
+   "chance_of_yes": 0.7963648439864233
+  },
+  {
+   "video_id": "V1",
+   "time_s": 15.0,
+   "chance_of_yes": 0.06137017468654203
+  },
+  {
+   "video_id": "V1",
+   "time_s": 19.0,
+   "chance_of_yes": 0.024654859292866947
+  },
+  {
+   "video_id": "V1",
+   "time_s": 31.0,
+   "chance_of_yes": 0.02427520675697879
+  }
+ ],
+ "Q12": [
+  {
+   "video_id": "V3",
+   "time_s": 53.0,
+   "chance_of_yes": 0.8796084700733526
+  },
+  {
+   "video_id": "V3",
+   "time_s": 59.0,
+   "chance_of_yes": 0.5276939791418424
+  },
+  {
+   "video_id": "V3",
+   "time_s": 49.5,
+   "chance_of_yes": 0.2600570619726968
+  },
+  {
+   "video_id": "V3",
+   "time_s": 57.0,
+   "chance_of_yes": 0.7285696523490183
+  },
+  {
+   "video_id": "V3",
+   "time_s": 41.5,
+   "chance_of_yes": 0.36453319663776873
+  },
+  {
+   "video_id": "V3",
+   "time_s": 55.0,
+   "chance_of_yes": 0.61948836080531
+  },
+  {
+   "video_id": "V3",
+   "time_s": 45.5,
+   "chance_of_yes": 0.5582955502973104
+  },
+  {
+   "video_id": "V3",
+   "time_s": 8.0,
+   "chance_of_yes": 0.5263435913946748
+  },
+  {
+   "video_id": "V3",
+   "time_s": 0.0,
+   "chance_of_yes": 0.373424304819249
+  },
+  {
+   "video_id": "V3",
+   "time_s": 47.5,
+   "chance_of_yes": 0.2535551237244119
+  },
+  {
+   "video_id": "V3",
+   "time_s": 39.0,
+   "chance_of_yes": 0.6178596667739304
+  },
+  {
+   "video_id": "V3",
+   "time_s": 35.0,
+   "chance_of_yes": 0.6513530927699991
+  },
+  {
+   "video_id": "V3",
+   "time_s": 30.5,
+   "chance_of_yes": 0.49606178866445316
+  },
+  {
+   "video_id": "V3",
+   "time_s": 43.5,
+   "chance_of_yes": 0.7772987070172728
+  },
+  {
+   "video_id": "V3",
+   "time_s": 11.0,
+   "chance_of_yes": 0.43782245546647897
+  },
+  {
+   "video_id": "V3",
+   "time_s": 32.5,
+   "chance_of_yes": 0.46527838496216795
+  },
+  {
+   "video_id": "V3",
+   "time_s": 16.0,
+   "chance_of_yes": 0.4035360072923977
+  },
+  {
+   "video_id": "V3",
+   "time_s": 25.0,
+   "chance_of_yes": 0.4183029905293565
+  },
+  {
+   "video_id": "V3",
+   "time_s": 23.0,
+   "chance_of_yes": 0.28657532469412733
+  },
+  {
+   "video_id": "V4",
+   "time_s": 28.0,
+   "chance_of_yes": 0.23078164886227273
+  }
+ ],
+ "Q13": [
+  {
+   "video_id": "V4",
+   "time_s": 39.0,
+   "chance_of_yes": 0.9303253158058072
+  },
+  {
+   "video_id": "V4",
+   "time_s": 13.0,
+   "chance_of_yes": 0.9618864802454076
+  },
+  {
+   "video_id": "V4",
+   "time_s": 27.5,
+   "chance_of_yes": 0.9029527978799026
+  },
+  {
+   "video_id": "V4",
+   "time_s": 10.0,
+   "chance_of_yes": 0.9761754167842053
+  },
+  {
+   "video_id": "V4",
+   "time_s": 33.5,
+   "chance_of_yes": 0.9382048208982127
+  },
+  {
+   "video_id": "V4",
+   "time_s": 41.0,
+   "chance_of_yes": 0.7742462584551286
+  },
+  {
+   "video_id": "V4",
+   "time_s": 15.0,
+   "chance_of_yes": 0.9444754324137946
+  },
+  {
+   "video_id": "V4",
+   "time_s": 29.5,
+   "chance_of_yes": 0.9313392980025488
+  },
+  {
+   "video_id": "V4",
+   "time_s": 47.0,
+   "chance_of_yes": 0.8794654838717306
+  },
+  {
+   "video_id": "V4",
+   "time_s": 7.5,
+   "chance_of_yes": 0.9519325320061385
+  },
+  {
+   "video_id": "V4",
+   "time_s": 25.5,
+   "chance_of_yes": 0.9453700988576229
+  },
+  {
+   "video_id": "V4",
+   "time_s": 36.0,
+   "chance_of_yes": 0.9382048167541454
+  },
+  {
+   "video_id": "V4",
+   "time_s": 5.5,
+   "chance_of_yes": 0.9226083167370787
+  },
+  {
+   "video_id": "V4",
+   "time_s": 17.5,
+   "chance_of_yes": 0.913013233283119
+  },
+  {
+   "video_id": "V4",
+   "time_s": 22.5,
+   "chance_of_yes": 0.9383860691597687
+  },
+  {
+   "video_id": "V4",
+   "time_s": 31.5,
+   "chance_of_yes": 0.9389142453748044
+  },
+  {
+   "video_id": "V4",
+   "time_s": 51.0,
+   "chance_of_yes": 0.8324824345831426
+  },
+  {
+   "video_id": "V4",
+   "time_s": 1.0,
+   "chance_of_yes": 0.9764775424537893
+  },
+  {
+   "video_id": "V4",
+   "time_s": 3.5,
+   "chance_of_yes": 0.9517748040361684
+  },
+  {
+   "video_id": "V4",
+   "time_s": 44.0,
+   "chance_of_yes": 0.8477028483600219
+  }
+ ],
+ "Q14": [
+  {
+   "video_id": "V3",
+   "time_s": 35.5,
+   "chance_of_yes": 0.00012355943399866098
+  },
+  {
+   "video_id": "V3",
+   "time_s": 48.5,
+   "chance_of_yes": 0.00022567360206645948
+  },
+  {
+   "video_id": "V3",
+   "time_s": 25.0,
+   "chance_of_yes": 0.00016291025907343447
+  },
+  {
+   "video_id": "V3",
+   "time_s": 28.0,
+   "chance_of_yes": 0.000134816838794319
+  },
+  {
+   "video_id": "V3",
+   "time_s": 55.0,
+   "chance_of_yes": 0.0001548863476516977
+  },
+  {
+   "video_id": "V3",
+   "time_s": 51.5,
+   "chance_of_yes": 0.00022822685716893012
+  },
+  {
+   "video_id": "V3",
+   "time_s": 37.5,
+   "chance_of_yes": 0.00018899338463900496
+  },
+  {
+   "video_id": "V3",
+   "time_s": 46.0,
+   "chance_of_yes": 0.00024833774863899054
+  },
+  {
+   "video_id": "V3",
+   "time_s": 11.5,
+   "chance_of_yes": 0.00019886924073153265
+  },
+  {
+   "video_id": "V3",
+   "time_s": 43.0,
+   "chance_of_yes": 0.0001830219919536281
+  },
+  {
+   "video_id": "V3",
+   "time_s": 7.5,
+   "chance_of_yes": 0.00020369873949524755
+  },
+  {
+   "video_id": "V3",
+   "time_s": 30.0,
+   "chance_of_yes": 0.000135895990821466
+  },
+  {
+   "video_id": "V3",
+   "time_s": 33.5,
+   "chance_of_yes": 0.00010218048472325829
+  },
+  {
+   "video_id": "V3",
+   "time_s": 40.0,
+   "chance_of_yes": 0.0002853642688914629
+  },
+  {
+   "video_id": "V3",
+   "time_s": 23.0,
+   "chance_of_yes": 0.00022131201497218672
+  },
+  {
+   "video_id": "V3",
+   "time_s": 2.5,
+   "chance_of_yes": 9.193538794465937e-05
+  },
+  {
+   "video_id": "V3",
+   "time_s": 0.5,
+   "chance_of_yes": 0.00015864791544183157
+  },
+  {
+   "video_id": "V3",
+   "time_s": 13.5,
+   "chance_of_yes": 0.00022131200310665093
+  },
+  {
+   "video_id": "V3",
+   "time_s": 59.0,
+   "chance_of_yes": 0.00013481682761123506
+  },
+  {
+   "video_id": "V3",
+   "time_s": 21.0,
+   "chance_of_yes": 0.00015488633115342838
+  }
+ ],
+ "Q15": [
+  {
+   "video_id": "V1",
+   "time_s": 40.0,
+   "chance_of_yes": 0.9287954403763721
+  },
+  {
+   "video_id": "V1",
+   "time_s": 43.0,
+   "chance_of_yes": 0.9563352787841419
+  },
+  {
+   "video_id": "V1",
+   "time_s": 55.5,
+   "chance_of_yes": 0.9442554169812012
+  },
+  {
+   "video_id": "V1",
+   "time_s": 51.0,
+   "chance_of_yes": 0.9444418472067361
+  },
+  {
+   "video_id": "V1",
+   "time_s": 28.0,
+   "chance_of_yes": 0.8974987381343345
+  },
+  {
+   "video_id": "V1",
+   "time_s": 38.0,
+   "chance_of_yes": 0.9506479511293093
+  },
+  {
+   "video_id": "V1",
+   "time_s": 59.5,
+   "chance_of_yes": 0.9539362997431662
+  },
+  {
+   "video_id": "V1",
+   "time_s": 24.5,
+   "chance_of_yes": 0.9324528442976356
+  },
+  {
+   "video_id": "V1",
+   "time_s": 47.5,
+   "chance_of_yes": 0.9870875679799961
+  },
+  {
+   "video_id": "V1",
+   "time_s": 31.0,
+   "chance_of_yes": 0.9465963403995764
+  },
+  {
+   "video_id": "V1",
+   "time_s": 1.5,
+   "chance_of_yes": 0.9790772341556262
+  },
+  {
+   "video_id": "V1",
+   "time_s": 34.0,
+   "chance_of_yes": 0.937705768891337
+  },
+  {
+   "video_id": "V1",
+   "time_s": 53.0,
+   "chance_of_yes": 0.9804068385965748
+  },
+  {
+   "video_id": "V1",
+   "time_s": 57.5,
+   "chance_of_yes": 0.9780058363941171
+  },
+  {
+   "video_id": "V1",
+   "time_s": 45.5,
+   "chance_of_yes": 0.9561929174939353
+  },
+  {
+   "video_id": "V1",
+   "time_s": 14.5,
+   "chance_of_yes": 0.9591277309736707
+  },
+  {
+   "video_id": "V1",
+   "time_s": 16.5,
+   "chance_of_yes": 0.9729636761509398
+  },
+  {
+   "video_id": "V1",
+   "time_s": 10.0,
+   "chance_of_yes": 0.9760644690675238
+  },
+  {
+   "video_id": "V1",
+   "time_s": 5.0,
+   "chance_of_yes": 0.987167811407294
+  },
+  {
+   "video_id": "V1",
+   "time_s": 36.0,
+   "chance_of_yes": 0.9695742872847487
+  }
+ ],
+ "Q16": [
+  {
+   "video_id": "V2",
+   "time_s": 19.5,
+   "chance_of_yes": 0.003973804714708685
+  },
+  {
+   "video_id": "V2",
+   "time_s": 16.0,
+   "chance_of_yes": 0.0038799718038144003
+  },
+  {
+   "video_id": "V2",
+   "time_s": 21.5,
+   "chance_of_yes": 0.006695997124900872
+  },
+  {
+   "video_id": "V2",
+   "time_s": 25.0,
+   "chance_of_yes": 0.001447216739000004
+  },
+  {
+   "video_id": "V2",
+   "time_s": 28.0,
+   "chance_of_yes": 0.00172746287984217
+  },
+  {
+   "video_id": "V2",
+   "time_s": 11.5,
+   "chance_of_yes": 0.0014167362439594584
+  },
+  {
+   "video_id": "V2",
+   "time_s": 38.0,
+   "chance_of_yes": 0.0015574953295663604
+  },
+  {
+   "video_id": "V2",
+   "time_s": 5.5,
+   "chance_of_yes": 0.001572771162384372
+  },
+  {
+   "video_id": "V2",
+   "time_s": 47.0,
+   "chance_of_yes": 0.012721629167141073
+  },
+  {
+   "video_id": "V2",
+   "time_s": 34.0,
+   "chance_of_yes": 0.0012306125435858708
+  },
+  {
+   "video_id": "V2",
+   "time_s": 9.0,
+   "chance_of_yes": 0.0013265172418665894
+  },
+  {
+   "video_id": "V2",
+   "time_s": 50.0,
+   "chance_of_yes": 0.004760003493749358
+  },
+  {
+   "video_id": "V2",
+   "time_s": 0.0,
+   "chance_of_yes": 0.0013265172712100316
+  },
+  {
+   "video_id": "V2",
+   "time_s": 3.5,
+   "chance_of_yes": 0.0015112194779740185
+  },
+  {
+   "video_id": "V2",
+   "time_s": 31.0,
+   "chance_of_yes": 0.0014041257980320957
+  },
+  {
+   "video_id": "V2",
+   "time_s": 36.0,
+   "chance_of_yes": 0.0015219267530901443
+  },
+  {
+   "video_id": "V2",
+   "time_s": 13.5,
+   "chance_of_yes": 0.0025367723671312417
+  },
+  {
+   "video_id": "V2",
+   "time_s": 43.5,
+   "chance_of_yes": 0.0014167362571872741
+  },
+  {
+   "video_id": "V2",
+   "time_s": 41.0,
+   "chance_of_yes": 0.001345863963960969
+  },
+  {
+   "video_id": "V2",
+   "time_s": 59.0,
+   "chance_of_yes": 0.005111205101547922
+  }
+ ],
+ "Q17": [
+  {
+   "video_id": "V1",
+   "time_s": 6.0,
+   "chance_of_yes": 0.9046498735211776
+  },
+  {
+   "video_id": "V1",
+   "time_s": 0.0,
+   "chance_of_yes": 0.9229016481313538
+  },
+  {
+   "video_id": "V1",
+   "time_s": 8.5,
+   "chance_of_yes": 0.913524090207245
+  },
+  {
+   "video_id": "V1",
+   "time_s": 4.0,
+   "chance_of_yes": 0.8690451909130299
+  },
+  {
+   "video_id": "V1",
+   "time_s": 45.5,
+   "chance_of_yes": 0.9149005851304814
+  },
+  {
+   "video_id": "V1",
+   "time_s": 40.0,
+   "chance_of_yes": 0.8082468715138307
+  },
+  {
+   "video_id": "V1",
+   "time_s": 49.5,
+   "chance_of_yes": 0.8933086605392407
+  },
+  {
+   "video_id": "V1",
+   "time_s": 55.0,
+   "chance_of_yes": 0.8670351794732519
+  },
+  {
+   "video_id": "V1",
+   "time_s": 29.5,
+   "chance_of_yes": 0.9224416941127302
+  },
+  {
+   "video_id": "V1",
+   "time_s": 25.5,
+   "chance_of_yes": 0.924141365566914
+  },
+  {
+   "video_id": "V1",
+   "time_s": 36.0,
+   "chance_of_yes": 0.9241414568518277
+  },
+  {
+   "video_id": "V1",
+   "time_s": 12.5,
+   "chance_of_yes": 0.9227614328869508
+  },
+  {
+   "video_id": "V1",
+   "time_s": 20.0,
+   "chance_of_yes": 0.9241414978240159
+  },
+  {
+   "video_id": "V1",
+   "time_s": 59.5,
+   "chance_of_yes": 0.9241413252272667
+  },
+  {
+   "video_id": "V1",
+   "time_s": 10.5,
+   "chance_of_yes": 0.8785024535823066
+  },
+  {
+   "video_id": "V1",
+   "time_s": 52.5,
+   "chance_of_yes": 0.931212985777893
+  },
+  {
+   "video_id": "V1",
+   "time_s": 15.0,
+   "chance_of_yes": 0.9046500283659483
+  },
+  {
+   "video_id": "V1",
+   "time_s": 18.0,
+   "chance_of_yes": 0.8692695464522207
+  },
+  {
+   "video_id": "V1",
+   "time_s": 57.0,
+   "chance_of_yes": 0.9334381474452135
+  },
+  {
+   "video_id": "V1",
+   "time_s": 27.5,
+   "chance_of_yes": 0.8670349848161499
+  }
+ ],
+ "Q18": [
+  {
+   "video_id": "V4",
+   "time_s": 8.5,
+   "chance_of_yes": 0.008493338496672744
+  },
+  {
+   "video_id": "V4",
+   "time_s": 0.5,
+   "chance_of_yes": 0.00820858103865334
+  },
+  {
+   "video_id": "V4",
+   "time_s": 50.0,
+   "chance_of_yes": 0.00746937883890939
+  },
+  {
+   "video_id": "V4",
+   "time_s": 3.5,
+   "chance_of_yes": 0.011671635362246323
+  },
+  {
+   "video_id": "V4",
+   "time_s": 26.5,
+   "chance_of_yes": 0.0086269825676768
+  },
+  {
+   "video_id": "V4",
+   "time_s": 41.0,
+   "chance_of_yes": 0.010879417294051093
+  },
+  {
+   "video_id": "V4",
+   "time_s": 31.5,
+   "chance_of_yes": 0.0053019081609315555
+  },
+  {
+   "video_id": "V4",
+   "time_s": 20.5,
+   "chance_of_yes": 0.009573780371664722
+  },
+  {
+   "video_id": "V4",
+   "time_s": 28.5,
+   "chance_of_yes": 0.00541552298060261
+  },
+  {
+   "video_id": "V4",
+   "time_s": 35.5,
+   "chance_of_yes": 0.008626980950558891
+  },
+  {
+   "video_id": "V4",
+   "time_s": 55.0,
+   "chance_of_yes": 0.009837795984157434
+  },
+  {
+   "video_id": "V4",
+   "time_s": 5.5,
+   "chance_of_yes": 0.010314327299102012
+  },
+  {
+   "video_id": "V4",
+   "time_s": 23.0,
+   "chance_of_yes": 0.00703051456642465
+  },
+  {
+   "video_id": "V4",
+   "time_s": 47.5,
+   "chance_of_yes": 0.01225553433451036
+  },
+  {
+   "video_id": "V4",
+   "time_s": 12.5,
+   "chance_of_yes": 0.008386883253459777
+  },
+  {
+   "video_id": "V4",
+   "time_s": 57.0,
+   "chance_of_yes": 0.02297732225138128
+  },
+  {
+   "video_id": "V4",
+   "time_s": 16.0,
+   "chance_of_yes": 0.0084933387605934
+  },
+  {
+   "video_id": "V4",
+   "time_s": 37.5,
+   "chance_of_yes": 0.0075286870666771075
+  },
+  {
+   "video_id": "V4",
+   "time_s": 10.5,
+   "chance_of_yes": 0.008051178197647961
+  },
+  {
+   "video_id": "V4",
+   "time_s": 18.5,
+   "chance_of_yes": 0.007030516174974793
+  }
+ ],
+ "Q19": [
+  {
+   "video_id": "V4",
+   "time_s": 28.0,
+   "chance_of_yes": 0.2225898340816768
+  },
+  {
+   "video_id": "V4",
+   "time_s": 13.0,
+   "chance_of_yes": 0.5406072120666096
+  },
+  {
+   "video_id": "V4",
+   "time_s": 18.5,
+   "chance_of_yes": 0.7499745227973952
+  },
+  {
+   "video_id": "V4",
+   "time_s": 51.0,
+   "chance_of_yes": 0.8519519907556576
+  },
+  {
+   "video_id": "V4",
+   "time_s": 31.5,
+   "chance_of_yes": 0.2449670206185313
+  },
+  {
+   "video_id": "V4",
+   "time_s": 22.0,
+   "chance_of_yes": 0.514421235783941
+  },
+  {
+   "video_id": "V4",
+   "time_s": 34.0,
+   "chance_of_yes": 0.2276689993855466
+  },
+  {
+   "video_id": "V4",
+   "time_s": 43.5,
+   "chance_of_yes": 0.4895426662896406
+  },
+  {
+   "video_id": "V4",
+   "time_s": 36.0,
+   "chance_of_yes": 0.6440262402572566
+  },
+  {
+   "video_id": "V4",
+   "time_s": 41.0,
+   "chance_of_yes": 0.698425002008785
+  },
+  {
+   "video_id": "V4",
+   "time_s": 25.0,
+   "chance_of_yes": 0.49197135519544494
+  },
+  {
+   "video_id": "V4",
+   "time_s": 48.0,
+   "chance_of_yes": 0.6148821006919815
+  },
+  {
+   "video_id": "V4",
+   "time_s": 3.0,
+   "chance_of_yes": 0.7246972446979749
+  },
+  {
+   "video_id": "V4",
+   "time_s": 15.0,
+   "chance_of_yes": 0.24496724754601623
+  },
+  {
+   "video_id": "V4",
+   "time_s": 38.5,
+   "chance_of_yes": 0.6440257524735697
+  },
+  {
+   "video_id": "V4",
+   "time_s": 5.0,
+   "chance_of_yes": 0.5841447755440385
+  },
+  {
+   "video_id": "V4",
+   "time_s": 9.5,
+   "chance_of_yes": 0.24300827710415912
+  },
+  {
+   "video_id": "V4",
+   "time_s": 55.0,
+   "chance_of_yes": 0.7275928561432666
+  },
+  {
+   "video_id": "V4",
+   "time_s": 7.5,
+   "chance_of_yes": 0.6984253666606254
+  },
+  {
+   "video_id": "V4",
+   "time_s": 59.5,
+   "chance_of_yes": 0.47994537775475654
+  }
+ ],
+ "Q20": [
+  {
+   "video_id": "V1",
+   "time_s": 3.0,
+   "chance_of_yes": 0.005286371255839797
+  },
+  {
+   "video_id": "V1",
+   "time_s": 54.0,
+   "chance_of_yes": 0.0036392822712855806
+  },
+  {
+   "video_id": "V1",
+   "time_s": 38.5,
+   "chance_of_yes": 0.003389145543294424
+  },
+  {
+   "video_id": "V1",
+   "time_s": 36.5,
+   "chance_of_yes": 0.002486646413355252
+  },
+  {
+   "video_id": "V1",
+   "time_s": 40.5,
+   "chance_of_yes": 0.002504089591407655
+  },
+  {
+   "video_id": "V1",
+   "time_s": 27.5,
+   "chance_of_yes": 0.002381133838591015
+  },
+  {
+   "video_id": "V1",
+   "time_s": 22.0,
+   "chance_of_yes": 0.001996850894966203
+  },
+  {
+   "video_id": "V1",
+   "time_s": 18.5,
+   "chance_of_yes": 0.0023499934613199257
+  },
+  {
+   "video_id": "V1",
+   "time_s": 56.5,
+   "chance_of_yes": 0.004116001967773859
+  },
+  {
+   "video_id": "V1",
+   "time_s": 6.5,
+   "chance_of_yes": 0.003048236895954129
+  },
+  {
+   "video_id": "V1",
+   "time_s": 30.5,
+   "chance_of_yes": 0.00283655994117305
+  },
+  {
+   "video_id": "V1",
+   "time_s": 16.0,
+   "chance_of_yes": 0.003381893011160838
+  },
+  {
+   "video_id": "V1",
+   "time_s": 1.0,
+   "chance_of_yes": 0.005220121542791046
+  },
+  {
+   "video_id": "V1",
+   "time_s": 25.0,
+   "chance_of_yes": 0.003639282486040305
+  },
+  {
+   "video_id": "V1",
+   "time_s": 34.5,
+   "chance_of_yes": 0.0028365597508785583
+  },
+  {
+   "video_id": "V1",
+   "time_s": 12.5,
+   "chance_of_yes": 0.003639281791652689
+  },
+  {
+   "video_id": "V1",
+   "time_s": 48.0,
+   "chance_of_yes": 0.004938890060197239
+  },
+  {
+   "video_id": "V1",
+   "time_s": 43.0,
+   "chance_of_yes": 0.0028325306123593804
+  },
+  {
+   "video_id": "V1",
+   "time_s": 58.5,
+   "chance_of_yes": 0.004089986927425987
+  },
+  {
+   "video_id": "V1",
+   "time_s": 52.0,
+   "chance_of_yes": 0.004093183348380099
+  }
+ ]
+}

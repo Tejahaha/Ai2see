@@ -6,7 +6,7 @@
   "T05": {"evidence": "absent"},
   "T06": {"ranges": [["V2", 0, 13], ["V2", 23, 60]], "frames": [["V2", 15.5, "correct"]]},
   "T07": {"evidence": "absent"},
-  "T08": {"ranges": [["V3", 48, 53]], "frames": [["V3", 7.5, "wrong"]]},
+  "T08": {"ranges": [["V3", 48, 53]], "frames": [["V3", 7.5, "wrong"], ["V3", 25, "wrong"]]},
   "T09": {"evidence": "absent"},
   "T10": {"ranges": [["V1", 0, 60]]}
 }

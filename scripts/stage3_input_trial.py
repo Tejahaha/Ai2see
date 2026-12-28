@@ -1,4 +1,4 @@
-"""Last tuning round: which images should the checker see, and which threshold fits them?
+"""Second tuning round: which images should the checker see, and which threshold fits them?
 
 Fixed before scoring:
 

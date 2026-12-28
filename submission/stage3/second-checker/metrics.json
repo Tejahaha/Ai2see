@@ -1,0 +1,13 @@
+{
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "checker_device": "cuda",
+  "checker_peak_gpu_gb": 5.488246784,
+  "queries": 20,
+  "frames_checked": 40,
+  "checker_setup_seconds": 5.334682299988344,
+  "ranking_ms_median": 4.812699975445867,
+  "query_ms_median": 2608.525399817154,
+  "query_ms_p95": 4688.665044878144,
+  "query_ms_max": 4762.841900112107
+}

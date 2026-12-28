@@ -1,0 +1,87 @@
+[
+  {
+    "id": "S01",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "S02",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "S03",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 40.0,
+    "score": 0.13117873668670654
+  },
+  {
+    "id": "S04",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "S05",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 27.5,
+    "score": 0.14369846880435944
+  },
+  {
+    "id": "S06",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 40.5,
+    "score": 0.12909182906150818
+  },
+  {
+    "id": "S07",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 54.5,
+    "score": 0.15850771963596344
+  },
+  {
+    "id": "S08",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "S09",
+    "status": "FOUND",
+    "video_id": "V3",
+    "time_s": 10.5,
+    "score": 0.13537392020225525
+  },
+  {
+    "id": "S10",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "S11",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "S12",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "S13",
+    "status": "FOUND",
+    "video_id": "V3",
+    "time_s": 35.5,
+    "score": 0.13160088658332825
+  },
+  {
+    "id": "S14",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "S15",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 15.5,
+    "score": 0.1386016458272934
+  },
+  {
+    "id": "S16",
+    "status": "NOT_FOUND"
+  }
+]

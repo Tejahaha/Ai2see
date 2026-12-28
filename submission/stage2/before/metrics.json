@@ -1,0 +1,23 @@
+{
+  "index": {
+    "model": "ViT-B-32-quickgelu",
+    "weights": "openai",
+    "weight_revision": "a6f597a30f7b82c51704746581f9a4e41421e878",
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "sample_hz": 2,
+    "batch_size": 32,
+    "videos": 4,
+    "frames_indexed": 480,
+    "index_bytes": 993004,
+    "index_seconds": 26.368944800226018,
+    "model_setup_seconds": 1.6121843999717385
+  },
+  "search": {
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "queries": 13,
+    "warm_query_ms_median": 4.322899971157312,
+    "warm_query_ms_p95": 5.052239960059523
+  }
+}

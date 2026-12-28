@@ -1,0 +1,18 @@
+{
+  "S01": {"ranges": [["V2", 0, 60]]},
+  "S02": {"evidence": "absent"},
+  "S03": {"ranges": [["V4", 0, 60]]},
+  "S04": {"evidence": "absent"},
+  "S05": {"ranges": [["V1", 0, 60]]},
+  "S06": {"evidence": "absent"},
+  "S07": {"ranges": [["V4", 0, 60]]},
+  "S08": {"evidence": "absent"},
+  "S09": {"ranges": [["V3", 0, 60]]},
+  "S10": {"evidence": "absent"},
+  "S11": {"ranges": [["V4", 16.5, 36], ["V4", 40, 46.5]]},
+  "S12": {"evidence": "absent"},
+  "S13": {"ranges": [["V3", 0, 60]]},
+  "S14": {"evidence": "absent"},
+  "S15": {"ranges": [["V2", 13, 23]]},
+  "S16": {"evidence": "absent"}
+}

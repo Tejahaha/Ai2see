@@ -1,0 +1,18 @@
+{
+  "S01": {"evidence": "present", "pair": 1, "wrong_detail": "color"},
+  "S02": {"evidence": "absent", "pair": 1, "wrong_detail": "color"},
+  "S03": {"evidence": "present", "pair": 2, "wrong_detail": "color"},
+  "S04": {"evidence": "absent", "pair": 2, "wrong_detail": "color"},
+  "S05": {"evidence": "present", "pair": 3, "wrong_detail": "color"},
+  "S06": {"evidence": "absent", "pair": 3, "wrong_detail": "color"},
+  "S07": {"evidence": "present", "pair": 4, "wrong_detail": "color"},
+  "S08": {"evidence": "absent", "pair": 4, "wrong_detail": "color"},
+  "S09": {"evidence": "present", "pair": 5, "wrong_detail": "object"},
+  "S10": {"evidence": "absent", "pair": 5, "wrong_detail": "object"},
+  "S11": {"evidence": "present", "pair": 6, "wrong_detail": "action"},
+  "S12": {"evidence": "absent", "pair": 6, "wrong_detail": "action"},
+  "S13": {"evidence": "present", "pair": 7, "wrong_detail": "place"},
+  "S14": {"evidence": "absent", "pair": 7, "wrong_detail": "place"},
+  "S15": {"evidence": "present", "pair": 8, "wrong_detail": "number"},
+  "S16": {"evidence": "absent", "pair": 8, "wrong_detail": "number"}
+}

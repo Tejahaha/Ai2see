@@ -1,0 +1,18 @@
+[
+  {"id": "S01", "text": "Find a blue SUV parked at the front of the parking lot."},
+  {"id": "S02", "text": "Find a green SUV parked at the front of the parking lot."},
+  {"id": "S03", "text": "Show a seller in a blue shirt behind the snack table."},
+  {"id": "S04", "text": "Show a seller in a yellow shirt behind the snack table."},
+  {"id": "S05", "text": "Find a person in a red hat sitting on a pink bench."},
+  {"id": "S06", "text": "Find a person in a red hat sitting on a blue bench."},
+  {"id": "S07", "text": "Show light gray lockers along a hallway."},
+  {"id": "S08", "text": "Show bright red lockers along a hallway."},
+  {"id": "S09", "text": "Find a table covered with a black cloth in the gym."},
+  {"id": "S10", "text": "Find a piano in the gym."},
+  {"id": "S11", "text": "Show a man standing by the snack table with his hands behind his back."},
+  {"id": "S12", "text": "Show a man lying on the floor by the snack table."},
+  {"id": "S13", "text": "Find a basketball hoop in the gym."},
+  {"id": "S14", "text": "Find a basketball hoop in the parking lot."},
+  {"id": "S15", "text": "Show a white bus in the parking lot."},
+  {"id": "S16", "text": "Show two white buses side by side in the parking lot."}
+]

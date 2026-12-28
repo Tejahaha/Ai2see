@@ -1,0 +1,84 @@
+{
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "rounds": 3,
+  "versions": {
+    "baseline": {
+      "index_seconds": [
+        26.19,
+        24.69,
+        24.71
+      ],
+      "model_setup_seconds": [
+        2.09,
+        1.64,
+        1.64
+      ],
+      "frames": 480,
+      "embeddings": 480,
+      "index_bytes": 993004,
+      "searches_per_round": 130,
+      "warm_query_ms_median": [
+        4.05,
+        3.93,
+        5.16
+      ],
+      "warm_query_ms_p95": [
+        4.66,
+        4.8,
+        7.24
+      ]
+    },
+    "tiles": {
+      "index_seconds": [
+        40.0,
+        39.47,
+        39.23
+      ],
+      "model_setup_seconds": [
+        1.46,
+        1.65,
+        1.41
+      ],
+      "frames": 480,
+      "embeddings": 3360,
+      "index_bytes": 6937324,
+      "searches_per_round": 130,
+      "warm_query_ms_median": [
+        5.67,
+        5.51,
+        5.71
+      ],
+      "warm_query_ms_p95": [
+        7.12,
+        6.7,
+        6.91
+      ]
+    },
+    "siglip2": {
+      "index_seconds": [
+        45.82,
+        43.16,
+        41.38
+      ],
+      "model_setup_seconds": [
+        5.31,
+        4.78,
+        4.79
+      ],
+      "frames": 480,
+      "embeddings": 3360,
+      "index_bytes": 10377968,
+      "searches_per_round": 130,
+      "warm_query_ms_median": [
+        4.57,
+        4.58,
+        4.55
+      ],
+      "warm_query_ms_p95": [
+        5.35,
+        5.54,
+        5.04
+      ]
+    }
+  }
+}

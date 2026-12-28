@@ -1,0 +1,22 @@
+{
+  "device": "cpu",
+  "device_name": "CPU",
+  "checker_device": "cpu",
+  "checker_peak_gpu_gb": null,
+  "queries": 7,
+  "close_ups_checked": 85,
+  "checker_setup_seconds": 0.7318661999888718,
+  "ranking_ms_median": 33.25360012240708,
+  "query_ms_median": 145826.57990022562,
+  "query_ms_p95": 173962.36194989178,
+  "query_ms_max": 178743.74889978208,
+  "query_ms": [
+    145826.57990022562,
+    178743.74889978208,
+    47243.27969993465,
+    136070.33040001988,
+    147366.94950028323,
+    44986.62460013293,
+    162805.79240014777
+  ]
+}

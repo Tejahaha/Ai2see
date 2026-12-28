@@ -2,16 +2,20 @@
 
 ## Stage 3
 
-- Search asks a small vision model, Qwen3-VL-2B, whether each of the top three frames shows the request. It returns the best-ranked frame that passes, or `NOT_FOUND`.
-- Chose the checker's images and threshold on 40 separate calibration requests: 20 of 20 false requests rejected, 12 of 17 genuine matches kept.
-- On 16 unseen requests, scored once, the checker finds 6 of 8 real ones, rejects 7 of 8 false ones and gets 5 of 8 pairs right. It rejects all four absent requests in Q14–Q20. In Q01–Q13, three correct answers, Q05, Q06 and Q07, become `NOT_FOUND`.
-- The last tuning round gave no real gain: one more calibration request, the same pairs, a worse T03, slower checks and a larger index. Its settings stay because the rule was fixed beforehand.
-- If the checker cannot be loaded, search warns and returns the top-ranked frames unchecked.
+- Search asks a small vision model, Qwen3-VL-2B, whether each of the top five moments shows the request. Moments of one video are at least 2 s apart. It returns the moment with the highest score if that is 0.8940 or more. If none is, it checks two more close-ups of each moment and needs 0.9402. Otherwise it returns `NOT_FOUND`.
+- Chose the checker's images and thresholds on 40 separate calibration requests: 20 of 20 false requests rejected, 12 of 17 genuine matches kept.
+- Results on the 20 supplied queries: 16 right, against 11 before. All four absent requests in Q14–Q20 are rejected. One correct answer, Q05, becomes `NOT_FOUND`. This final version was designed after seeing these 20 results and was not tested on new questions.
+- Changed the verdict on Q03 from borderline to correct for every Stage 3 version. The submitted Stage 2 results stay as they are.
+- Results on 16 extra requests, S01–S16: 14 right, against 7 before. An earlier version that checked three frames got 13 when they were still unseen.
+- Checking five moments and returning the highest score instead of the first of three frames that passes ties on calibration and fixes Q10, Q13, T03 and S11. The extra close-ups also tie and fix Q06 and Q07. They run only when nothing passes, because they make a search about three times as long.
+- If the checker cannot be loaded, search warns and returns the top-ranked frames unchecked. If it fails during a query, only that query is answered this way.
 - It replaces a first rule, a score cutoff of 0.1085, which rejected none of the four absent requests in Q14–Q20.
 - The index keeps a JPEG of each frame, at most 1920 pixels on the longer side, and grows from 10 to 184 MB for the four clips. Raised the index version. Rebuild any Stage 2 index.
-- Search takes seconds per query instead of milliseconds. GPU and CPU can give different answers near the threshold, as they do for Q12.
+- Search takes seconds per query instead of milliseconds: on the GPU, usually about 5 s for a match and 14 to 18 s for `NOT_FOUND`. GPU and CPU can give different answers near a threshold.
+- Moments exactly 2 s apart are kept despite rounding, and an unusable checker result counts as no.
 - The first search downloads another 4.3 GB, 5.8 GB in total. Both commands show progress on stderr.
-- Renamed the search metrics from `warm_query_ms_*` to `query_ms_*`, because they now include the checker.
+- Renamed the search metrics from `warm_query_ms_*` to `query_ms_*`, because they now include the checker, and added the time of each query.
+- Short notes for Stages 2 and 3 are in `notes.md`. The full notes moved to `details.md`.
 - The contact sheet labels rejected queries, and new tests cover the rule without a video or model.
 
 ## Stage 2

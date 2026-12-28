@@ -12,7 +12,8 @@ frame, and small objects almost disappeared.
 ## The miss I investigated
  
 Q12 asks for a man in light blue reaching for drinks. Stage 1 found the right man at
-the wrong time, 8.0 s. The right moment, 43.0 to 46.5 s, ranked 91st of 480.
+the wrong time, 8.0 s. The best frame of the right moment, 43.0 to 46.5 s,
+ranked 91st of 480.
  
 **My prediction, before any code change:** the crop cuts off part of the table and
 shrinks him to about 22 pixels, so zoomed-in tiles will move the right moment up.
@@ -55,7 +56,7 @@ is not proven. The next step is a check that looks at what is happening in the f
 ## Test
  
 One check confirms, without any video, that a single tile holds both the man and the
-table. A second runs Q12 on the real clips. It is marked as an expected failure,
+table. A second runs Q12 on the real V3 clip. It is marked as an expected failure,
 because Q12 still misses.
  
 ## Agent log

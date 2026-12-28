@@ -4,14 +4,17 @@ from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import json
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 from PIL import Image, ImageColor
+import torch
 
 from video_retrieval import retrieval
+from video_retrieval.checker import Checker
 from video_retrieval.contact_sheet import render_contact_sheet
 from video_retrieval.frames import stored_jpeg, view_boxes
 
@@ -122,9 +125,49 @@ class NotFoundTest(unittest.TestCase):
         ):
             [answer], metrics, _ = retrieval.search_index(self.folder, queries, "cpu", False)
         self.assertEqual((answer["status"], answer["video_id"], answer["time_s"]), ("FOUND", "B", 2.52))
-        self.assertEqual((metrics["checker_device"], metrics["close_ups_checked"]), (None, 0))
+        self.assertEqual((metrics["checker_device"], metrics["close_ups_checked"], metrics["unchecked_queries"]), (None, 0, 1))
         for text in ("WARNING: the checker could not be loaded.", "OSError: no network", "X0: FOUND, unchecked"):
             self.assertIn(text, stderr.getvalue())
+
+    def test_a_failure_during_a_query_leaves_only_that_query_unchecked(self):
+        class FailingChecker(StandInChecker):
+            """Fails on the third moment. The second one, red, has a passing score by then."""
+
+            def chance_of_yes(self, request, frame, view):
+                self.calls = getattr(self, "calls", 0) + 1
+                if "fails" in request and self.calls % 5 == 3:
+                    raise RuntimeError("out of memory")
+                return super().chance_of_yes(request, frame, view)
+
+        queries = [{"id": 1, "text": "yellow"}, {"id": 2, "text": "red fails"}, {"id": 3, "text": "black"}]
+        stderr = StringIO()
+        with (
+            patch.object(retrieval, "ClipEncoder", StandInEncoder), patch.object(retrieval, "Checker", FailingChecker),
+            redirect_stderr(stderr),
+        ):
+            answers, metrics, _ = retrieval.search_index(self.folder, queries, "cpu", True)
+        self.assertEqual(
+            [(answer["id"], answer["status"], answer["video_id"], answer["time_s"]) for answer in answers],
+            [(1, "FOUND", "C", 2.0), (2, "FOUND", "B", 2.52), (3, "FOUND", "B", 4.52)],
+        )
+        self.assertEqual(list(answers[1]), list(answers[0]))
+        self.assertEqual(metrics["unchecked_queries"], 1)
+        for text in ("WARNING: the checker failed on query 2.", "RuntimeError: out of memory", "2: FOUND, unchecked"):
+            self.assertIn(text, stderr.getvalue())
+        self.assertEqual(stderr.getvalue().count("unchecked ("), 1)
+
+    def test_an_unusable_score_counts_as_no(self):
+        class Inputs(dict):
+            def to(self, device):
+                return self
+
+        checker = Checker.__new__(Checker)  # Without loading the model.
+        checker.device, checker.yes, checker.no = "cpu", [0], [1]
+        checker.processor = SimpleNamespace(apply_chat_template=lambda *_, **__: Inputs())
+        never, broken = float("-inf"), float("nan")
+        for logits, expected in (([3.0, 3.0, 0.0], 0.5), ([never, never, 0.0], 0), ([broken, broken, broken], 0)):
+            checker.model = lambda logits=logits, **_: SimpleNamespace(logits=torch.tensor([[logits]]))
+            self.assertAlmostEqual(checker.chance_of_yes("anything"), expected)
 
     def test_the_index_returns_the_right_frame_and_a_sharp_view(self):
         frame, view = retrieval.FrameIndex.load(self.folder).frame_and_view(1, 0)

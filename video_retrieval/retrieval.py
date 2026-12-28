@@ -233,26 +233,35 @@ def search_index(
             f"Checking up to {CHECKED_MOMENTS} moments per query on the {'GPU' if checker.device == 'cuda' else 'CPU'}. "
             f"If none passes, {CLOSE_UPS - 1} more close-ups of each follow."
         )
-    answers, timings, top_matches, checked = [], [], [], 0
+    answers, timings, top_matches, checked, unchecked_queries = [], [], [], 0, 0
     for place, (query, best) in enumerate(zip(queries, ranked), start=1):
         start = perf_counter()
         answer = {"id": query["id"], "status": "NOT_FOUND"}
         chances = [[] for _ in best]  # Per moment, one chance for each close-up that was checked.
-        if checker is None:
+        unchecked = checker is None
+        try:
+            # First only the best close-up of each moment. If none passes, the others too, with a higher threshold.
+            for threshold, first, last in ((MIN_YES, 0, 1), (MIN_YES_THREE_CLOSE_UPS, 1, CLOSE_UPS)) if checker else ():
+                for moment, (frame, views, _) in zip(chances, best):
+                    for view in views[first:last]:
+                        moment.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
+                surest = [max(moment) for moment in chances]
+                if max(surest) >= threshold:
+                    answer = {"id": query["id"], "status": "FOUND", **best[surest.index(max(surest))][2]}
+                    break
+        except Exception as exc:  # Such as running out of memory. The other queries can still be checked.
+            unchecked = True
+            show_progress(
+                f"WARNING: the checker failed on query {query['id']}. Its answer is the top-ranked frame, unchecked.\n"
+                f"Reason: {type(exc).__name__}: {str(exc)[:200]}"
+            )
+        if unchecked:
             answer = {"id": query["id"], "status": "FOUND", **best[0][2]}
-        # First only the best close-up of each moment. If none passes, the others too, with a higher threshold.
-        for threshold, first, last in ((MIN_YES, 0, 1), (MIN_YES_THREE_CLOSE_UPS, 1, CLOSE_UPS)) if checker else ():
-            for moment, (frame, views, _) in zip(chances, best):
-                for view in views[first:last]:
-                    moment.append(checker.chance_of_yes(query["text"], *index.frame_and_view(frame, view)))
-            surest = [max(moment) for moment in chances]
-            if max(surest) >= threshold:
-                answer = {"id": query["id"], "status": "FOUND", **best[surest.index(max(surest))][2]}
-                break
+            unchecked_queries += 1
         answers.append(answer)
         checked += sum(map(len, chances))
         timings.append(ranking_ms[place - 1] + (perf_counter() - start) * 1000)
-        note = "" if checker else ", unchecked"
+        note = ", unchecked" if unchecked else ""
         show_progress(f"[{place}/{len(queries)}] {query['id']}: {answer['status']}{note} ({timings[-1] / 1000:.1f} s)")
         if include_top_matches:
             matches = [dict(match) for _, _, match in best]
@@ -270,6 +279,7 @@ def search_index(
         "checker_peak_gpu_gb": checker.peak_gpu_gb if checker else None,
         "queries": len(queries),
         "close_ups_checked": checked,
+        "unchecked_queries": unchecked_queries,
         "checker_setup_seconds": setup_seconds,
         "ranking_ms_median": float(np.median(ranking_ms)),
         "query_ms_median": float(np.median(timings)),

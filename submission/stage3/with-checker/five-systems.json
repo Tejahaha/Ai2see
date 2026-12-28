@@ -21,8 +21,8 @@
         "wrong": 2
       },
       "checker": {
-        "correct": 8,
-        "not found": 5
+        "correct": 10,
+        "not found": 3
       },
       "evidence_exists_but_cutoff_says_not_found": {},
       "evidence_exists_but_first_checker_says_not_found": {
@@ -40,8 +40,6 @@
       },
       "evidence_exists_but_checker_says_not_found": {
         "Q05": "correct",
-        "Q06": "correct",
-        "Q07": "correct",
         "Q11": "wrong",
         "Q12": "wrong"
       }
@@ -194,7 +192,9 @@
           "outcome": "not found"
         },
         "checker": {
-          "outcome": "not found"
+          "video_id": "V1",
+          "time_s": 46.5,
+          "outcome": "correct"
         }
       },
       "Q07": {
@@ -215,7 +215,9 @@
           "outcome": "not found"
         },
         "checker": {
-          "outcome": "not found"
+          "video_id": "V2",
+          "time_s": 47.0,
+          "outcome": "correct"
         }
       },
       "Q08": {

@@ -6,7 +6,14 @@
 - Split search into typed request, ranking, evidence and verification boundaries with per-query diagnostics, timing and memory.
 - Added complete-video decoding checks, additional container formats and optional reuse of compatible index intermediates.
 - Added serial CUDA-to-CPU retry for memory failures and preserved verified answers when the checker fails partway through a request.
-- Added public benchmark and development screening runners, a five-table report generator and a private review workflow.
+- Added public benchmark and development screening runners, a report generator and a private review workflow.
+- Search reuses full-frame image features between checks of one request. Answers and scores stay the same. `--no-improvement` turns it off.
+- "In front of" is now decided from the boxes of both objects. Q22 moves from V2 22.0 s to 21.0 s.
+- A second ranking model, PE-Core-L-14-336, adds three moments when none of the first five passes. Finds Q11 and Q19. The first run downloads 2.7 GB more, 8.5 GB in total. Rebuild the index to use it. Older version 4 indexes still work without it.
+- If the main event is unclear, search shows the checker the confirmed condition and a likely frame together. Finds Q23.
+- If clothing is clear in one frame and the action in another, search follows the person between them. Finds Q12.
+- Rotated phone videos are turned upright when indexed.
+- Search now needs Python 3.12 or newer.
 
 ## Stage 3
 

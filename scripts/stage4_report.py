@@ -1,4 +1,4 @@
-"""Build the five comparison tables from Stage 4 JSON measurements."""
+"""Build the comparison tables from Stage 4 JSON measurements."""
 
 from argparse import ArgumentParser
 from collections.abc import Iterable
@@ -87,7 +87,7 @@ def checked_runs(result: dict, device: str, setting: str, expected: list[str]) -
         raise ValueError(f"unexpected device, switch, or query order in {label}")
     runs = result["runs"]
     warmup, timed = result["warm_up_passes"], result["timed_passes"]
-    if len(runs) != warmup + timed or (device == "cuda" and (warmup != 1 or timed < 3)):
+    if len(runs) != warmup + timed or warmup != 1 or timed < 3:
         raise ValueError(f"missing benchmark passes in {label}")
     for count, run in enumerate(runs, 1):
         if run["pass"] != count or run["warm_up"] != (count <= warmup):
@@ -116,35 +116,45 @@ def main() -> None:
     index = read(raw / "index.json")
     index_data = [(index["device"], index["frames_indexed"], f"{index['index_seconds']:.2f}",
                    f"{index['model_setup_seconds']:.2f}", f"{index['index_bytes']:,}")]
-    warm, cpu, drift = [], {}, {}
+    speed, timings, drift = [], {}, {}
     cpu_order = ["Q01", "Q06", "Q09", "Q18", "Q22"]
     for setting in ("off", "on"):
-        gpu = read(raw / f"gpu-{setting}-warm.json")
-        timed_runs = checked_runs(gpu, "cuda", setting, query_order)
-        drift[setting] = sorted({
-            expected["id"] for run in timed_runs
-            for expected, observed in zip(public[setting], run["queries"], strict=True)
-            if expected != observed["answer"]
-        })
-        summary = gpu["summary"]
-        cold = read(raw / f"gpu-{setting}-cold.json")["first_answer_s"]
-        warm.append((
-            setting, f"{cold:.2f}", f"{summary['median_ms']/1000:.2f}", f"{summary['p95_ms']/1000:.2f}",
-            f"{summary['peak_cuda_bytes']/1e9:.2f}", f"{summary['peak_process_rss_bytes']/1e9:.2f}",
-            f"{summary['successful_checks']}/{len(query_order)*len(timed_runs)}",
-        ))
-        cpu_run = read(raw / f"cpu-{setting}-warm.json")
-        implementation = gpu["implementation"]
-        if (implementation == "off") != (setting == "off") or cpu_run["implementation"] != implementation:
-            raise ValueError(f"unexpected improvement implementation in the {setting} runs")
-        cpu[setting] = checked_runs(cpu_run, "cpu", setting, cpu_order)[0]["queries"]
-    cpu_rows = [
-        (before["answer"]["id"], f"{before['query_ms']/1000:.2f}", f"{after['query_ms']/1000:.2f}",
-         answer_text(before["answer"]), answer_text(after["answer"]))
-        for before, after in zip(cpu["off"], cpu["on"], strict=True)
-    ]
-    cpu_rows.append(("Median", *(f"{median(row['query_ms'] for row in cpu[setting])/1000:.2f}"
-                                 for setting in ("off", "on")), DASH, DASH))
+        for part, device, order in (("gpu", "cuda", query_order), ("cpu", "cpu", cpu_order)):
+            if not (raw / f"{part}-{setting}-warm.json").exists():
+                continue
+            result = read(raw / f"{part}-{setting}-warm.json")
+            timed_runs = checked_runs(result, device, setting, order)
+            if (result["implementation"] == "off") != (setting == "off"):
+                raise ValueError(f"unexpected improvement implementation in the {part} {setting} run")
+            answers = read(raw / f"{part}-{setting}-answers.json")
+            drift[f"{part.upper()} {setting}"] = sorted({
+                expected["id"] for run in timed_runs
+                for expected, observed in zip(answers, run["queries"], strict=True) if expected != observed["answer"]
+            })
+            summary = result["summary"]
+            cold = read(raw / f"{part}-{setting}-cold.json")["first_answer_s"]
+            speed.append((
+                part.upper(), setting, f"{cold:.2f}", f"{summary['median_ms']/1000:.2f}", f"{summary['p95_ms']/1000:.2f}",
+                f"{summary['peak_cuda_bytes']/1e9:.2f}" if summary["peak_cuda_bytes"] else DASH,
+                f"{summary['peak_process_rss_bytes']/1e9:.2f}", f"{summary['successful_checks']}/{len(order)*len(timed_runs)}",
+            ))
+            timings.setdefault(part, {})[setting] = [
+                (rows[0]["answer"], median(row["query_ms"] for row in rows), rows[0]["reused_images"])
+                for rows in zip(*(run["queries"] for run in timed_runs), strict=True)
+            ]
+    per_query = {part: [
+        (before[0]["id"], f"{before[1]/1000:.2f}", f"{after[1]/1000:.2f}", f"{(after[1]/before[1]-1)*100:+.0f}%", after[2],
+         answer_text(before[0]), answer_text(after[0]))
+        for before, after in zip(rows["off"], rows["on"], strict=True)
+    ] for part, rows in timings.items() if len(rows) == 2}
+    # Every checker score, not only the final answers.
+    probabilities = {setting: {
+        (row["id"], place, look): chance for row in read(raw / f"gpu-{setting}-matches.json")
+        for place, match in enumerate(row["matches"]) for look, chance in enumerate(match.get("chances_of_yes", []))
+    } for setting in ("off", "on")}
+    if probabilities["off"].keys() != probabilities["on"].keys():
+        raise ValueError("the two switch states checked different images")
+    score_changes = [abs(chance - probabilities["on"][key]) for key, chance in probabilities["off"].items()]
     changes = []
     for base, improved in zip(public["off"], public["on"], strict=True):
         query = base["id"]
@@ -155,13 +165,18 @@ def main() -> None:
         ))
     lines = [
         "# Stage 4 measurement tables", "",
-        f"The official comparison uses the same Stage 4 code and the same index. The enabled switch uses {implementation}. "
+        "Both switch states use the same code, index and requests. The switch reuses full-frame image features within one request. "
         "Stage 3 is a separate replay.",
         "",
+        f"The two GPU runs made the same {len(score_changes)} checks of ranked moments. {sum(change > 0 for change in score_changes)} "
+        f"scores differ, by at most {max(score_changes):.2g}.",
+        "",
         *table("Index", ("Device", "Frames", "Build, s", "Model setup, s", "Size, bytes"), index_data),
-        *table("GPU public benchmark", ("Switch", "Cold first answer, s", "Warm median, s", "Warm p95, s",
-                                         "Peak CUDA reserved, GB", "Peak host RSS, GB", "Checked timed queries"), warm),
-        *table("CPU sample", ("Query", "Switch off, s", "Switch on, s", "Off answer", "On answer"), cpu_rows),
+        *table("Speed", ("Device", "Switch", "Cold first answer, s", "Warm median, s", "Warm p95, s",
+                         "Peak GPU memory, GB", "Peak host memory, GB", "Checked timed requests"), speed),
+        *(line for part, rows in per_query.items() for line in table(
+            f"Each request on the {part.upper()}, median of the timed passes",
+            ("Request", "Off, s", "On, s", "Change", "Reused images", "Off answer", "On answer"), rows)),
         *table("Development checker screening", ("Device", "Variant", "Three-query total, s", "Peak host RSS, GB",
                                                   "Peak CUDA reserved, GB", "Checks compared / run", "Max checker score change",
                                                   "Changed answers", "Run"), screening(args.screen)),
@@ -171,7 +186,7 @@ def main() -> None:
     ]
     for setting, changed in drift.items():
         if changed:
-            lines.append(f"Switch {setting} had a different answer object during at least one timed pass for {', '.join(changed)}.")
+            lines.append(f"{setting} had a different answer object during at least one timed pass for {', '.join(changed)}.")
     args.out.write_text("\n".join(lines), encoding="utf-8")
 
 

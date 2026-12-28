@@ -1,24 +1,60 @@
 # Stage 4 architecture
 
-The CLI accepts an array of requests and returns one answer per request in input order. `FOUND` contains the request ID, source video ID, playback timestamp and ranking score. `NOT_FOUND` contains the ID and status. Progress, probabilities and event-order decisions go to optional diagnostic files.
+The commands take a folder of videos and a list of requests, and return one answer per request in input order. `FOUND` has the request ID, video ID, playback time and ranking score. `NOT_FOUND` has the ID and status. Probabilities and event-order decisions go to optional diagnostic files.
 
-| Boundary | Input | Output |
+## Modules
+
+| Module | Input | Output |
 | --- | --- | --- |
-| Ingestion | Video path and sample rate | Timestamped RGB frames on the playback timeline |
-| Index | One completely decoded video at a time, image crops and a pinned encoder | Validated frame metadata, JPEGs and normalized view vectors |
-| Request parser | Natural-language request | Main event, ordered conditions, subject and location references, optional movement direction |
-| Ranker | Text vector and frame-view vectors | Candidate moments, per-view rank and proposed intervals restricted to a video |
-| Evidence reader | Moment, view and target size, or a sequence of frame IDs | Full frame and close-up, or ordered RGB frames and optional estimated positions |
-| Checker | A typed question and its evidence images | First-token yes/no probability and image-token counts |
-| Temporal verifier | Checked main event and corroborated conditions | Order outcome, confirmed evidence and a timestamp within the main event |
-| Answer assembly | Request ID and selected moment | One public answer plus separate diagnostics |
+| `frames.py` | A video and a sample rate | Upright frames with playback times |
+| `indexing.py`, `clip.py` | Frames and two pinned image encoders | View vectors, frame vectors and a JPEG per frame |
+| `retrieval.py` | An index folder | A validated index |
+| `requests.py` | The text of a request | Main event, conditions, subject, place, direction |
+| `ranking.py` | Text vector and frame vectors | Candidate moments and intervals |
+| `evidence.py` | A moment | Full frame and close-up, ordered frames, moving regions |
+| `checker.py`, `verification.py` | A question and images | A yes probability, or the box of an object |
+| `temporal.py` | A parsed request and candidates | Confirmed events in the right order |
+| `relations.py` | Two object boxes | Whether one is in front of the other |
+| `appearance.py` | Candidates that failed | A moment whose clothing is confirmed in another frame |
+| `search.py` | An index and requests | Answers and diagnostics |
 
-The index samples presentation timestamps, embeds the center crop and overlapping tiles, and keeps the source JPEG. Loading the index validates JPEG bounds, model identifiers and vector shapes. Both profiles read version 4 of the index at the pinned SigLIP2 revision. The optional `index --cache-dir` reuses per-video intermediates keyed by absolute source path, file size, modification time, encoder revision and build settings. If decoding fails midway, Stage 4 discards that video's rows, tiles and JPEGs.
+## Index
 
-Ordinary requests use the highest-ranked five moments and the Stage 3 thresholds of 0.8940 for the first look and 0.9402 for the second. An ordered request ranks the main event first. For each condition, the ranker scans the entire candidate video for embedding peaks and associated intervals. The checker verifies the supporting evidence. Movement checks use three ordered frames. When a direction is explicit, positions from a moving region must progress along the requested axis in fixed frame coordinates.
+Two frames per second are sampled by playback time. SigLIP2 encodes a center square and overlapping tiles, seven views for a 1920 × 1080 frame. PE-Core-L encodes only two large squares, one at each end of the frame, which keeps CPU indexing under 10 minutes for the four clips. Each frame is also kept as a JPEG, at most 1920 pixels on the longer side.
 
-The temporal verifier compares confirmed intervals within the same video in code. A disappearance condition checks for both presence and subsequent absence. A shared-subject clause checks that the same subject satisfies both descriptions. The returned timestamp is the confirmed main-event frame. Diagnostics report `order correct`, `order wrong` or `condition not found` for an ordered request.
+The index records both models and their revisions. Loading refuses a mismatch. An index without the PE-Core-L vectors still works, with SigLIP2 only. A video that fails partway is left out completely.
 
-The Stage 4 runner records elapsed time, CUDA high-water marks and process working-set peaks at each boundary. It retries a CUDA out-of-memory step once on CPU. If the checker cannot load, search emits a warning and returns top-ranked frames unchecked. On a per-query failure it keeps an already-passing answer if available, rejects after a completed first look or returns the top-ranked frame unchecked if the first look was interrupted. `stage3` exposes the pinned earlier fallback through the same CLI.
+## Ordinary request
 
-The image-feature reuse switch can retain the full-frame visual features between close-ups of the same moment within a query. Each close-up still has its own features and the checker receives both images at the configured sizes. The cache is scoped to a loaded index and checker revision, validates the frame size and image grid, and is cleared between queries.
+1. SigLIP2 picks the best five moments, at least 2 s apart within a video.
+2. First look: the checker sees the full frame and one close-up. The best moment at 0.8940 or more is returned.
+3. If none passes, PE-Core-L adds up to three moments, which get the same first look.
+4. If still none passes, every moment gets two more close-ups with a pass mark of 0.9402.
+5. If still none passes, and the request names clothing and an action, both are looked for in separate frames. Code follows the moving person from one frame to the other. Losing them means no match.
+6. Otherwise the answer is `NOT_FOUND`.
+
+## Request with "in front of"
+
+A yes/no question is unreliable here: reversed requests scored 0.91 to 0.99. The checker instead returns a box for each object. Code requires that the boxes overlap by at least half the width of the narrower one, and that the nearer object reaches lower. It tries at most eight frames, first the passing ones and then those up to 3 s around them.
+
+## Request with event order
+
+1. The main event is ranked and confirmed first. A still event needs 0.88. A movement is checked on three ordered frames and needs 0.86. If the request names a direction, a moving region must shift that way.
+2. For each condition, the whole of the same video is searched for up to four places.
+3. "Gone" and "not yet visible" need the checker to say no, below 0.5.
+4. If a condition is about the same person, a separate question compares both frames.
+5. Code compares the times. The answer is the time of the main event.
+6. If no main event was confirmed but the condition was, the checker sees the condition and a likely later frame together, with a pass mark of 0.86.
+
+Diagnostics say `order correct`, `order wrong` or `condition not found`.
+
+## Reused image features
+
+Within one request, the features of a full frame are kept and used again when another close-up of that frame is checked. Each close-up is still computed. The store is tied to the index and checker revision, checks the image size, and is emptied after every request. `--no-improvement` turns it off.
+
+## When something fails
+
+- If GPU memory runs out, that step runs again on the CPU.
+- If the checker cannot load, search warns and returns the top-ranked frame unchecked.
+- If one request fails, the others continue. An answer that already passed is kept.
+- `--profile stage3` runs the previous version.

@@ -1,0 +1,381 @@
+{
+  "status": "complete",
+  "device": "cuda",
+  "variant": "batch",
+  "setup": {
+    "step_ms": {
+      "load_index": 215.39540006779134,
+      "load_encoder": 6294.258499983698,
+      "text_encoding": 133.0096998717636,
+      "ranking": 1.9476001616567373,
+      "load_checker": 6544.235700042918
+    },
+    "step_memory": {
+      "load_index": {
+        "process_peak_rss_bytes": 1007718400,
+        "cuda_allocated_bytes": 0,
+        "cuda_reserved_bytes": 0,
+        "cuda_high_water_bytes": 0,
+        "cuda_peak_allocated_bytes": 0
+      },
+      "load_encoder": {
+        "process_peak_rss_bytes": 3207016448,
+        "cuda_allocated_bytes": 1507425280,
+        "cuda_reserved_bytes": 1606418432,
+        "cuda_high_water_bytes": 1606418432,
+        "cuda_peak_allocated_bytes": 1507425280
+      },
+      "text_encoding": {
+        "process_peak_rss_bytes": 3207016448,
+        "cuda_allocated_bytes": 1516993536,
+        "cuda_reserved_bytes": 1610612736,
+        "cuda_high_water_bytes": 1610612736,
+        "cuda_peak_allocated_bytes": 1519353344
+      },
+      "ranking": {
+        "process_peak_rss_bytes": 3207016448,
+        "cuda_allocated_bytes": 1516993536,
+        "cuda_reserved_bytes": 1610612736,
+        "cuda_high_water_bytes": 1610612736,
+        "cuda_peak_allocated_bytes": 1519353344
+      },
+      "load_checker": {
+        "process_peak_rss_bytes": 6321049600,
+        "cuda_allocated_bytes": 4265565184,
+        "cuda_reserved_bytes": 4286578688,
+        "cuda_high_water_bytes": 4286578688,
+        "cuda_peak_allocated_bytes": 4265565184
+      }
+    },
+    "images": 0,
+    "image_tokens": 0,
+    "reused_images": 0
+  },
+  "rows": [
+    {
+      "id": "C12",
+      "query_ms": 5591.958399862051,
+      "answer": {
+        "video_id": "V4",
+        "time_s": 32.5,
+        "score": 0.16426794230937958
+      },
+      "moments": [
+        {
+          "video_id": "V4",
+          "time_s": 50.0,
+          "score": 0.16820697486400604,
+          "chances": [
+            0.962672911502765
+          ]
+        },
+        {
+          "video_id": "V4",
+          "time_s": 30.0,
+          "score": 0.1652795374393463,
+          "chances": [
+            0.9676731652297411
+          ]
+        },
+        {
+          "video_id": "V4",
+          "time_s": 19.5,
+          "score": 0.1648496687412262,
+          "chances": [
+            0.9514778491648018
+          ]
+        },
+        {
+          "video_id": "V4",
+          "time_s": 47.5,
+          "score": 0.16432183980941772,
+          "chances": [
+            0.9697599939758038
+          ]
+        },
+        {
+          "video_id": "V4",
+          "time_s": 32.5,
+          "score": 0.16426794230937958,
+          "chances": [
+            0.9764196822538809
+          ]
+        }
+      ],
+      "peak_gpu_gb": 5.616173056,
+      "step_ms": {
+        "read_and_prepare_frames": 170.49459973350167,
+        "feature_input_prep": 299.509699922055,
+        "vision_features": 2439.843700034544,
+        "checker_forward": 5067.209599772468,
+        "checker_pass_1": 5591.421999968588
+      },
+      "step_memory": {
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4265565696,
+          "cuda_reserved_bytes": 4351590400,
+          "cuda_high_water_bytes": 5616173056,
+          "cuda_peak_allocated_bytes": 5469979648
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4332721152,
+          "cuda_reserved_bytes": 4353687552,
+          "cuda_high_water_bytes": 5616173056,
+          "cuda_peak_allocated_bytes": 5469979648
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4390720512,
+          "cuda_reserved_bytes": 4957667328,
+          "cuda_high_water_bytes": 5616173056,
+          "cuda_peak_allocated_bytes": 5469979648
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4332721152,
+          "cuda_reserved_bytes": 5616173056,
+          "cuda_high_water_bytes": 5616173056,
+          "cuda_peak_allocated_bytes": 5469979648
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4265565696,
+          "cuda_reserved_bytes": 4349493248,
+          "cuda_high_water_bytes": 5616173056,
+          "cuda_peak_allocated_bytes": 5469979648
+        }
+      },
+      "images": 10,
+      "image_tokens": 6820,
+      "reused_images": 0
+    },
+    {
+      "id": "C07",
+      "query_ms": 14039.121300214902,
+      "answer": null,
+      "moments": [
+        {
+          "video_id": "V1",
+          "time_s": 4.0,
+          "score": 0.12603947520256042,
+          "chances": [
+            0.44536131165743065,
+            0.41292877401786104,
+            0.6970229600645954
+          ]
+        },
+        {
+          "video_id": "V1",
+          "time_s": 49.0,
+          "score": 0.12034549564123154,
+          "chances": [
+            0.5141589192812068,
+            0.33328913813413746,
+            0.6365772654413144
+          ]
+        },
+        {
+          "video_id": "V1",
+          "time_s": 25.0,
+          "score": 0.11922917515039444,
+          "chances": [
+            0.35041543231436895,
+            0.39372851245536117,
+            0.3061149364337134
+          ]
+        },
+        {
+          "video_id": "V1",
+          "time_s": 14.5,
+          "score": 0.11864626407623291,
+          "chances": [
+            0.3036489693800826,
+            0.38817682811018417,
+            0.23940688588504846
+          ]
+        },
+        {
+          "video_id": "V1",
+          "time_s": 8.5,
+          "score": 0.11855760216712952,
+          "chances": [
+            0.44352446515962696,
+            0.41292961874860334,
+            0.3086013913309627
+          ]
+        }
+      ],
+      "peak_gpu_gb": 5.632950272,
+      "step_ms": {
+        "read_and_prepare_frames": 357.22420015372336,
+        "feature_input_prep": 638.7135002296418,
+        "vision_features": 5936.109599890187,
+        "checker_forward": 12979.954999871552,
+        "checker_pass_1": 4449.7539000585675,
+        "checker_pass_2": 9588.279699906707
+      },
+      "step_memory": {
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4265565696,
+          "cuda_reserved_bytes": 4368367616,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4349519872,
+          "cuda_reserved_bytes": 4435476480,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4423370752,
+          "cuda_reserved_bytes": 5144313856,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4349519872,
+          "cuda_reserved_bytes": 5632950272,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4265565696,
+          "cuda_reserved_bytes": 4349493248,
+          "cuda_high_water_bytes": 5616173056,
+          "cuda_peak_allocated_bytes": 5470411776
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4265565696,
+          "cuda_reserved_bytes": 4368367616,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        }
+      },
+      "images": 30,
+      "image_tokens": 21804,
+      "reused_images": 0
+    },
+    {
+      "id": "C24",
+      "query_ms": 14679.360200185329,
+      "answer": null,
+      "moments": [
+        {
+          "video_id": "V2",
+          "time_s": 38.0,
+          "score": 0.14126943051815033,
+          "chances": [
+            0.001362393000074197,
+            0.0010106048754896305,
+            0.0022541290890014253
+          ]
+        },
+        {
+          "video_id": "V2",
+          "time_s": 14.0,
+          "score": 0.13447022438049316,
+          "chances": [
+            0.001078179640025365,
+            0.0012722241399137474,
+            0.000746765900974255
+          ]
+        },
+        {
+          "video_id": "V2",
+          "time_s": 11.0,
+          "score": 0.13194285333156586,
+          "chances": [
+            0.0009738639264147669,
+            0.0019011319694335555,
+            0.0006867019551226875
+          ]
+        },
+        {
+          "video_id": "V2",
+          "time_s": 17.0,
+          "score": 0.1295606940984726,
+          "chances": [
+            0.0013433355432238335,
+            0.0012501201004734366,
+            0.0018178799465557818
+          ]
+        },
+        {
+          "video_id": "V2",
+          "time_s": 30.5,
+          "score": 0.12859955430030823,
+          "chances": [
+            0.00127222396275868,
+            0.0009910880159815928,
+            0.0011792057097288824
+          ]
+        }
+      ],
+      "peak_gpu_gb": 5.632950272,
+      "step_ms": {
+        "read_and_prepare_frames": 387.15700060129166,
+        "feature_input_prep": 577.5947002694011,
+        "vision_features": 6583.736900007352,
+        "checker_forward": 13650.38670040667,
+        "checker_pass_1": 4590.392800047994,
+        "checker_pass_2": 10087.849600007758
+      },
+      "step_memory": {
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4265565696,
+          "cuda_reserved_bytes": 4368367616,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4349519872,
+          "cuda_reserved_bytes": 4368367616,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4423337984,
+          "cuda_reserved_bytes": 5138022400,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4349519872,
+          "cuda_reserved_bytes": 5632950272,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4265565696,
+          "cuda_reserved_bytes": 4366270464,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 6321049600,
+          "cuda_allocated_bytes": 4265565696,
+          "cuda_reserved_bytes": 4368367616,
+          "cuda_high_water_bytes": 5632950272,
+          "cuda_peak_allocated_bytes": 5470895104
+        }
+      },
+      "images": 30,
+      "image_tokens": 23148,
+      "reused_images": 0
+    }
+  ]
+}

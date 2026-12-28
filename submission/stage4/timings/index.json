@@ -1,0 +1,67 @@
+{
+  "profile": "stage4",
+  "model": "ViT-B-32-SigLIP2-256",
+  "weights": "webli",
+  "weight_revision": "cd1efb47643f2794413dd79ef24397c175032780",
+  "frame_model": "PE-Core-L-14-336",
+  "frame_weight_revision": "8eff41b3f687e50a323662c2dda5eb3588c6dd35",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "sample_hz": 2,
+  "batch_size": 32,
+  "videos": 4,
+  "videos_skipped": [],
+  "cache_hits": 0,
+  "frames_indexed": 480,
+  "embeddings": 3360,
+  "index_bytes": 187900228,
+  "index_seconds": 75.8812458999455,
+  "model_setup_seconds": 13.936317199841142,
+  "step_ms": {
+    "load_encoder": 13936.317199841142,
+    "decode": 22072.730199666694,
+    "prepare_index_images": 50962.27299957536,
+    "encode_images": 47726.19269951247,
+    "write_index": 154.92199989967048
+  },
+  "step_memory": {
+    "load_encoder": {
+      "process_peak_rss_bytes": 4677238784,
+      "cuda_allocated_bytes": 2851862016,
+      "cuda_reserved_bytes": 2990538752,
+      "cuda_high_water_bytes": 2990538752,
+      "cuda_peak_allocated_bytes": 2851864064
+    },
+    "decode": {
+      "process_peak_rss_bytes": 4677238784,
+      "cuda_allocated_bytes": 2861430272,
+      "cuda_reserved_bytes": 3881828352,
+      "cuda_high_water_bytes": 3881828352,
+      "cuda_peak_allocated_bytes": 3299063296
+    },
+    "prepare_index_images": {
+      "process_peak_rss_bytes": 4677238784,
+      "cuda_allocated_bytes": 2861430272,
+      "cuda_reserved_bytes": 3881828352,
+      "cuda_high_water_bytes": 3881828352,
+      "cuda_peak_allocated_bytes": 3299063296
+    },
+    "encode_images": {
+      "process_peak_rss_bytes": 4677238784,
+      "cuda_allocated_bytes": 2861430272,
+      "cuda_reserved_bytes": 3881828352,
+      "cuda_high_water_bytes": 3881828352,
+      "cuda_peak_allocated_bytes": 3299063296
+    },
+    "write_index": {
+      "process_peak_rss_bytes": 4677238784,
+      "cuda_allocated_bytes": 2861430272,
+      "cuda_reserved_bytes": 3881828352,
+      "cuda_high_water_bytes": 3881828352,
+      "cuda_peak_allocated_bytes": 3299063296
+    }
+  },
+  "images": 0,
+  "image_tokens": 0,
+  "reused_images": 0
+}

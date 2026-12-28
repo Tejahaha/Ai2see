@@ -1,0 +1,2473 @@
+{
+  "profile": "stage4",
+  "improvement": "off",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "checker_device": "cuda",
+  "queries": 24,
+  "unchecked_queries": 0,
+  "query_ms_median": 8303.366449894384,
+  "query_ms_p95": 30326.584325055588,
+  "query_ms_max": 34851.76170011982,
+  "query_ms": [
+    10183.68440004997,
+    6048.956100130454,
+    7646.311500109732,
+    4692.313099978492,
+    14478.389300173149,
+    22790.68999993615,
+    29143.040500115603,
+    4825.696700019762,
+    4860.483100172132,
+    6433.285399805754,
+    7707.040100125596,
+    34851.76170011982,
+    4855.02910008654,
+    26373.454599874094,
+    4898.899500025436,
+    26279.0542000439,
+    5030.041599879041,
+    21784.54399993643,
+    7975.601499900222,
+    30535.445000045,
+    4962.945699924603,
+    13069.49059991166,
+    15499.482900137082,
+    8631.131399888545
+  ],
+  "setup": {
+    "step_ms": {
+      "load_index": 119.23250020481646,
+      "load_encoder": 5786.749599967152,
+      "load_frame_encoder": 7306.287299841642,
+      "load_checker": 10319.146899972111
+    },
+    "step_memory": {
+      "load_index": {
+        "process_peak_rss_bytes": 1012195328,
+        "cuda_allocated_bytes": 0,
+        "cuda_reserved_bytes": 0,
+        "cuda_high_water_bytes": 0,
+        "cuda_peak_allocated_bytes": 0
+      },
+      "load_encoder": {
+        "process_peak_rss_bytes": 3209101312,
+        "cuda_allocated_bytes": 1507425280,
+        "cuda_reserved_bytes": 1606418432,
+        "cuda_high_water_bytes": 1606418432,
+        "cuda_peak_allocated_bytes": 1507425280
+      },
+      "load_frame_encoder": {
+        "process_peak_rss_bytes": 5892325376,
+        "cuda_allocated_bytes": 1129216000,
+        "cuda_reserved_bytes": 1606418432,
+        "cuda_high_water_bytes": 1606418432,
+        "cuda_peak_allocated_bytes": 1507425280
+      },
+      "load_checker": {
+        "process_peak_rss_bytes": 5892325376,
+        "cuda_allocated_bytes": 5385081856,
+        "cuda_reserved_bytes": 5404360704,
+        "cuda_high_water_bytes": 5404360704,
+        "cuda_peak_allocated_bytes": 5385081856
+      }
+    },
+    "images": 0,
+    "image_tokens": 0,
+    "reused_images": 0
+  },
+  "per_query": [
+    {
+      "id": "Q01",
+      "step_ms": {
+        "parse": 0.1012999564409256,
+        "text_encoding": 682.7875999733806,
+        "ranking": 11.262900196015835,
+        "second_ranking": 237.6562999561429,
+        "read_and_prepare_frames": 161.50450007990003,
+        "feature_input_prep": 400.62540024518967,
+        "vision_features": 3774.4648000225425,
+        "checker_forward": 8642.6965999417,
+        "checker_pass_1": 9245.107800001279,
+        "assemble_answer": 0.039300182834267616
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5385081856,
+          "cuda_reserved_bytes": 5404360704,
+          "cuda_high_water_bytes": 5404360704,
+          "cuda_peak_allocated_bytes": 5385081856
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650112,
+          "cuda_reserved_bytes": 5408555008,
+          "cuda_high_water_bytes": 5408555008,
+          "cuda_peak_allocated_bytes": 5397009920
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650112,
+          "cuda_reserved_bytes": 5408555008,
+          "cuda_high_water_bytes": 5408555008,
+          "cuda_peak_allocated_bytes": 5397009920
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650112,
+          "cuda_reserved_bytes": 5408555008,
+          "cuda_high_water_bytes": 5408555008,
+          "cuda_peak_allocated_bytes": 5397009920
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495708672
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495708672
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486980096,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495708672
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6629097472,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495708672
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495708672
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495708672
+        }
+      },
+      "images": 10,
+      "image_tokens": 10180,
+      "reused_images": 0,
+      "query_ms": 10183.68440004997
+    },
+    {
+      "id": "Q02",
+      "step_ms": {
+        "parse": 0.0475000124424696,
+        "text_encoding": 8.372900076210499,
+        "ranking": 0.4241000860929489,
+        "second_ranking": 39.47869990952313,
+        "read_and_prepare_frames": 142.06330012530088,
+        "feature_input_prep": 211.3586999475956,
+        "vision_features": 2345.4436000902206,
+        "checker_forward": 5606.630800291896,
+        "checker_pass_1": 5995.54940010421,
+        "assemble_answer": 0.014499993994832039
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486992384,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6633291776,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        }
+      },
+      "images": 10,
+      "image_tokens": 8164,
+      "reused_images": 0,
+      "query_ms": 6048.956100130454
+    },
+    {
+      "id": "Q03",
+      "step_ms": {
+        "parse": 0.02140016295015812,
+        "text_encoding": 6.817599991336465,
+        "ranking": 0.4537999629974365,
+        "second_ranking": 38.73269981704652,
+        "read_and_prepare_frames": 139.98060021549463,
+        "feature_input_prep": 239.05930016189814,
+        "vision_features": 2900.326600065455,
+        "checker_forward": 7181.757099926472,
+        "checker_pass_1": 7597.843299852684,
+        "assemble_answer": 0.0254001934081316
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486971904,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6629097472,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        }
+      },
+      "images": 10,
+      "image_tokens": 9508,
+      "reused_images": 0,
+      "query_ms": 7646.311500109732
+    },
+    {
+      "id": "Q04",
+      "step_ms": {
+        "parse": 0.023800181224942207,
+        "text_encoding": 6.435600109398365,
+        "ranking": 0.48010004684329033,
+        "second_ranking": 39.56750012002885,
+        "read_and_prepare_frames": 126.27040012739599,
+        "feature_input_prep": 165.11349985376,
+        "vision_features": 1872.9020999744534,
+        "checker_forward": 4319.383399793878,
+        "checker_pass_1": 4642.98400003463,
+        "assemble_answer": 0.01629977487027645
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004527104
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004527104
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457130496,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004527104
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6098518016,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004527104
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004527104
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004527104
+        }
+      },
+      "images": 10,
+      "image_tokens": 6820,
+      "reused_images": 0,
+      "query_ms": 4692.313099978492
+    },
+    {
+      "id": "Q05",
+      "step_ms": {
+        "parse": 1.1197999119758606,
+        "text_encoding": 18.0031000636518,
+        "ranking": 1.375600229948759,
+        "second_ranking": 35.19690013490617,
+        "track_motion": 434.02149993926287,
+        "read_and_prepare_frames": 303.0120001640171,
+        "feature_input_prep": 444.93480026721954,
+        "vision_features": 5426.935399649665,
+        "checker_forward": 13147.731499979272,
+        "main_event": 1474.0377999842167,
+        "condition_ranking": 15.22940001450479,
+        "temporal_verification": 14432.359899859875,
+        "assemble_answer": 0.015300000086426735
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "track_motion": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486971904,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6629097472,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "main_event": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6197084160,
+          "cuda_peak_allocated_bytes": 6109510144
+        },
+        "condition_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "temporal_verification": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6492908544
+        }
+      },
+      "images": 23,
+      "image_tokens": 18512,
+      "reused_images": 0,
+      "query_ms": 14478.389300173149
+    },
+    {
+      "id": "Q06",
+      "step_ms": {
+        "parse": 0.02119992859661579,
+        "text_encoding": 6.781899835914373,
+        "ranking": 0.4267999902367592,
+        "second_ranking": 36.72829992137849,
+        "read_and_prepare_frames": 611.1942001152784,
+        "feature_input_prep": 782.1298001799732,
+        "vision_features": 9035.12650099583,
+        "checker_forward": 21199.112200411037,
+        "checker_pass_1": 7558.551700087264,
+        "checker_pass_2": 15184.940899955109,
+        "assemble_answer": 0.014299992471933365
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6001003520
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6001003520
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457118208,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6001003520
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6098518016,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6001003520
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6001003520
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6001003520
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6001003520
+        }
+      },
+      "images": 48,
+      "image_tokens": 32736,
+      "reused_images": 0,
+      "query_ms": 22790.68999993615
+    },
+    {
+      "id": "Q07",
+      "step_ms": {
+        "parse": 0.022800173610448837,
+        "text_encoding": 7.005700143054128,
+        "ranking": 0.4640999250113964,
+        "second_ranking": 38.17530022934079,
+        "read_and_prepare_frames": 636.4243000280112,
+        "feature_input_prep": 899.2393997032195,
+        "vision_features": 11232.944800518453,
+        "checker_forward": 27399.7708002571,
+        "checker_pass_1": 13738.941999850795,
+        "checker_pass_2": 15354.99189980328,
+        "assemble_answer": 0.015900004655122757
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6499268608
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6499268608
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5487004672,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6499268608
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6633291776,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6499268608
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6499268608
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6499268608
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6499268608
+        }
+      },
+      "images": 48,
+      "image_tokens": 38112,
+      "reused_images": 0,
+      "query_ms": 29143.040500115603
+    },
+    {
+      "id": "Q08",
+      "step_ms": {
+        "parse": 0.02510007470846176,
+        "text_encoding": 6.836900021880865,
+        "ranking": 0.48569985665380955,
+        "second_ranking": 37.58040000684559,
+        "read_and_prepare_frames": 124.81059995479882,
+        "feature_input_prep": 146.63660037331283,
+        "vision_features": 1933.0411001574248,
+        "checker_forward": 4477.356399875134,
+        "checker_pass_1": 4778.028199914843,
+        "assemble_answer": 0.018300022929906845
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457134592,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6098518016,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        }
+      },
+      "images": 10,
+      "image_tokens": 6820,
+      "reused_images": 0,
+      "query_ms": 4825.696700019762
+    },
+    {
+      "id": "Q09",
+      "step_ms": {
+        "parse": 0.020300038158893585,
+        "text_encoding": 6.400299957022071,
+        "ranking": 0.4499000497162342,
+        "second_ranking": 35.03979998640716,
+        "read_and_prepare_frames": 112.35890025272965,
+        "feature_input_prep": 156.54560015536845,
+        "vision_features": 1880.4455997887999,
+        "checker_forward": 4515.360900433734,
+        "checker_pass_1": 4815.786600112915,
+        "assemble_answer": 0.017900019884109497
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6002179584
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6002179584
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457126400,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6002179584
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6098518016,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6002179584
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6002179584
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6002179584
+        }
+      },
+      "images": 10,
+      "image_tokens": 6820,
+      "reused_images": 0,
+      "query_ms": 4860.483100172132
+    },
+    {
+      "id": "Q10",
+      "step_ms": {
+        "parse": 0.026300083845853806,
+        "text_encoding": 7.195800077170134,
+        "ranking": 0.5111000500619411,
+        "second_ranking": 37.78070001862943,
+        "read_and_prepare_frames": 134.21629997901618,
+        "feature_input_prep": 193.49420000799,
+        "vision_features": 2456.5268999431282,
+        "checker_forward": 6021.862499881536,
+        "checker_pass_1": 6384.999899892136,
+        "assemble_answer": 0.01409999094903469
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6639583232,
+          "cuda_peak_allocated_bytes": 6504054272
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445017600,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6639583232,
+          "cuda_peak_allocated_bytes": 6504054272
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5487030272,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6639583232,
+          "cuda_peak_allocated_bytes": 6504054272
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445017600,
+          "cuda_reserved_bytes": 6639583232,
+          "cuda_high_water_bytes": 6639583232,
+          "cuda_peak_allocated_bytes": 6504054272
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6639583232,
+          "cuda_peak_allocated_bytes": 6504054272
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6639583232,
+          "cuda_peak_allocated_bytes": 6504054272
+        }
+      },
+      "images": 10,
+      "image_tokens": 8164,
+      "reused_images": 0,
+      "query_ms": 6433.285399805754
+    },
+    {
+      "id": "Q11",
+      "step_ms": {
+        "parse": 0.02359994687139988,
+        "text_encoding": 6.743100006133318,
+        "ranking": 0.46989996917545795,
+        "second_ranking": 36.68930009007454,
+        "read_and_prepare_frames": 207.8307003248483,
+        "feature_input_prep": 244.81990025378764,
+        "vision_features": 3004.100800259039,
+        "checker_forward": 7159.4984997063875,
+        "checker_pass_1": 7659.714499954134,
+        "assemble_answer": 0.01409999094903469
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6007480832
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6007480832
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457163264,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6007480832
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6102712320,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6007480832
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6007480832
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6007480832
+        }
+      },
+      "images": 16,
+      "image_tokens": 10912,
+      "reused_images": 0,
+      "query_ms": 7707.040100125596
+    },
+    {
+      "id": "Q12",
+      "step_ms": {
+        "parse": 0.02259993925690651,
+        "text_encoding": 11.93869998678565,
+        "ranking": 0.90230000205338,
+        "second_ranking": 37.70840005017817,
+        "read_and_prepare_frames": 633.6225003469735,
+        "feature_input_prep": 1010.2595996577293,
+        "vision_features": 12573.86640063487,
+        "checker_forward": 29669.01379963383,
+        "checker_pass_1": 7737.723700236529,
+        "checker_pass_2": 16279.877499910071,
+        "locate_objects": 2544.322600122541,
+        "appearance_across_frames": 10785.204499959946,
+        "assemble_answer": 0.014699995517730713
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5487012864,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6633291776,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6005712384
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "locate_objects": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "appearance_across_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6501957632
+        }
+      },
+      "images": 64,
+      "image_tokens": 44320,
+      "reused_images": 0,
+      "query_ms": 34851.76170011982
+    },
+    {
+      "id": "Q13",
+      "step_ms": {
+        "parse": 0.022799940779805183,
+        "text_encoding": 6.78849988617003,
+        "ranking": 0.5250999238342047,
+        "second_ranking": 38.2575998082757,
+        "read_and_prepare_frames": 127.60249967686832,
+        "feature_input_prep": 156.39940043911338,
+        "vision_features": 1859.3236997257918,
+        "checker_forward": 4490.203900029883,
+        "checker_pass_1": 4805.702399928123,
+        "assemble_answer": 0.01409999094903469
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 5804916736,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 5804916736,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 5804916736,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 5804916736,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 6136266752,
+          "cuda_peak_allocated_bytes": 6006038528
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 6136266752,
+          "cuda_peak_allocated_bytes": 6006038528
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457142784,
+          "cuda_reserved_bytes": 5804916736,
+          "cuda_high_water_bytes": 6136266752,
+          "cuda_peak_allocated_bytes": 6006038528
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6136266752,
+          "cuda_high_water_bytes": 6136266752,
+          "cuda_peak_allocated_bytes": 6006038528
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5450498048,
+          "cuda_high_water_bytes": 6136266752,
+          "cuda_peak_allocated_bytes": 6006038528
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5450498048,
+          "cuda_high_water_bytes": 6136266752,
+          "cuda_peak_allocated_bytes": 6006038528
+        }
+      },
+      "images": 10,
+      "image_tokens": 6820,
+      "reused_images": 0,
+      "query_ms": 4855.02910008654
+    },
+    {
+      "id": "Q14",
+      "step_ms": {
+        "parse": 0.021899817511439323,
+        "text_encoding": 6.003400078043342,
+        "ranking": 0.46929996460676193,
+        "second_ranking": 37.231599912047386,
+        "read_and_prepare_frames": 641.8773997575045,
+        "feature_input_prep": 824.5425999630243,
+        "vision_features": 10355.763799743727,
+        "checker_forward": 24705.83609980531,
+        "checker_pass_1": 7710.544899804518,
+        "checker_pass_2": 18615.731799975038,
+        "appearance_across_frames": 0.03920006565749645,
+        "assemble_answer": 0.011499971151351929
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5450498048,
+          "cuda_high_water_bytes": 5450498048,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5452595200,
+          "cuda_high_water_bytes": 5452595200,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5452595200,
+          "cuda_high_water_bytes": 5452595200,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5452595200,
+          "cuda_high_water_bytes": 5452595200,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5500829696,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486984192,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6629097472,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5450498048,
+          "cuda_high_water_bytes": 6092226560,
+          "cuda_peak_allocated_bytes": 6002446848
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "appearance_across_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        }
+      },
+      "images": 48,
+      "image_tokens": 35424,
+      "reused_images": 0,
+      "query_ms": 26373.454599874094
+    },
+    {
+      "id": "Q15",
+      "step_ms": {
+        "parse": 0.02069980837404728,
+        "text_encoding": 7.027299841865897,
+        "ranking": 0.4813000559806824,
+        "second_ranking": 40.17530009150505,
+        "read_and_prepare_frames": 135.2160000242293,
+        "feature_input_prep": 165.72090005502105,
+        "vision_features": 1921.0029002279043,
+        "checker_forward": 4514.261000324041,
+        "checker_pass_1": 4848.418100038543,
+        "assemble_answer": 0.015200115740299225
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006892544
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006892544
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457159168,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006892544
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6102712320,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006892544
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006892544
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006892544
+        }
+      },
+      "images": 10,
+      "image_tokens": 6820,
+      "reused_images": 0,
+      "query_ms": 4898.899500025436
+    },
+    {
+      "id": "Q16",
+      "step_ms": {
+        "parse": 0.02519995905458927,
+        "text_encoding": 6.702000042423606,
+        "ranking": 0.4126999992877245,
+        "second_ranking": 35.82789981737733,
+        "read_and_prepare_frames": 537.5101997051388,
+        "feature_input_prep": 788.8423996046185,
+        "vision_features": 10308.990499470383,
+        "checker_forward": 24765.678000170738,
+        "checker_pass_1": 10660.546599887311,
+        "checker_pass_2": 15571.001699892804,
+        "appearance_across_frames": 0.028099864721298218,
+        "assemble_answer": 0.01100008375942707
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486984192,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6629097472,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "appearance_across_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6629097472,
+          "cuda_peak_allocated_bytes": 6495965184
+        }
+      },
+      "images": 42,
+      "image_tokens": 33348,
+      "reused_images": 0,
+      "query_ms": 26279.0542000439
+    },
+    {
+      "id": "Q17",
+      "step_ms": {
+        "parse": 0.019900035113096237,
+        "text_encoding": 6.182700162753463,
+        "ranking": 0.39209984242916107,
+        "second_ranking": 38.71180000714958,
+        "read_and_prepare_frames": 128.10749956406653,
+        "feature_input_prep": 155.76479979790747,
+        "vision_features": 1974.8478999827057,
+        "checker_forward": 4666.980099398643,
+        "checker_pass_1": 4981.678699841723,
+        "assemble_answer": 0.015700003132224083
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6005712384
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6005712384
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457150976,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6005712384
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6102712320,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6005712384
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6005712384
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6005712384
+        }
+      },
+      "images": 10,
+      "image_tokens": 6820,
+      "reused_images": 0,
+      "query_ms": 5030.041599879041
+    },
+    {
+      "id": "Q18",
+      "step_ms": {
+        "parse": 0.023600179702043533,
+        "text_encoding": 6.703200051560998,
+        "ranking": 0.5018000956624746,
+        "second_ranking": 41.479700012132525,
+        "read_and_prepare_frames": 502.1280001383275,
+        "feature_input_prep": 728.5486995242536,
+        "vision_features": 8691.817299928516,
+        "checker_forward": 20358.445500722155,
+        "checker_pass_1": 6980.476299999282,
+        "checker_pass_2": 14750.700899865478,
+        "appearance_across_frames": 0.04820013418793678,
+        "assemble_answer": 0.01640012487769127
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486996480,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6633291776,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6497676800
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6497676800
+        },
+        "appearance_across_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6497676800
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6497676800
+        }
+      },
+      "images": 42,
+      "image_tokens": 29316,
+      "reused_images": 0,
+      "query_ms": 21784.54399993643
+    },
+    {
+      "id": "Q19",
+      "step_ms": {
+        "parse": 0.028299866244196892,
+        "text_encoding": 7.731300080195069,
+        "ranking": 0.5609998479485512,
+        "second_ranking": 42.69229993224144,
+        "read_and_prepare_frames": 215.1824994944036,
+        "feature_input_prep": 276.6323003452271,
+        "vision_features": 3123.564299894497,
+        "checker_forward": 7376.31450034678,
+        "checker_pass_1": 7920.367500046268,
+        "assemble_answer": 0.014400109648704529
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6005414400
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6005414400
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457146880,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6005414400
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6098518016,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6005414400
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6005414400
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6005414400
+        }
+      },
+      "images": 16,
+      "image_tokens": 10912,
+      "reused_images": 0,
+      "query_ms": 7975.601499900222
+    },
+    {
+      "id": "Q20",
+      "step_ms": {
+        "parse": 0.02159993164241314,
+        "text_encoding": 6.057800026610494,
+        "ranking": 0.449199927970767,
+        "second_ranking": 37.08999999798834,
+        "read_and_prepare_frames": 669.4151000119746,
+        "feature_input_prep": 1009.6833000425249,
+        "vision_features": 11786.705399630591,
+        "checker_forward": 28628.597600385547,
+        "checker_pass_1": 8948.749199975282,
+        "checker_pass_2": 21537.85609989427,
+        "appearance_across_frames": 0.031100120395421982,
+        "assemble_answer": 0.012599863111972809
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486992384,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6633291776,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "checker_pass_2": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "appearance_across_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6633291776,
+          "cuda_peak_allocated_bytes": 6496879616
+        }
+      },
+      "images": 48,
+      "image_tokens": 38112,
+      "reused_images": 0,
+      "query_ms": 30535.445000045
+    },
+    {
+      "id": "Q21",
+      "step_ms": {
+        "parse": 0.020999927073717117,
+        "text_encoding": 6.773800123482943,
+        "ranking": 0.5391999147832394,
+        "second_ranking": 38.02370000630617,
+        "read_and_prepare_frames": 144.88849975168705,
+        "feature_input_prep": 178.40989981777966,
+        "vision_features": 1936.0875999554992,
+        "checker_forward": 4557.883800007403,
+        "checker_pass_1": 4914.652199950069,
+        "assemble_answer": 0.016899779438972473
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006301696
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006301696
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457155072,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006301696
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6102712320,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006301696
+        },
+        "checker_pass_1": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006301696
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6102712320,
+          "cuda_peak_allocated_bytes": 6006301696
+        }
+      },
+      "images": 10,
+      "image_tokens": 6820,
+      "reused_images": 0,
+      "query_ms": 4962.945699924603
+    },
+    {
+      "id": "Q22",
+      "step_ms": {
+        "parse": 0.2014001365751028,
+        "text_encoding": 12.868399964645505,
+        "ranking": 1.0410996619611979,
+        "second_ranking": 39.0045999083668,
+        "track_motion": 0.0075998250395059586,
+        "read_and_prepare_frames": 222.3846004344523,
+        "feature_input_prep": 312.74590035900474,
+        "vision_features": 3465.774900279939,
+        "checker_forward": 8664.589400170371,
+        "main_event": 989.789400016889,
+        "locate_objects": 3715.172900352627,
+        "condition_ranking": 8.313300088047981,
+        "temporal_verification": 13018.546300008893,
+        "assemble_answer": 0.016700010746717453
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6144655360,
+          "cuda_peak_allocated_bytes": 6000230400
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6144655360,
+          "cuda_peak_allocated_bytes": 6000230400
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "track_motion": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6624903168,
+          "cuda_peak_allocated_bytes": 6489463296
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 5609881600,
+          "cuda_high_water_bytes": 6624903168,
+          "cuda_peak_allocated_bytes": 6489463296
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5486947328,
+          "cuda_reserved_bytes": 5890899968,
+          "cuda_high_water_bytes": 6624903168,
+          "cuda_peak_allocated_bytes": 6489463296
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5445016576,
+          "cuda_reserved_bytes": 6624903168,
+          "cuda_high_water_bytes": 6624903168,
+          "cuda_peak_allocated_bytes": 6489463296
+        },
+        "main_event": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6079643648,
+          "cuda_peak_allocated_bytes": 6000230400
+        },
+        "locate_objects": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5609881600,
+          "cuda_high_water_bytes": 6079643648,
+          "cuda_peak_allocated_bytes": 6000230400
+        },
+        "condition_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6144655360,
+          "cuda_peak_allocated_bytes": 6000230400
+        },
+        "temporal_verification": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6624903168,
+          "cuda_peak_allocated_bytes": 6489463296
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6624903168,
+          "cuda_peak_allocated_bytes": 6489463296
+        }
+      },
+      "images": 15,
+      "image_tokens": 11544,
+      "reused_images": 0,
+      "query_ms": 13069.49059991166
+    },
+    {
+      "id": "Q23",
+      "step_ms": {
+        "parse": 0.602800166234374,
+        "text_encoding": 12.918399879708886,
+        "ranking": 0.9206999093294144,
+        "second_ranking": 36.90559999085963,
+        "read_and_prepare_frames": 652.8690995182842,
+        "feature_input_prep": 536.0931993927807,
+        "vision_features": 5828.797799767926,
+        "checker_forward": 14136.593099450693,
+        "main_event": 8232.101799920201,
+        "condition_ranking": 7.589300163090229,
+        "track_motion": 0.02879975363612175,
+        "temporal_verification": 15452.169299824163,
+        "assemble_answer": 0.020999927073717117
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5457134592,
+          "cuda_reserved_bytes": 5765070848,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5428196352,
+          "cuda_reserved_bytes": 6098518016,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "main_event": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "condition_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "track_motion": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "temporal_verification": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6098518016,
+          "cuda_peak_allocated_bytes": 6004749312
+        }
+      },
+      "images": 38,
+      "image_tokens": 21128,
+      "reused_images": 0,
+      "query_ms": 15499.482900137082
+    },
+    {
+      "id": "Q24",
+      "step_ms": {
+        "parse": 0.14350004494190216,
+        "text_encoding": 12.339400127530098,
+        "ranking": 1.3102998491376638,
+        "second_ranking": 39.73089996725321,
+        "track_motion": 607.2925003245473,
+        "read_and_prepare_frames": 328.0410000588745,
+        "feature_input_prep": 298.4425995964557,
+        "vision_features": 2935.3982997126877,
+        "checker_forward": 7279.869699850678,
+        "main_event": 4696.855300106108,
+        "condition_ranking": 7.8807000536471605,
+        "temporal_verification": 8581.51110005565,
+        "assemble_answer": 0.012699980288743973
+      },
+      "step_memory": {
+        "parse": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 5456789504,
+          "cuda_peak_allocated_bytes": 5394650624
+        },
+        "text_encoding": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6201278464,
+          "cuda_peak_allocated_bytes": 6115886592
+        },
+        "ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6201278464,
+          "cuda_peak_allocated_bytes": 6115886592
+        },
+        "second_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 5458886656,
+          "cuda_peak_allocated_bytes": 5397010432
+        },
+        "track_motion": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6201278464,
+          "cuda_peak_allocated_bytes": 6115886592
+        },
+        "read_and_prepare_frames": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6201278464,
+          "cuda_peak_allocated_bytes": 6115886592
+        },
+        "feature_input_prep": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5438032896,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6201278464,
+          "cuda_peak_allocated_bytes": 6115886592
+        },
+        "vision_features": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5474761728,
+          "cuda_reserved_bytes": 5869928448,
+          "cuda_high_water_bytes": 6201278464,
+          "cuda_peak_allocated_bytes": 6115886592
+        },
+        "checker_forward": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5438032896,
+          "cuda_reserved_bytes": 6404702208,
+          "cuda_high_water_bytes": 6404702208,
+          "cuda_peak_allocated_bytes": 6297907200
+        },
+        "main_event": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6404702208,
+          "cuda_peak_allocated_bytes": 6297907200
+        },
+        "condition_ranking": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5458886656,
+          "cuda_high_water_bytes": 6201278464,
+          "cuda_peak_allocated_bytes": 6115886592
+        },
+        "temporal_verification": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6404702208,
+          "cuda_peak_allocated_bytes": 6297907200
+        },
+        "assemble_answer": {
+          "process_peak_rss_bytes": 5892325376,
+          "cuda_allocated_bytes": 5394650624,
+          "cuda_reserved_bytes": 5456789504,
+          "cuda_high_water_bytes": 6404702208,
+          "cuda_peak_allocated_bytes": 6297907200
+        }
+      },
+      "images": 20,
+      "image_tokens": 11108,
+      "reused_images": 0,
+      "query_ms": 8631.131399888545
+    }
+  ]
+}

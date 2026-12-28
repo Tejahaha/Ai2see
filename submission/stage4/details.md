@@ -1,43 +1,119 @@
-# Stage 4 detailed report
+# Stage 4 details
 
-## Reproduction and protocol
+The short report is in [notes.md](notes.md). This file has the method, the trials and the commands.
 
-The Stage 3 GPU replay at the existing checkpoint reproduced all 20 public answer objects, 100 ranking scores and 200 checker probabilities exactly on the RTX 5050. Stage 3's footage review counted 16 correct answers, including all four absent requests. The separate 20-query replay had an 11.33 s median and an 18.09 s p95, with 5.49 GB peak GPU memory reserved by the checker. The audited first-failure locations, timing by stage, and tests of corrected inputs to individual modules are in [the module scorecards](module-scorecards.md).
+## Measurement protocol
 
-The initial replay established the scorecards before development screening. An instrumented repeat later matched those checker scores and processed 400 image inputs and 299,680 image tokens. The first and second checker passes took 116.574 s and 109.381 s in total. Vision feature extraction accounted for 89.497 s within those passes. Text encoding and ranking took 0.213 s and 0.008 s across the 20 requests.
+- Both switch states use the same commit, index, device, 24 requests in file order, image sizes and pass marks. Only feature reuse differs.
+- **Cold start** is the time from starting the process to the first answer written to disk. It includes loading the models, but not downloading them.
+- **Warm** is one process that answers all requests once as a warm-up and then three more times. Median and p95 are taken over all timed requests. For the GPU that is 72.
+- Each time covers parsing, text encoding, ranking, reading images, feature extraction and checking. The GPU is synchronized at every reading.
+- **What is cached:** the loaded index, the models and the file system cache stay warm. With reuse on, full-frame features are kept within one request and then dropped. No answer, score or feature is carried from one request or pass to the next.
+- The CPU part uses Q01, Q06, Q09, Q18 and Q22: two easy matches, one that needs close-ups, one false request and one with event order.
+- GPU memory is what PyTorch reserved. Host memory is the peak of the process.
 
-The checker screen uses C12, C07 and C24 from the previous calibration pool. The three cover an ordinary positive, a difficult present detail and an absent object. Each option starts from the same ranked moments, close-ups, question wording and thresholds. Batching groups two checker inputs. Early exit stops a pass after a score reaches 0.99. Feature reuse keeps the visual embeddings of the full frame for another close-up of that frame. The smaller-frame trial uses an 896-pixel long edge for the full frame and the original close-up. Score deviations are computed for checker inputs present in both the development baseline and trial. The screen counts submitted inputs before comparing speed, since early stopping can skip later checks.
+Machine: AMD Ryzen 9 8940HX, about 15 GB of RAM, NVIDIA GeForce RTX 5050 Laptop with 8 GB, Windows 11, Python 3.13, PyTorch 2.10.0 with CUDA 12.8, Transformers 4.57.3.
 
-A separate legacy GPU test overlapped part of C07 in the CPU-off screen. That total is a screening observation. The official CPU pair runs as a separate matched sample.
+All tables: [measurements.md](measurements.md). Raw files: [timings/](timings/).
 
-The selected switch reuses full-frame image features between close-ups of the same moment. It preserved all three answers and all 35 checker probabilities on each device. The three-query total fell from 36.77 s to 33.24 s on GPU and from 366.66 s to 271.69 s on CPU in the screen. Batching stayed under the 7 GB ceiling at 5.63 GB on GPU and changed a checker probability by as much as 0.03060 on GPU and 0.01642 on CPU. Early stopping performed all 35 checks on each device. The smaller full frame ran fastest on both devices and moved the selected C12 frame on GPU from V4 at 32.5 s to V4 at 47.5 s. Its maximum CPU checker score difference was 0.27485. [Development screening table](measurements.md#development-checker-screening)
+## Why feature reuse
 
-The GPU comparison uses a common index and the requests in `submission/stage4/queries.json` in file order. Each switch state has a fresh process for the cold measurement and another loaded process for the warm measurements. The cold interval starts immediately before process launch and ends when the first answer is flushed to its JSONL journal. That measurement excludes weight downloads. Warm measurements include one complete 24-query warm-up followed by three complete timed passes. CUDA is synchronized at timing boundaries. The warm p95 is taken across the 72 timed query latencies for each switch state.
+Before changing anything, the Stage 3 search was replayed with the new code. All 20 answers, 100 ranking scores and 200 checker scores were identical. Image features took 89.5 s of the 226 s spent checking. [Stage 3 scorecards](module-scorecards.md)
 
-Warm query times include request parsing, text encoding, ranking, reading and resizing index images, checker input preparation, visual features, language-model verification and temporal work where needed. Filesystem cache, the loaded index, the tokenizer and model state can remain warm. The index partition cache is disabled for the timed build. The search clears request-local frame tracking and image-feature state between queries. GPU memory is PyTorch reserved memory and host memory is the process working-set high-water mark.
+Four options were screened on three development requests:
 
-The CPU benchmark uses the same five requests in both switch states. Q01 and Q09 are ordinary matches, Q06 exercises extra close-ups, Q18 tests rejection and Q22 tests cross-frame order. Their times come from independent processes on the same index. The clean-clone check builds fresh indexes on GPU and CPU from the video files and runs the corresponding 24-query and five-query sets.
+| Option | GPU, s | CPU, s | Effect on the evidence |
+| --- | ---: | ---: | --- |
+| Nothing | 36.77 | 366.66 | |
+| **Reuse full-frame features** | **33.24** | **271.69** | All 35 scores and all answers the same |
+| Two checks per batch | 34.31 | 355.39 | Scores moved by up to 0.031 |
+| Stop early at 0.99 | 38.27 | 351.04 | Saved no checks |
+| Smaller full frame | 24.83 | 226.63 | One answer moved to another moment |
 
-The benchmark machine has an AMD Ryzen 9 8940HX with 32 logical CPUs and an NVIDIA GeForce RTX 5050 Laptop GPU with 8,151 MiB of memory. It runs Windows 11 build 26300, NVIDIA driver 596.13, PyTorch 2.10.0+cu128 and Transformers 4.57.3. PyTorch used 16 intra-op threads.
+An unrelated GPU test overlapped part of the CPU run without reuse, so the CPU row is only a screening result. The official CPU pair was measured separately.
 
-## Rule selection
+## Accuracy changes, in order
 
-Development requests pair two confirmed orderings with versions that reverse the order or replace one condition with an absent event. For a request with an unconfirmed condition, the alternative rule returns a main-event frame only when it passed its own check. The comparison averages the ordered-request success rate and the negative-request rejection rate. The alternative is eligible only if it improves this balanced accuracy without adding false accepts for reversed or absent conditions. The labeled comparison is separate from the inputs consumed by search.
+Every change had to keep all correct supplied answers, reject Q14, Q16, Q18 and Q20 and all 17 false event-order requests, and not lower the development score. The supplied queries guided which problems I worked on.
 
-In the first six-request run, rejecting unconfirmed conditions scored 87.5% balanced accuracy. Returning independently verified main events scored 62.5% and accepted both absent-condition requests. The initial verifier also accepted the reversed D05. It matched the customer's main event at V4 26.5 s to an early sequence at 7.5 s that scored 0.9667 as a departure. The reviewed departure at 49.5 s had stronger embedding and checker evidence and scored 0.9841 with the checker.
+| Commit | Change | Supplied, of 24 | Event order, of 27 | Development, of 65 |
+| --- | --- | ---: | ---: | ---: |
+| `fd0da30` | More ways to word event order | 19 | 23 | 53 |
+| `69f4f3e` | "In front of" from object boxes | 20 | 23 | 53 |
+| `da6e288` | Three candidates from PE-Core-L | 22 | 24 | 55 |
+| `1c7df73` | Compare a likely frame with the condition | 23 | 24 | Not run |
+| `01466d8` | Join clothing and action across frames | 24 | 24 | 55 |
 
-## Reproduce the measurements
+- The message of `69f4f3e` says that request T08 is right. A late limit of eight frames had broken it. `da6e288` corrects this.
+- After the last full run I limited the clothing rule to two action frames. I then reran the supplied and clothing requests and the four development requests it can affect, not the whole set. Results were the same.
+
+### Choice of the second ranker
+
+Counts are requests whose right moment is among the first five, on 21 located development and 13 supplied requests.
+
+| Ranker | Development | Supplied | CPU indexing |
+| --- | ---: | ---: | --- |
+| SigLIP2, seven views | 15 | 11 | Base |
+| PE-Core-B | 19 | 10 | Not measured |
+| PE-Core-L, seven views | 19 | 13 | 17 to 31 minutes |
+| PE-Core-L, two end squares | 18 | 11 | Under 10 minutes |
+| Two end squares averaged with SigLIP2 | 19 | 13 | Under 10 minutes |
+
+The average looked best but lost Q06 and Q19 in the full run, so the two end squares only add candidates. I compared about 35 layouts and blends on few requests, so this choice may look better here than it is.
+
+### Rejected ideas
+
+| Idea | Result |
+| --- | --- |
+| Aim the close-up at the subject | Scores fell from 0.79–0.94 to 0.44–0.62 |
+| Ask about each detail separately | Accepted a wrong frame for Q12, V3 at 53.0 s, and still missed Q23 |
+| Show three frames in order for Q12 | Wrong frames got 0.91 to 0.99, the right ones under 0.5 |
+| Ask whether two frames show the same person, for Q12 | Another person got 0.87, the right one 0.80 |
+| Qwen3-VL-4B as checker | 8.89 GB alone and about 13.1 GB in total, over my 9 GB limit. Not scored |
+
+## My labeled requests
+
+| Set | Right | What fails |
+| --- | --- | --- |
+| [Event order](event-order/requests.json), E01 to E27 | 24 of 27 | E16 wrong moment, E21 and E26 missed |
+| [First six](event-order/first-six.json), D01 to D06 | 6 of 6 | |
+| ["In front of"](positions/requests.json), P01 to P08 | 7 of 8 | P03 missed |
+| [Posture](posture/requests.json), R01 to R10 | 7 of 10 | R02 false match, R05 and R09 missed |
+| [Clothing](clothing/requests.json), W01 to W10 | 6 of 10 | W01, W02 and W06 false matches, W10 missed |
+| Stage 3 development, C, S and T | 55 of 65 | T02 and S06 false matches, 8 missed |
+
+I and the agent wrote these from the same four videos and used them while building. W01 and W06 are accepted on moments that PE-Core-L added, so the extra candidates also add some risk.
+
+## Other videos
+
+`scripts/stage4_compatibility.py` builds these from the public clips and runs the normal commands on them.
+
+| Test | Result |
+| --- | --- |
+| Nine formats: MP4, MOV, AVI, MKV, WebM, M4V, MPEG, MPG, WMV | All indexed, 12 frames each |
+| Names with spaces, accents, quotes and `#`, and uppercase `.MP4` | Indexed |
+| One video cut off in the middle, one that is not a video | Skipped with a warning, the rest indexed |
+| Ten-minute clip | 1200 frames, last one at 599.5 s |
+| Portrait, 4K, uneven frame rate | Right size, 12 frames each, the matching request found the right clip |
+| Portrait stored sideways with a rotation mark | Was indexed sideways. Fixed, and now identical to what ffmpeg shows |
+
+The rotated clip ranked first for its request, but the checker gave it 0.90 in the second look against a pass mark of 0.94, so search returned `NOT_FOUND`. A simpler request for the same clip was found. The upright original scores about the same at that point (0.89 at V2 14.5 s), so this is the strict pass mark and not the rotation. I did not change it.
+
+## Not tested
+
+- Any video that does not come from the four public clips.
+- The locked requests, because I did not label them in time.
+- Linux, macOS and other GPUs.
+- The time of the clothing rule on a CPU.
+
+## Reproduce
 
 ```powershell
 python main.py index --videos videos --out artifacts/stage4/index --device cuda --metrics artifacts/stage4/benchmark/index.json
 python scripts/stage4_benchmark.py --part gpu --index artifacts/stage4/index --out artifacts/stage4/benchmark
-python scripts/stage4_benchmark.py --part cpu --index artifacts/stage4/index --out artifacts/stage4/benchmark
+python scripts/stage4_benchmark.py --part cpu --timeout 7200 --index artifacts/stage4/index --out artifacts/stage4/benchmark
 python scripts/stage4_report.py --raw submission/stage4/timings --screen submission/stage4/timings/screen --stage3 submission/stage4/timings/stage3-answers.json --out submission/stage4/measurements.md
-python main.py index --profile stage3 --videos videos --out artifacts/stage4/stage3-index --device cuda
-python main.py search --profile stage3 --index artifacts/stage4/stage3-index --queries submission/stage3/queries.json --device cuda --out artifacts/stage4/stage3-answers.json --top-matches artifacts/stage4/stage3-matches.json --metrics artifacts/stage4/stage3-metrics.json
-python scripts/stage4_evidence.py --recorded submission/stage3/with-checker --replay artifacts/stage4 --profile submission/stage4/timings/stage3-profile.json --oracles submission/stage4/timings/stage3-oracles.json --out submission/stage4
+python scripts/stage4_compatibility.py --videos videos --out artifacts/stage4/other-videos
 ```
 
-The measurement tables include index cost, cold and warm results, the CPU sample, development screening and all 24 public answers. Stage 3 scores and both Stage 4 switch settings appear alongside each other for the overlapping 20 requests. Q21–Q24 first appear in Stage 4. [Measurement tables](measurements.md) · [Raw timing and run data](timings/)
-
-Dataset attribution is recorded in the earlier submission. [Stage 3 attribution](../stage3/CREDIT.txt)
+Video credits: [Stage 3 credits](../stage3/CREDIT.txt)

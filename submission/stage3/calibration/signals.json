@@ -1,0 +1,447 @@
+{
+  "summary": {
+    "raw_score": {
+      "auc": 0.664,
+      "cutoff": 0.10850225389003754,
+      "absent_rejected": "4 of 14",
+      "genuine_lost": "0 of 10",
+      "added_ms_median": 0.0
+    },
+    "above_typical": {
+      "auc": 0.693,
+      "cutoff": 0.04995505511760712,
+      "absent_rejected": "6 of 14",
+      "genuine_lost": "1 of 10",
+      "added_ms_median": 0.09
+    },
+    "drop_a_word": {
+      "auc": 0.693,
+      "cutoff": -0.011994794011116028,
+      "absent_rejected": "5 of 14",
+      "genuine_lost": "1 of 10",
+      "added_ms_median": 12.34
+    }
+  },
+  "queries": {
+    "C01": {
+      "video_id": "V1",
+      "time_s": 8.5,
+      "signals": {
+        "raw_score": 0.15842366218566895,
+        "above_typical": 0.0769507959485054,
+        "drop_a_word": 0.0027414709329605103
+      },
+      "largest_rise_without": "Find the ATM in the waiting room.",
+      "ms": {
+        "raw_score": 5.04009984433651,
+        "above_typical": 0.11160015128552914,
+        "drop_a_word": 10.113799944519997
+      }
+    },
+    "C02": {
+      "video_id": "V2",
+      "time_s": 5.5,
+      "signals": {
+        "raw_score": 0.13825193047523499,
+        "above_typical": 0.13833998143672943,
+        "drop_a_word": -0.012404993176460266
+      },
+      "largest_rise_without": "Show an boom lift parked next to cars.",
+      "ms": {
+        "raw_score": 4.746700171381235,
+        "above_typical": 0.08689984679222107,
+        "drop_a_word": 13.70510016568005
+      }
+    },
+    "C03": {
+      "video_id": "V4",
+      "time_s": 39.5,
+      "signals": {
+        "raw_score": 0.15699805319309235,
+        "above_typical": 0.08154613524675369,
+        "drop_a_word": -0.011326894164085388
+      },
+      "largest_rise_without": "Find a man wearing track pants with white stripes standing at the snack table.",
+      "ms": {
+        "raw_score": 4.736200207844377,
+        "above_typical": 0.08529983460903168,
+        "drop_a_word": 21.00179996341467
+      }
+    },
+    "C04": {
+      "video_id": "V2",
+      "time_s": 20.0,
+      "signals": {
+        "raw_score": 0.1469333916902542,
+        "above_typical": 0.14064250886440277,
+        "drop_a_word": 0.0007260292768478394
+      },
+      "largest_rise_without": "Show a dark red SUV on the road in the lot.",
+      "ms": {
+        "raw_score": 5.40779996663332,
+        "above_typical": 0.06809993647038937,
+        "drop_a_word": 13.659500051289797
+      }
+    },
+    "C05": {
+      "video_id": "V4",
+      "time_s": 27.0,
+      "signals": {
+        "raw_score": 0.14077021181583405,
+        "above_typical": 0.02863439917564392,
+        "drop_a_word": -0.009416371583938599
+      },
+      "largest_rise_without": "Find a person in a brimmed at the table covered with a black cloth in the gym.",
+      "ms": {
+        "raw_score": 4.785400116816163,
+        "above_typical": 0.09840005077421665,
+        "drop_a_word": 17.49460003338754
+      }
+    },
+    "C06": {
+      "video_id": "V4",
+      "time_s": 48.5,
+      "signals": {
+        "raw_score": 0.10906152427196503,
+        "above_typical": 0.0434308797121048,
+        "drop_a_word": -0.011971831321716309
+      },
+      "largest_rise_without": "Show the large gray can in the hallway.",
+      "ms": {
+        "raw_score": 4.669700050726533,
+        "above_typical": 0.042899977415800095,
+        "drop_a_word": 11.617499869316816
+      }
+    },
+    "C07": {
+      "video_id": "V1",
+      "time_s": 4.0,
+      "signals": {
+        "raw_score": 0.12603947520256042,
+        "above_typical": 0.05856861174106598,
+        "drop_a_word": -0.004162043333053589
+      },
+      "largest_rise_without": "Find a magazine rack beside the window in the waiting room.",
+      "ms": {
+        "raw_score": 4.650300135836005,
+        "above_typical": 0.08929986506700516,
+        "drop_a_word": 13.978700153529644
+      }
+    },
+    "C08": {
+      "video_id": "V1",
+      "time_s": 7.0,
+      "signals": {
+        "raw_score": 0.10766933858394623,
+        "above_typical": 0.029911987483501434,
+        "drop_a_word": -0.014433220028877258
+      },
+      "largest_rise_without": "Show a person down the hallway in camouflage pants.",
+      "ms": {
+        "raw_score": 4.961600061506033,
+        "above_typical": 0.09119999594986439,
+        "drop_a_word": 15.158799942582846
+      }
+    },
+    "C09": {
+      "video_id": "V1",
+      "time_s": 51.0,
+      "signals": {
+        "raw_score": 0.13108229637145996,
+        "above_typical": 0.051733434200286865,
+        "drop_a_word": -0.006418853998184204
+      },
+      "largest_rise_without": "Find the picture of balance scales on the waiting room.",
+      "ms": {
+        "raw_score": 4.7120999079197645,
+        "above_typical": 0.09050010703504086,
+        "drop_a_word": 13.713299995288253
+      }
+    },
+    "C10": {
+      "video_id": "V1",
+      "time_s": 5.0,
+      "signals": {
+        "raw_score": 0.1587439328432083,
+        "above_typical": 0.11011100560426712,
+        "drop_a_word": -0.0017069429159164429
+      },
+      "largest_rise_without": "Show a magazine on an empty black bench.",
+      "ms": {
+        "raw_score": 4.898200044408441,
+        "above_typical": 0.09110011160373688,
+        "drop_a_word": 12.257599970325828
+      }
+    },
+    "C11": {
+      "video_id": "V2",
+      "time_s": 22.0,
+      "signals": {
+        "raw_score": 0.14091551303863525,
+        "above_typical": 0.08669279515743256,
+        "drop_a_word": 0.0009869933128356934
+      },
+      "largest_rise_without": "Find a white SUV parked beside an lift.",
+      "ms": {
+        "raw_score": 4.7519998624920845,
+        "above_typical": 0.09980006143450737,
+        "drop_a_word": 11.740499874576926
+      }
+    },
+    "C12": {
+      "video_id": "V4",
+      "time_s": 50.0,
+      "signals": {
+        "raw_score": 0.16820697486400604,
+        "above_typical": 0.10378115624189377,
+        "drop_a_word": -0.0037928521633148193
+      },
+      "largest_rise_without": "Show a long row of lockers along a wall.",
+      "ms": {
+        "raw_score": 4.755800124257803,
+        "above_typical": 0.09329989552497864,
+        "drop_a_word": 11.979599948972464
+      }
+    },
+    "C13": {
+      "video_id": "V3",
+      "time_s": 9.5,
+      "signals": {
+        "raw_score": 0.19387538731098175,
+        "above_typical": 0.08391231298446655,
+        "drop_a_word": 0.0016656666994094849
+      },
+      "largest_rise_without": "Find the bleacher benches beside the gym floor.",
+      "ms": {
+        "raw_score": 4.664199892431498,
+        "above_typical": 0.08070003241300583,
+        "drop_a_word": 11.997400084510446
+      }
+    },
+    "C14": {
+      "video_id": "V3",
+      "time_s": 37.0,
+      "signals": {
+        "raw_score": 0.17211782932281494,
+        "above_typical": 0.0683390200138092,
+        "drop_a_word": 0.0011069327592849731
+      },
+      "largest_rise_without": "Show a person talking on a while standing on the gym floor.",
+      "ms": {
+        "raw_score": 4.709800006821752,
+        "above_typical": 0.08590007200837135,
+        "drop_a_word": 14.409000054001808
+      }
+    },
+    "C15": {
+      "video_id": "V1",
+      "time_s": 25.5,
+      "signals": {
+        "raw_score": 0.14632011950016022,
+        "above_typical": 0.04817667603492737,
+        "drop_a_word": -0.013176068663597107
+      },
+      "largest_rise_without": "Find a brown lying on the floor of the waiting room.",
+      "ms": {
+        "raw_score": 4.977100063115358,
+        "above_typical": 0.10019983164966106,
+        "drop_a_word": 14.149100054055452
+      }
+    },
+    "C16": {
+      "video_id": "V2",
+      "time_s": 52.0,
+      "signals": {
+        "raw_score": 0.15051282942295074,
+        "above_typical": 0.06521427631378174,
+        "drop_a_word": -0.006286069750785828
+      },
+      "largest_rise_without": "Show a person using an in the parking lot.",
+      "ms": {
+        "raw_score": 4.727199906483293,
+        "above_typical": 0.05519995465874672,
+        "drop_a_word": 12.132500065490603
+      }
+    },
+    "C17": {
+      "video_id": "V2",
+      "time_s": 20.0,
+      "signals": {
+        "raw_score": 0.06087134778499603,
+        "above_typical": 0.018695876002311707,
+        "drop_a_word": -0.0011264383792877197
+      },
+      "largest_rise_without": "Find an.",
+      "ms": {
+        "raw_score": 5.118499975651503,
+        "above_typical": 0.09430013597011566,
+        "drop_a_word": 4.779800074175
+      }
+    },
+    "C18": {
+      "video_id": "V3",
+      "time_s": 51.5,
+      "signals": {
+        "raw_score": 0.13740162551403046,
+        "above_typical": 0.08194561302661896,
+        "drop_a_word": -0.012781724333763123
+      },
+      "largest_rise_without": "Show players shooting a in the gym.",
+      "ms": {
+        "raw_score": 5.363699980080128,
+        "above_typical": 0.13640010729432106,
+        "drop_a_word": 10.17730007879436
+      }
+    },
+    "C19": {
+      "video_id": "V2",
+      "time_s": 47.0,
+      "signals": {
+        "raw_score": 0.10794298350811005,
+        "above_typical": 0.04134531319141388,
+        "drop_a_word": -0.0017409399151802063
+      },
+      "largest_rise_without": "Find a police car with flashing.",
+      "ms": {
+        "raw_score": 4.781200084835291,
+        "above_typical": 0.0871000811457634,
+        "drop_a_word": 10.02709986642003
+      }
+    },
+    "C20": {
+      "video_id": "V1",
+      "time_s": 50.0,
+      "signals": {
+        "raw_score": 0.0780664011836052,
+        "above_typical": 0.020416084676980972,
+        "drop_a_word": -0.01050008088350296
+      },
+      "largest_rise_without": "Show a child playing on a.",
+      "ms": {
+        "raw_score": 4.665900021791458,
+        "above_typical": 0.05579995922744274,
+        "drop_a_word": 9.241800056770444
+      }
+    },
+    "C21": {
+      "video_id": "V1",
+      "time_s": 3.0,
+      "signals": {
+        "raw_score": 0.1375943124294281,
+        "above_typical": 0.059689126908779144,
+        "drop_a_word": -0.012017756700515747
+      },
+      "largest_rise_without": "Find a pink backpack resting on a black bench.",
+      "ms": {
+        "raw_score": 4.62819985114038,
+        "above_typical": 0.0879000872373581,
+        "drop_a_word": 13.839900027960539
+      }
+    },
+    "C22": {
+      "video_id": "V2",
+      "time_s": 13.0,
+      "signals": {
+        "raw_score": 0.13132360577583313,
+        "above_typical": 0.1385989636182785,
+        "drop_a_word": -0.008748888969421387
+      },
+      "largest_rise_without": "Show a blue hydrant on grass at the edge of a parking lot.",
+      "ms": {
+        "raw_score": 4.789000144228339,
+        "above_typical": 0.09280000813305378,
+        "drop_a_word": 15.710099833086133
+      }
+    },
+    "C23": {
+      "video_id": "V4",
+      "time_s": 13.5,
+      "signals": {
+        "raw_score": 0.159213125705719,
+        "above_typical": 0.04716014862060547,
+        "drop_a_word": -0.006570741534233093
+      },
+      "largest_rise_without": "Find pizza on a folding table near lockers.",
+      "ms": {
+        "raw_score": 4.754000110551715,
+        "above_typical": 0.0887999776750803,
+        "drop_a_word": 11.62780006416142
+      }
+    },
+    "C24": {
+      "video_id": "V2",
+      "time_s": 38.0,
+      "signals": {
+        "raw_score": 0.14126943051815033,
+        "above_typical": 0.14051273465156555,
+        "drop_a_word": -0.008898511528968811
+      },
+      "largest_rise_without": "Show a tractor parked next to cars.",
+      "ms": {
+        "raw_score": 4.817799897864461,
+        "above_typical": 0.08639995940029621,
+        "drop_a_word": 12.421200051903725
+      }
+    },
+    "C25": {
+      "video_id": "V4",
+      "time_s": 8.5,
+      "signals": {
+        "raw_score": 0.14767396450042725,
+        "above_typical": 0.042315565049648285,
+        "drop_a_word": 0.0033196955919265747
+      },
+      "largest_rise_without": "Find a person in a wheelchair in the hallway with.",
+      "ms": {
+        "raw_score": 4.778000060468912,
+        "above_typical": 0.06229989230632782,
+        "drop_a_word": 10.228800121694803
+      }
+    },
+    "C26": {
+      "video_id": "V3",
+      "time_s": 7.5,
+      "signals": {
+        "raw_score": 0.1606099009513855,
+        "above_typical": 0.09021301567554474,
+        "drop_a_word": -0.010649338364601135
+      },
+      "largest_rise_without": "Show a person in an top standing next to the rows of chairs in the gym.",
+      "ms": {
+        "raw_score": 4.726200131699443,
+        "above_typical": 0.09309989400207996,
+        "drop_a_word": 17.391399946063757
+      }
+    },
+    "C27": {
+      "video_id": "V1",
+      "time_s": 27.5,
+      "signals": {
+        "raw_score": 0.13959559798240662,
+        "above_typical": 0.06840971112251282,
+        "drop_a_word": -0.01316659152507782
+      },
+      "largest_rise_without": "Find a person in a green seated on a pink bench.",
+      "ms": {
+        "raw_score": 4.595699952915311,
+        "above_typical": 0.05540018901228905,
+        "drop_a_word": 13.742899987846613
+      }
+    },
+    "C28": {
+      "video_id": "V2",
+      "time_s": 32.5,
+      "signals": {
+        "raw_score": 0.08275242894887924,
+        "above_typical": 0.06003424525260925,
+        "drop_a_word": -0.025867216289043427
+      },
+      "largest_rise_without": "Show a black parked in the parking lot.",
+      "ms": {
+        "raw_score": 5.2807999309152365,
+        "above_typical": 0.07519987411797047,
+        "drop_a_word": 11.760000139474869
+      }
+    }
+  }
+}

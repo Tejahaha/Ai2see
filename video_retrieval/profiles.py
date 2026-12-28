@@ -14,10 +14,11 @@ class SearchProfile:
     condition_probes: int = 4
     condition_threshold: float = 0.88
     motion_threshold: float = 0.86
+    absence_threshold: float = 0.5  # Not visible: the checker answers no. Presence keeps its higher bar.
     improvement: str = "off"
 
 
 STAGE3 = SearchProfile("stage3", temporal=False)
 STAGE4_IMPROVEMENT = "reuse"
-STAGE4 = SearchProfile("stage4", temporal=True)
+STAGE4 = SearchProfile("stage4", temporal=True, improvement=STAGE4_IMPROVEMENT)
 PROFILES = {profile.name: profile for profile in (STAGE3, STAGE4)}

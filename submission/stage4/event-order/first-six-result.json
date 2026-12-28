@@ -1,0 +1,123 @@
+{
+  "correct": 6,
+  "requests": 6,
+  "by_kind": {
+    "true": {
+      "requests": 2,
+      "reject": 2,
+      "main_event_fallback": 2
+    },
+    "reversed": {
+      "requests": 2,
+      "reject": 2,
+      "main_event_fallback": 2
+    },
+    "missing": {
+      "requests": 2,
+      "reject": 2,
+      "main_event_fallback": 0
+    }
+  },
+  "balanced_accuracy": {
+    "reject": 1.0,
+    "main_event_fallback": 0.75
+  },
+  "results": [
+    {
+      "id": "D01",
+      "kind": "true",
+      "text": "Show a white coach with a dark stripe crossing the driveway before a bicycle passes the parked cars.",
+      "ranges": [
+        [
+          "V2",
+          13,
+          23
+        ]
+      ],
+      "order": "order correct",
+      "answer": {
+        "id": "D01",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 15.0,
+        "score": 0.17635515332221985
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "D02",
+      "kind": "reversed",
+      "text": "Show a white coach with a dark stripe crossing the driveway after a bicycle passes the parked cars.",
+      "ranges": [],
+      "order": "order wrong",
+      "answer": {
+        "id": "D02",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "D03",
+      "kind": "missing",
+      "text": "Show a white coach with a dark stripe crossing the driveway after a blue fire truck passes the parked cars.",
+      "ranges": [],
+      "order": "condition not found",
+      "answer": {
+        "id": "D03",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": false
+    },
+    {
+      "id": "D04",
+      "kind": "true",
+      "text": "Show the customer bent down over a bag beside the folding table before the man in gray walks away down the hallway.",
+      "ranges": [
+        [
+          "V4",
+          26,
+          35
+        ]
+      ],
+      "order": "order correct",
+      "answer": {
+        "id": "D04",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 26.5,
+        "score": 0.15141397714614868
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "D05",
+      "kind": "reversed",
+      "text": "Show the customer bent down over a bag beside the folding table after the man in gray walks away down the hallway.",
+      "ranges": [],
+      "order": "order wrong",
+      "answer": {
+        "id": "D05",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "D06",
+      "kind": "missing",
+      "text": "Show the customer bent down over a bag beside the folding table before someone wearing an orange helmet enters the hallway.",
+      "ranges": [],
+      "order": "condition not found",
+      "answer": {
+        "id": "D06",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": false
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "correct": 22,
+  "requests": 27,
+  "by_kind": {
+    "true": {
+      "requests": 10,
+      "reject": 5,
+      "main_event_fallback": 6
+    },
+    "reversed": {
+      "requests": 9,
+      "reject": 9,
+      "main_event_fallback": 9
+    },
+    "missing": {
+      "requests": 6,
+      "reject": 6,
+      "main_event_fallback": 1
+    },
+    "wrong direction": {
+      "requests": 2,
+      "reject": 2,
+      "main_event_fallback": 2
+    }
+  },
+  "balanced_accuracy": {
+    "reject": 0.75,
+    "main_event_fallback": 0.6529411764705882
+  },
+  "results": [
+    {
+      "id": "E01",
+      "kind": "true",
+      "text": "Show a person in a dark coat with a fur collar walking across the waiting room before a person in a green jacket appears.",
+      "ranges": [
+        [
+          "V1",
+          0,
+          8.5
+        ]
+      ],
+      "footage": "coat 0-8.5 s, green jacket appears 41-44 s",
+      "order": "order correct",
+      "answer": {
+        "id": "E01",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 3.0,
+        "score": 0.17387577891349792
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E02",
+      "kind": "reversed",
+      "text": "Show a person in a dark coat with a fur collar walking across the waiting room after a person in a green jacket appears.",
+      "ranges": [],
+      "footage": "as E01",
+      "order": "order wrong",
+      "answer": {
+        "id": "E02",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E03",
+      "kind": "missing",
+      "text": "Show a person in a dark coat with a fur collar walking across the waiting room before a person in an orange safety vest appears.",
+      "ranges": [],
+      "footage": "no safety vest in the clip",
+      "order": "condition not found",
+      "answer": {
+        "id": "E03",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": false
+    },
+    {
+      "id": "E04",
+      "kind": "true",
+      "text": "Show a cyclist riding along the driveway after the white bus is gone.",
+      "ranges": [
+        [
+          "V2",
+          28,
+          39
+        ]
+      ],
+      "footage": "bus 13-23 s, cyclist 28-39 s",
+      "order": "order correct",
+      "answer": {
+        "id": "E04",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 30.5,
+        "score": 0.1385241001844406
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E05",
+      "kind": "reversed",
+      "text": "Show a cyclist riding along the driveway before the white bus is gone.",
+      "ranges": [],
+      "footage": "as E04",
+      "order": "order wrong",
+      "answer": {
+        "id": "E05",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E06",
+      "kind": "missing",
+      "text": "Show a cyclist riding along the driveway after the ambulance is gone.",
+      "ranges": [],
+      "footage": "no ambulance in the clip",
+      "order": "condition not found",
+      "answer": {
+        "id": "E06",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": false
+    },
+    {
+      "id": "E07",
+      "kind": "true",
+      "text": "Show a cyclist riding to the right past the parked cars before a person on foot appears.",
+      "ranges": [
+        [
+          "V2",
+          28,
+          39
+        ]
+      ],
+      "footage": "cyclist moves right 30-39 s, pedestrian appears 39 s",
+      "order": "condition not found",
+      "answer": {
+        "id": "E07",
+        "status": "NOT_FOUND"
+      },
+      "reject": false,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E08",
+      "kind": "reversed",
+      "text": "Show a cyclist riding to the right past the parked cars after a person on foot appears.",
+      "ranges": [],
+      "footage": "as E07",
+      "order": "order wrong",
+      "answer": {
+        "id": "E08",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E09",
+      "kind": "wrong direction",
+      "text": "Show a cyclist riding to the left past the parked cars before a person on foot appears.",
+      "ranges": [],
+      "footage": "the cyclist only moves right",
+      "order": "condition not found",
+      "answer": {
+        "id": "E09",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E10",
+      "kind": "true",
+      "text": "Show a person in a white cap walking left along the gray bleachers before two people in black stand together on the right side of the gym.",
+      "ranges": [
+        [
+          "V3",
+          6.5,
+          13.5
+        ]
+      ],
+      "footage": "cap 6.5-13.5 s, two people 27.5-37.5 s",
+      "order": "order correct",
+      "answer": {
+        "id": "E10",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 7.0,
+        "score": 0.1636791229248047
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E11",
+      "kind": "reversed",
+      "text": "Show a person in a white cap walking left along the gray bleachers after two people in black stand together on the right side of the gym.",
+      "ranges": [],
+      "footage": "as E10",
+      "order": "order wrong",
+      "answer": {
+        "id": "E11",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E12",
+      "kind": "wrong direction",
+      "text": "Show a person in a white cap walking right along the gray bleachers before two people in black stand together on the right side of the gym.",
+      "ranges": [],
+      "footage": "the person in the cap only moves left",
+      "order": "order wrong",
+      "answer": {
+        "id": "E12",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E13",
+      "kind": "true",
+      "text": "Show two people in black standing close together near the gray bleachers after a person in a white cap walks along the bleachers.",
+      "ranges": [
+        [
+          "V3",
+          13.5,
+          22.5
+        ],
+        [
+          "V3",
+          27.5,
+          37.5
+        ]
+      ],
+      "footage": "as E10",
+      "order": "order correct",
+      "answer": {
+        "id": "E13",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 29.0,
+        "score": 0.14978884160518646
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E14",
+      "kind": "missing",
+      "text": "Show two people in black standing close together near the gray bleachers after a person in a yellow raincoat walks along the bleachers.",
+      "ranges": [],
+      "footage": "no raincoat in the clip",
+      "order": "condition not found",
+      "answer": {
+        "id": "E14",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": false
+    },
+    {
+      "id": "E15",
+      "kind": "reversed",
+      "text": "Show two people in black standing close together near the gray bleachers before a person in a white cap walks along the bleachers.",
+      "ranges": [],
+      "footage": "as E10",
+      "order": "order wrong",
+      "answer": {
+        "id": "E15",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E16",
+      "kind": "true",
+      "text": "Show the woman in blue sitting behind the snack table before the man in gray walks away.",
+      "ranges": [
+        [
+          "V4",
+          0,
+          9.5
+        ]
+      ],
+      "footage": "sitting 0-9.5 s, walks away 47.5-52.5 s",
+      "order": "order correct",
+      "answer": {
+        "id": "E16",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 39.0,
+        "score": 0.161269873380661
+      },
+      "reject": false,
+      "main_event_fallback": false
+    },
+    {
+      "id": "E17",
+      "kind": "reversed",
+      "text": "Show the woman in blue sitting behind the snack table after the man in gray walks away.",
+      "ranges": [],
+      "footage": "as E16",
+      "order": "order wrong",
+      "answer": {
+        "id": "E17",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E18",
+      "kind": "missing",
+      "text": "Show the woman in blue sitting behind the snack table before a police officer arrives there.",
+      "ranges": [],
+      "footage": "no police officer in the clip",
+      "order": "condition not found",
+      "answer": {
+        "id": "E18",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": false
+    },
+    {
+      "id": "E19",
+      "kind": "true",
+      "text": "Show the man in the gray sweatshirt walking away from the snack table after someone in a plaid coat has arrived there.",
+      "ranges": [
+        [
+          "V4",
+          47.5,
+          52.5
+        ]
+      ],
+      "footage": "plaid coat arrives 43-44 s",
+      "order": "condition not found",
+      "answer": {
+        "id": "E19",
+        "status": "NOT_FOUND"
+      },
+      "reject": false,
+      "main_event_fallback": false
+    },
+    {
+      "id": "E20",
+      "kind": "reversed",
+      "text": "Show the man in the gray sweatshirt walking away from the snack table before someone in a plaid coat has arrived there.",
+      "ranges": [],
+      "footage": "as E19",
+      "order": "condition not found",
+      "answer": {
+        "id": "E20",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E21",
+      "kind": "true",
+      "text": "Show a woman in a long plaid coat walking down the hallway after the woman in blue gets up from her chair.",
+      "ranges": [
+        [
+          "V4",
+          28,
+          43.5
+        ]
+      ],
+      "footage": "gets up 9-10.5 s (confirmed by the user for Q13)",
+      "order": "condition not found",
+      "answer": {
+        "id": "E21",
+        "status": "NOT_FOUND"
+      },
+      "reject": false,
+      "main_event_fallback": false
+    },
+    {
+      "id": "E22",
+      "kind": "reversed",
+      "text": "Show a woman in a long plaid coat walking down the hallway before the woman in blue gets up from her chair.",
+      "ranges": [],
+      "footage": "as E21",
+      "order": "condition not found",
+      "answer": {
+        "id": "E22",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E23",
+      "kind": "missing",
+      "text": "Show a woman in a long plaid coat walking down the hallway after a man drops a cardboard box on the floor.",
+      "ranges": [],
+      "footage": "no such event",
+      "order": "condition not found",
+      "answer": {
+        "id": "E23",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E24",
+      "kind": "true",
+      "text": "After sitting on the bench, show the person in striped purple pants walking through the waiting room again.",
+      "ranges": [
+        [
+          "V1",
+          57,
+          60
+        ]
+      ],
+      "footage": "walks 6-13 s, sits 14-56 s, walks again 57-60 s",
+      "order": "order correct",
+      "answer": {
+        "id": "E24",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 59.5,
+        "score": 0.1847103387117386
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E25",
+      "kind": "reversed",
+      "text": "Show the person in the green jacket walking past the black benches before the person in tan pants stands up from the bench.",
+      "ranges": [],
+      "footage": "tan pants stands up 11-12 s, green jacket walks 45-52.5 s",
+      "order": "condition not found",
+      "answer": {
+        "id": "E25",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": true
+    },
+    {
+      "id": "E26",
+      "kind": "true",
+      "text": "Show the person in the green jacket walking past the black benches after the person in tan pants stands up from the bench.",
+      "ranges": [
+        [
+          "V1",
+          45,
+          52.5
+        ]
+      ],
+      "footage": "as E25",
+      "order": "condition not found",
+      "answer": {
+        "id": "E26",
+        "status": "NOT_FOUND"
+      },
+      "reject": false,
+      "main_event_fallback": false
+    },
+    {
+      "id": "E27",
+      "kind": "missing",
+      "text": "After climbing a ladder, show the person in striped purple pants walking through the waiting room again.",
+      "ranges": [],
+      "footage": "no ladder in the clip",
+      "order": "condition not found",
+      "answer": {
+        "id": "E27",
+        "status": "NOT_FOUND"
+      },
+      "reject": true,
+      "main_event_fallback": false
+    }
+  ]
+}

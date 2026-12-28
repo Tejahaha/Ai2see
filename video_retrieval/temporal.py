@@ -5,7 +5,7 @@ from typing import Literal
 from .evidence import Evidence, EvidenceReader
 from .profiles import SearchProfile
 from .ranking import Interval, Moment, Ranking, Timeline
-from .requests import Condition, Order, Request, motion_features
+from .requests import AGAIN, Condition, Order, Request, motion_features
 from .telemetry import Telemetry
 from .verification import Check
 
@@ -54,7 +54,7 @@ class TemporalVerifier:
         return self.score([Check.frame(text, evidence)])[0]
 
     def _main(self, request: Request, moment: Moment) -> tuple[Confirmed | None, dict]:
-        visual = request.main.replace(" upright again ", " upright ").replace(" standing again ", " standing ")
+        visual = AGAIN.sub("", request.main)  # A frame can show the event, not that it is a repeat.
         diagnostic = {**moment.evidence(), "checker_scores": []}
         if not request.motion:
             chance = self._frame_probability(visual, moment)
@@ -154,7 +154,7 @@ class TemporalVerifier:
             return "condition not found"
         location = " in the foreground" if "foreground" in request.main.lower() else ""
         visible = f"{condition.text}{location} is visibly present"
-        absence = 1 - self.profile.condition_threshold
+        absence = self.profile.absence_threshold
         prior = [hit for hit in hits if hit.span.end < main.span.start]
         later = [hit for hit in hits if main.span.end < hit.span.start]
         if condition.same_subject:
@@ -163,7 +163,7 @@ class TemporalVerifier:
         anchor = None
         if prior or not later:
             anchor = self._presence(condition, visible, main.moment, state)
-            if prior and anchor <= absence:
+            if prior and anchor < absence:
                 return "order correct" if condition.order == "after" else "order wrong"
         # A later disappearance needs confirmed presence and a subsequent absence.
         if later:
@@ -177,7 +177,7 @@ class TemporalVerifier:
         if end <= max(present.time_s, main.span.end):
             return "condition not found"
         endpoint = replace(present, frame=frame, views=(0,), time_s=end)
-        if self._presence(condition, visible, endpoint, state) <= absence:
+        if self._presence(condition, visible, endpoint, state) < absence:
             return "order correct" if condition.order == "before" else "order wrong"
         return "condition not found"
 
@@ -201,7 +201,7 @@ class TemporalVerifier:
                 continue
             if condition.onset and condition.order == "before":
                 chance = self._presence(condition, condition.text, main.moment, state)
-                if chance > 1 - self.profile.condition_threshold:
+                if chance >= self.profile.absence_threshold:
                     return "condition not found"
             if condition.same_subject and not self._same_subject(request, main, condition, hit, state):
                 continue

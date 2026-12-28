@@ -41,7 +41,10 @@ class Request:
     direction: Direction | None = None
 
 
-ORDER = re.compile(r"\b(?:(?:right|just|immediately|shortly)\s+)?(before|after)\s+(?=\w)", re.I)
+ORDER = re.compile(
+    r"\b(?:(?:(?<!the )(?<!to )(?<!toward )(?<!towards )right|just|immediately|shortly|soon)\s+)?(?:(before|prior to)|(after(?!\s+(?:another|the other)\b)|as soon as|"
+    r"once(?=\s+(?:the|a|an|some\w*|both|all|his|her|their|they|he|she|it)\b)))\s+(?=\w)", re.I,
+)
 COMMAND = r"(?:find|show|locate|identify|look for)"
 LEAD = re.compile(rf"^{COMMAND}\s+", re.I)
 LOCOMOTION = (
@@ -53,7 +56,11 @@ ACTION = (
     r"get(?:s|ting)? up|stand(?:s|ing)? up|reach(?:es|ing)?|bend(?:s|ing)?|turn(?:s|ing)?"
 )
 MOTION = re.compile(rf"\b(?:{ACTION})\b", re.I)
-VECTOR = re.compile(rf"\b(?:{LOCOMOTION})\s+(?:to the |towards? the )?(left|right|up|down)\b", re.I)
+# "Walking to the left" is a direction. "Walking to the left of the truck" is a place.
+VECTOR = re.compile(
+    rf"\b(?:{LOCOMOTION})\s+(?:from\s+(?:the\s+)?(?:left|right)\s+)?(?:to (?:the )?|towards? the )?"
+    r"(left|right|up|down)(?:wards?)?\b(?!\s+(?:side\s+)?of\b)", re.I,
+)
 PASSAGE = re.compile(r"\s+(?:the |a |an )?(?:hall(?:way)?|corridor|road|street|path|aisle|driveway|lane)\b", re.I)
 SUBJECT_VERB = re.compile(
     rf"\s+(?:{ACTION}|standing|upright|seated|sitting|appears?|arriv(?:es|ed)|"
@@ -63,7 +70,18 @@ OMITTED = re.compile(r"^(?:bending|crouching|leaning|kneeling|sitting|standing|w
                      r"entering|turning|picking|putting|lifting|carrying|having|getting|crossing|arriving|"
                      r"riding|driving|moving|heading|rolling|jogging|cycling|passing)\b", re.I)
 PRONOUN = re.compile(r"^(?:they|he|she|it)\s+", re.I)
-GONE = re.compile(r"\s+(?:is|are|was|were)\s+(?:gone|no longer visible|out of (?:the )?(?:view|frame))$", re.I)
+GERUND = re.compile(r"^(?!(?:some|any|every|no)thing\b)\w{2,}ing\b", re.I)
+GONE = re.compile(
+    r"\s+(?:(?:is|are|was|were)\s+(?:gone|no longer (?:visible|there|in (?:view|sight|the frame))|"
+    r"out of (?:the )?(?:view|sight|frame))|(?:has|have|had)\s+(?:gone(?: away)?|left|disappeared|departed|"
+    r"driven (?:away|off))|disappear(?:s|ed)?|departs?|leaves?)$", re.I,
+)
+ARRIVES = re.compile(r"\b(?:(?:has|have|had)\s+)?arriv(?:es?|ed)\s+(at|by|in|on|near)\s+", re.I)
+APPEARS = re.compile(
+    r"\s+(?:(?:has|have|had)\s+)?(?:first\s+)?(?:appear(?:s|ed)?|arriv(?:es?|ed)|comes? into (?:view|frame|the frame))"
+    r"(?=$|\s+(?:at|by|in|on|near|behind|beside|next to)\b)", re.I,
+)
+AGAIN = re.compile(r"\s+again\b", re.I)
 DEICTIC = re.compile(
     r"\b(?:(to|at|from|by|near|towards?)\s+)?there\b(?!['’]s|\s+(?:is|are|was|were|will|would|has|have)\b)",
     re.I,
@@ -88,14 +106,27 @@ def coordinated_clauses(text: str) -> list[str]:
     return [text]
 
 
+def is_place_or_chase(body: str, condition: str) -> bool:
+    """"Standing before the table" and "running after a dog" name a position or a chase, not an order of events."""
+    return bool(re.search(rf"\b(?:{ACTION}|stand(?:s|ing)?|sit(?:s|ting)?|kneel(?:s|ing)?|chas(?:es?|ing))$", body, re.I)
+                and re.match(r"^(?:the|an?|his|her|their)\s+(?:[\w-]+\s+)?[\w-]+$", condition, re.I)
+                and not (PREDICATE.search(condition) or MOTION.search(condition) or GONE.search(condition)))
+
+
+def order_of(marker: re.Match) -> Order:
+    return "before" if marker[1] else "after"
+
+
 def condition_parts(text: str, order: Order, main: str) -> list[Condition]:
     text = text.strip(" ,.!?")
     place = re.search(r"\b(?:towards?|at|near|beside|by)\s+((?:the|a|an)\s+[^,.]+)$", main, re.I)
-    if place:
-        text = DEICTIC.sub(lambda match: f"{match[1] or 'at'} {place[1]}", text)
-    omitted = bool(OMITTED.match(text) or PRONOUN.match(text))
+    there = place or re.search(r".*\b(?:behind|from|to|past|along|across|through|in|on|inside|into)\s+((?:the|a|an)\s+[^,.]+)$", main, re.I)
+    if there:
+        text = DEICTIC.sub(lambda match: f"{match[1] or 'at'} {there[1]}", text)
+    omitted = bool(OMITTED.match(text) or PRONOUN.match(text) or GERUND.match(text) and not PREDICATE.search(text))
     if omitted:
-        subject = SUBJECT_VERB.split(LEAD.sub("", main), maxsplit=1)[0]
+        subject = SUBJECT_VERB.split(AGAIN.sub("", LEAD.sub("", main)), maxsplit=1)[0]
+        subject = re.split(r"\s+(?:on|at|near|behind|beside|by|next to|in front of)\s", subject, maxsplit=1)[0]
         action = PRONOUN.sub("", text)
         text = f"{subject} {action}"
         if place and not GONE.search(text) and not re.search(r"\b(?:at|near|beside|towards?|from|into|onto|through)\b", action, re.I):
@@ -108,8 +139,8 @@ def condition_parts(text: str, order: Order, main: str) -> list[Condition]:
     # Split coordinated clauses only when both express separate events.
     conditions = []
     for index, clause in enumerate(coordinated_clauses(text)):
-        visible = re.sub(r"\s+(?:first\s+)?appears?$", "", clause, flags=re.I)
-        visible = re.sub(r"\b(?:has |had )?arriv(?:es|ed)\s+(?:at|by)\b", "is at", visible, flags=re.I)
+        visible = ARRIVES.sub(lambda match: f"is {match[1]} ", clause)
+        visible = APPEARS.sub("", visible)
         conditions.append(Condition(visible, order, same_subject=omitted and index == 0, onset=visible != clause))
     return conditions
 
@@ -139,16 +170,18 @@ def parse_request(text: str) -> Request:
         rest = list(ORDER.finditer(main))
         end = rest[0].start() if rest else len(main)
         body = main[:end].strip(" ,.!?")
-        conditions = condition_parts(initial, cast(Order, first[1].lower()), body)
+        conditions = condition_parts(initial, order_of(first), body)
         for i, marker in enumerate(rest):
             until = rest[i + 1].start() if i + 1 < len(rest) else len(main)
-            conditions.extend(condition_parts(main[marker.end():until], cast(Order, marker[1].lower()), body))
+            conditions.extend(condition_parts(main[marker.end():until], order_of(marker), body))
     else:
         body = stripped[:first.start()].strip(" ,.!?")
+        if len(markers) == 1 and is_place_or_chase(body, stripped[first.end():].strip(" ,.!?")):
+            return Request(text)
         conditions = []
         for i, marker in enumerate(markers):
             until = markers[i + 1].start() if i + 1 < len(markers) else len(stripped)
-            conditions.extend(condition_parts(stripped[marker.end():until], cast(Order, marker[1].lower()), body))
+            conditions.extend(condition_parts(stripped[marker.end():until], order_of(marker), body))
     if not body or not conditions or not LEAD.sub("", body):
         return Request(text)
     motion, direction = motion_features(body)

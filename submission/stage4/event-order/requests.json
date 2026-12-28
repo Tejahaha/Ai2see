@@ -87,11 +87,11 @@
     "ranges": [
       [
         "V3",
-        7.5,
+        6.5,
         13.5
       ]
     ],
-    "footage": "cap 7.5-13.5 s, two people 27.5-37.5 s"
+    "footage": "cap 6.5-13.5 s, two people 27.5-37.5 s"
   },
   {
     "id": "E11",

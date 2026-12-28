@@ -61,6 +61,55 @@ class RequestTest(TestCase):
         request = parse_request("Show the courier at the desk after there is a flash.")
         self.assertEqual(request.conditions[0].text, "there is a flash")
 
+    def test_place_references_and_arrivals_after_any_preposition(self):
+        for text, condition in (
+            ("Show the clerk sitting behind the counter before a guard arrives there.", "a guard is at the counter"),
+            ("Show the clerk walking away from the counter after a guard has arrived there.", "a guard is at the counter"),
+            ("Show the clerk at the counter after a guard appears at the door.", "a guard at the door"),
+            ("Show the clerk at the counter after a guard has arrived.", "a guard"),
+        ):
+            parsed = parse_request(text).conditions[0]
+            self.assertEqual((parsed.text, parsed.onset), (condition, True))
+
+    def test_departures_mean_that_the_subject_is_no_longer_visible(self):
+        for ending in ("is gone", "has left", "leaves", "has disappeared", "is out of sight", "has driven away"):
+            parsed = parse_request(f"Show the clerk at the counter after the van {ending}.").conditions[0]
+            self.assertEqual((parsed.text, parsed.gone), ("the van", True), ending)
+        self.assertFalse(parse_request("Show the clerk after the guard leaves the desk.").conditions[0].gone)
+
+    def test_an_opening_action_belongs_to_the_main_subject(self):
+        parsed = parse_request("After climbing a ladder, show the painter on the roof again.").conditions[0]
+        self.assertEqual((parsed.text, parsed.same_subject), ("the painter climbing a ladder", True))
+        parsed = parse_request("Show the painter after something falls from the roof.").conditions[0]
+        self.assertEqual((parsed.text, parsed.same_subject), ("something falls from the roof", False))
+
+    def test_left_and_right_as_direction_place_or_emphasis(self):
+        for text, direction in (
+            ("Show a man walking from left to right before a van arrives.", "right"),
+            ("Show a man walking to the left before a van arrives.", "left"),
+            ("Show a man walking to the left of the truck before a van arrives.", None),
+            ("Show a man walking to the right side of the truck before a van arrives.", None),
+            ("Show a man at the door right after a van arrives.", None),
+        ):
+            request = parse_request(text)
+            self.assertEqual(request.direction, direction, text)
+            self.assertEqual(request.conditions[0].text, "a van", text)
+
+    def test_positions_and_chases_are_not_an_order_of_events(self):
+        for text in ("Find a man standing before the table.", "Show a boy running after a dog.",
+                     "Show one car after another."):
+            self.assertEqual(parse_request(text).conditions, (), text)
+        self.assertEqual(parse_request("Show the lot once the van has left.").conditions[0].order, "after")
+        self.assertEqual(parse_request("Show the lot prior to the van arriving.").conditions[0].order, "before")
+
+    def test_not_visible_yet_needs_a_no_from_the_checker(self):
+        main = Confirmed(Moment(2, (0,), "A", 2.0, 0.4), Interval("A", 1.5, 2.5))
+        hit = Confirmed(Moment(8, (0,), "A", 8.0, 0.3), Interval("A", 8.0, 8.0))
+        request = parse_request("Show a cyclist riding right before a man on foot appears.")
+        for chance, result in ((0.3, "order correct"), (0.6, "condition not found")):
+            verifier = TemporalVerifier(Mock(), Mock(), STAGE4, Mock(), Mock(return_value=[chance]), Telemetry(False))
+            self.assertEqual(verifier._compare(request, main, request.conditions[0], [hit], TemporalState()), result)
+
     def test_motion_windows_include_edge_frames_and_avoid_crossing_gaps(self):
         times = np.array([0, 0.5, 1, 10, 10.5, 11, 20])
         index = SimpleNamespace(

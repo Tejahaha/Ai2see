@@ -1,7 +1,8 @@
-"""Run the official cold, GPU warm, and matched CPU sample measurements."""
+"""Measure cold start and warm query times with feature reuse off, then on. Nothing else may run meanwhile."""
 
 from argparse import ArgumentParser
 from dataclasses import replace
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -20,6 +21,18 @@ PUBLIC = ROOT / "submission/stage4/queries.json"
 CPU_IDS = ("Q01", "Q06", "Q09", "Q18", "Q22")
 
 
+def queries_for(device: str) -> list[dict]:
+    queries = json.loads(PUBLIC.read_text(encoding="utf-8"))
+    return queries if device == "cuda" else [query for query in queries if query["id"] in CPU_IDS]
+
+
+def snapshot() -> dict:
+    """Name the exact code that was measured."""
+    git = lambda *command: subprocess.run(["git", *command], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    return {"commit": git("rev-parse", "HEAD"), "changed_files": git("status", "--porcelain", "--", "main.py", "video_retrieval"),
+            "started": datetime.now().astimezone().isoformat(timespec="seconds")}
+
+
 def gpu_state(destination: Path) -> None:
     try:
         with destination.open("w", encoding="utf-8") as target:
@@ -33,18 +46,14 @@ def gpu_state(destination: Path) -> None:
 
 def warm_worker(index: Path, output: Path, device: str, setting: str, warmup: int, passes: int) -> None:
     from video_retrieval.profiles import STAGE4, STAGE4_IMPROVEMENT
-    from video_retrieval.retrieval import read_queries
     from video_retrieval.search import SearchEngine
 
-    queries = read_queries(PUBLIC)
-    if device == "cpu":
-        selected = {query["id"]: query for query in queries}
-        queries = [selected[qid] for qid in CPU_IDS]
+    queries = queries_for(device)
     profile = replace(STAGE4, improvement=STAGE4_IMPROVEMENT if setting == "on" else "off")
     engine = SearchEngine(index, device, profile)
     result = {
         "device": device, "setting": setting, "implementation": profile.improvement, "warm_up_passes": warmup,
-        "timed_passes": passes, "query_order": [query["id"] for query in queries], "setup": engine.setup.report(),
+        "timed_passes": passes, **snapshot(), "query_order": [query["id"] for query in queries], "setup": engine.setup.report(),
         "runs": [],
     }
     for iteration in range(warmup + passes):
@@ -70,21 +79,25 @@ def warm_worker(index: Path, output: Path, device: str, setting: str, warmup: in
         "successful_checks": sum(row["ranking_device"] == row["checker_device"] == device and not row["unchecked"]
                                  and not row["checker_error"] and not row["rank_error"] for row in measurements),
     }
+    result["finished"] = datetime.now().astimezone().isoformat(timespec="seconds")
     write_json(output, result)
 
 
-def cold_run(index: Path, output: Path, setting: str, timeout: int) -> None:
-    journal = output / f"gpu-{setting}-cold.progress.jsonl"
+def cold_run(index: Path, output: Path, part: str, setting: str, timeout: int) -> None:
+    device = "cuda" if part == "gpu" else "cpu"
+    queries = output / f"{part}-queries.json"
+    write_json(queries, queries_for(device))
+    journal = output / f"{part}-{setting}-cold.progress.jsonl"
     journal.unlink(missing_ok=True)
     command = [
-        sys.executable, str(ROOT / "main.py"), "search", "--device", "cuda", "--index", str(index),
-        "--queries", str(PUBLIC), "--out", str(output / f"gpu-{setting}-answers.json"),
-        "--metrics", str(output / f"gpu-{setting}-cold-metrics.json"),
-        "--top-matches", str(output / f"gpu-{setting}-matches.json"),
+        sys.executable, str(ROOT / "main.py"), "search", "--device", device, "--index", str(index),
+        "--queries", str(queries), "--out", str(output / f"{part}-{setting}-answers.json"),
+        "--metrics", str(output / f"{part}-{setting}-cold-metrics.json"),
+        "--top-matches", str(output / f"{part}-{setting}-matches.json"),
         "--progress-jsonl", str(journal),
     ]
     command.append("--no-improvement" if setting == "off" else "--improvement")
-    gpu_state(output / f"gpu-{setting}-cold-state.csv")
+    gpu_state(output / f"{part}-{setting}-cold-state.csv")
     started = perf_counter()
     first_answer = None
     with subprocess.Popen(command, env={**os.environ, "HF_HUB_OFFLINE": "1"}, stdout=subprocess.DEVNULL) as job:
@@ -93,7 +106,9 @@ def cold_run(index: Path, output: Path, setting: str, timeout: int) -> None:
                 now = perf_counter()
                 if first_answer is None and journal.exists() and journal.stat().st_size:
                     first_answer = now - started
-                    write_json(output / f"gpu-{setting}-cold.json", {"first_answer_s": first_answer, "method": "process launch to flushed first answer"})
+                    write_json(output / f"{part}-{setting}-cold.json", {
+                        "first_answer_s": first_answer, "method": "process launch to flushed first answer", **snapshot(),
+                    })
                 if now - started > timeout:
                     raise TimeoutError(f"cold run exceeded {timeout} seconds")
                 sleep(0.02)
@@ -127,14 +142,12 @@ def main() -> None:
     settings = ("off", "on") if args.setting == "both" else (args.setting,)
     device = "cuda" if args.part == "gpu" else "cpu"
     for setting in settings:
-        if args.part == "gpu":
-            cold_run(index, output, setting, args.timeout)
+        cold_run(index, output, args.part, setting, args.timeout)
         gpu_state(output / f"{args.part}-{setting}-warm-state.csv")
         subprocess.run([
             sys.executable, str(Path(__file__).resolve()), "--part", "worker", "--index", str(index),
             "--out", str(output / f"{args.part}-{setting}-warm.json"), "--setting", setting,
-            "--worker-device", device, "--worker-passes", "3" if device == "cuda" else "1",
-            "--worker-warmup", "1" if device == "cuda" else "0",
+            "--worker-device", device, "--worker-passes", "3", "--worker-warmup", "1",
         ], check=True, timeout=args.timeout, env={**os.environ, "HF_HUB_OFFLINE": "1"})
 
 

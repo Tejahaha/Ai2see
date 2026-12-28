@@ -50,10 +50,10 @@ class Checker:
         return torch.cuda.max_memory_reserved() / 1e9 if self.device == "cuda" else None
 
     @torch.inference_mode()
-    def chance_of_yes(self, request: str, frame: Image.Image, view: Image.Image) -> float:
+    def chance_of_yes(self, request: str, *images: Image.Image) -> float:
         """Return P(yes) / (P(yes) + P(no)) for the first word of the reply."""
         content = [
-            {"type": "image", "image": frame}, {"type": "image", "image": view},
+            *({"type": "image", "image": image} for image in images),
             {"type": "text", "text": QUESTION.format(request=request)},
         ]
         inputs = self.processor.apply_chat_template(

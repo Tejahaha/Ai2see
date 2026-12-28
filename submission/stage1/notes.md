@@ -27,7 +27,7 @@ Doubling the sample rate added 4.57 seconds to the median index time, about 33%.
 
 ## Frame preprocessing and visual comparison
 
-The submitted OpenCLIP transform resizes the shorter side to 224 pixels with bicubic interpolation, then takes the center 224 × 224 crop. On these 1920 × 1080 clips, that keeps about 56% of the image width and removes the left and right edges. The padding experiment scales the longer side to 224 pixels with bicubic interpolation and adds black bars above and below the resulting 224 × 126 image. Both methods use the same normalization, weights, queries, and 2 Hz timestamps.
+The submitted OpenCLIP transform resizes the shorter side to 224 pixels with bicubic interpolation, then takes the center 224 × 224 crop. On these 1920 × 1080 clips, that keeps about 56% of the image width. Events at the left and right edges can be cropped out and missed. The padding experiment scales the longer side to 224 pixels with bicubic interpolation and adds black bars above and below the resulting 224 × 126 image. Both methods use the same normalization, weights, queries, and 2 Hz timestamps.
 
 | Query | Crop at 2 Hz | Crop at 4 Hz | Pad at 2 Hz | Visual comparison |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,9 @@ The submitted OpenCLIP transform resizes the shorter side to 224 pixels with bic
 | Q04 | V1 · 8.500 s | V1 · 8.500 s | V1 · 10.500 s | All show someone seated on the pink bench near the windows. |
 | Q05 | V2 · 19.000 s | V2 · 20.767 s | V2 · 17.500 s | All return the foreground bus pass, before the pedestrian crossing. |
 
-At 4 Hz, Q01–Q03 changed timestamps and still showed the requested evidence. Q04 was identical and Q05 still failed. The submitted answers use the smaller 2 Hz crop index.
+I kept the center crop because padding produced no improvement on the five supplied queries, and the crop made it clearer that the cyclist in Q03 was between parked vehicles. At 4 Hz, Q01–Q03 changed timestamps and still showed the requested evidence. Q04 was identical and Q05 still failed. The submitted answers use the smaller 2 Hz crop index.
+
+I judged four of the five submitted answers correct by eye. This review used the supplied queries only, with no separate test set.
 
 ## Q05 prompt experiment
 
@@ -50,7 +52,7 @@ The exact V2 frame at 52.0 seconds scored 0.2004 and ranked **27th of 240** for 
 | “Show a pedestrian walking left across the foreground.” | V2 · 56.5 s, pedestrian | 2 |
 | “a pedestrian walking left across the foreground” | V2 · 52.0 s, pedestrian | 1 |
 
-Both pedestrian-only prompts retrieved the intended crossing. With the bus reference removed and the bicycle reference retained, the top result moved from the bus to the cyclist. This supports the explanation that the named objects attract the frame scorer even when the question says they have gone. A distant bus is still visible in the background of the pedestrian frames. Q05 remains a known failure in the submitted baseline.
+I visually checked V2 from 52.0 s through 56.5 s. The same pedestrian continues left across the foreground, so both pedestrian-only prompts retrieved the same crossing. With the bus reference removed and the bicycle reference retained, the top result moved from the bus to the cyclist. This supports the explanation that the named objects attract the frame scorer even when the question says they have gone. A distant bus is still visible in the background of the pedestrian frames. Q05 remains a known failure in the submitted baseline.
 
 Run the [review script](../../scripts/stage1_review.py) to reproduce the comparison and collect all per-run timings.
 

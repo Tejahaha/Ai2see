@@ -1,0 +1,144 @@
+[
+  {
+    "id": "C01",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 8.5,
+    "score": 0.15842366218566895
+  },
+  {
+    "id": "C02",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 5.5,
+    "score": 0.13825193047523499
+  },
+  {
+    "id": "C03",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 39.5,
+    "score": 0.15699805319309235
+  },
+  {
+    "id": "C04",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 20.0,
+    "score": 0.1469333916902542
+  },
+  {
+    "id": "C05",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C06",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 11.5,
+    "score": 0.10467994958162308
+  },
+  {
+    "id": "C07",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C08",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C09",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 51.0,
+    "score": 0.13108229637145996
+  },
+  {
+    "id": "C10",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 5.0,
+    "score": 0.1587439328432083
+  },
+  {
+    "id": "C11",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C12",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 50.0,
+    "score": 0.16820697486400604
+  },
+  {
+    "id": "C13",
+    "status": "FOUND",
+    "video_id": "V3",
+    "time_s": 9.5,
+    "score": 0.19387538731098175
+  },
+  {
+    "id": "C14",
+    "status": "FOUND",
+    "video_id": "V3",
+    "time_s": 37.0,
+    "score": 0.17211782932281494
+  },
+  {
+    "id": "C15",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C16",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C17",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C18",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C19",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C20",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C21",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C22",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C23",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C24",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C25",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C26",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C27",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "C28",
+    "status": "NOT_FOUND"
+  }
+]

@@ -54,7 +54,7 @@ class Q12FootageTest(unittest.TestCase):
     # Known failure: the search finds the man at the table, but not during the confirmed reach.
     @unittest.expectedFailure
     def test_search_returns_the_reach(self):
-        self.assertTrue(REACH[0] <= self.answer["time_s"] <= REACH[1], f"returned {self.answer['time_s']} s")
+        self.assertTrue(REACH[0] <= self.answer.get("time_s", -1) <= REACH[1], f"returned {self.answer}")
 
 
 if __name__ == "__main__":

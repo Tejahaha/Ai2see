@@ -1,0 +1,190 @@
+{
+  "submission/stage3/test/review.json": {
+    "totals": {
+      "always_found": {
+        "absent, found": 5,
+        "correct": 2,
+        "needs my check": 3
+      },
+      "cutoff": {
+        "absent, found": 5,
+        "correct": 1,
+        "needs my check": 3,
+        "not found": 1
+      },
+      "checker": {
+        "absent, found": 1,
+        "absent, not found": 4,
+        "correct": 3,
+        "needs my check": 1,
+        "not found": 1
+      },
+      "evidence_exists_but_cutoff_says_not_found": {
+        "T01": "correct"
+      },
+      "evidence_exists_but_checker_says_not_found": {
+        "T06": "needs my check"
+      }
+    },
+    "queries": {
+      "T01": {
+        "always_found": {
+          "video_id": "V2",
+          "time_s": 35.0,
+          "outcome": "correct"
+        },
+        "cutoff": {
+          "outcome": "not found"
+        },
+        "checker": {
+          "video_id": "V2",
+          "time_s": 35.0,
+          "outcome": "correct"
+        }
+      },
+      "T02": {
+        "always_found": {
+          "video_id": "V2",
+          "time_s": 18.0,
+          "outcome": "absent, found"
+        },
+        "cutoff": {
+          "video_id": "V2",
+          "time_s": 18.0,
+          "outcome": "absent, found"
+        },
+        "checker": {
+          "outcome": "absent, not found"
+        }
+      },
+      "T03": {
+        "always_found": {
+          "video_id": "V1",
+          "time_s": 44.0,
+          "outcome": "needs my check"
+        },
+        "cutoff": {
+          "video_id": "V1",
+          "time_s": 44.0,
+          "outcome": "needs my check"
+        },
+        "checker": {
+          "video_id": "V1",
+          "time_s": 25.0,
+          "outcome": "correct"
+        }
+      },
+      "T04": {
+        "always_found": {
+          "video_id": "V4",
+          "time_s": 1.0,
+          "outcome": "absent, found"
+        },
+        "cutoff": {
+          "video_id": "V4",
+          "time_s": 1.0,
+          "outcome": "absent, found"
+        },
+        "checker": {
+          "video_id": "V4",
+          "time_s": 1.0,
+          "outcome": "absent, found"
+        }
+      },
+      "T05": {
+        "always_found": {
+          "video_id": "V3",
+          "time_s": 7.5,
+          "outcome": "absent, found"
+        },
+        "cutoff": {
+          "video_id": "V3",
+          "time_s": 7.5,
+          "outcome": "absent, found"
+        },
+        "checker": {
+          "outcome": "absent, not found"
+        }
+      },
+      "T06": {
+        "always_found": {
+          "video_id": "V2",
+          "time_s": 15.5,
+          "outcome": "needs my check"
+        },
+        "cutoff": {
+          "video_id": "V2",
+          "time_s": 15.5,
+          "outcome": "needs my check"
+        },
+        "checker": {
+          "outcome": "not found"
+        }
+      },
+      "T07": {
+        "always_found": {
+          "video_id": "V1",
+          "time_s": 1.5,
+          "outcome": "absent, found"
+        },
+        "cutoff": {
+          "video_id": "V1",
+          "time_s": 1.5,
+          "outcome": "absent, found"
+        },
+        "checker": {
+          "outcome": "absent, not found"
+        }
+      },
+      "T08": {
+        "always_found": {
+          "video_id": "V3",
+          "time_s": 7.5,
+          "outcome": "needs my check"
+        },
+        "cutoff": {
+          "video_id": "V3",
+          "time_s": 7.5,
+          "outcome": "needs my check"
+        },
+        "checker": {
+          "video_id": "V3",
+          "time_s": 7.5,
+          "outcome": "needs my check"
+        }
+      },
+      "T09": {
+        "always_found": {
+          "video_id": "V2",
+          "time_s": 32.5,
+          "outcome": "absent, found"
+        },
+        "cutoff": {
+          "video_id": "V2",
+          "time_s": 32.5,
+          "outcome": "absent, found"
+        },
+        "checker": {
+          "outcome": "absent, not found"
+        }
+      },
+      "T10": {
+        "always_found": {
+          "video_id": "V1",
+          "time_s": 59.0,
+          "outcome": "correct"
+        },
+        "cutoff": {
+          "video_id": "V1",
+          "time_s": 59.0,
+          "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V1",
+          "time_s": 59.0,
+          "outcome": "correct"
+        }
+      }
+    }
+  }
+}

@@ -6,9 +6,9 @@ Search a collection of MP4 clips for the frame that best matches a natural-langu
 
 ## Setup
 
-Use Python 3.12 or newer. The review script needs 3.12 for `itertools.batched`. The `index` and `search` commands alone need 3.11, because of the pinned NumPy. Only Python 3.13.11 on Windows has been tested.
+Use Python 3.12 or newer. The review script needs 3.12 for `itertools.batched`. The `index` and `search` commands alone need 3.11, because of the pinned NumPy. Only Python 3.13 on Windows has been tested (3.13.0 and 3.13.11).
 
-On a fresh checkout, create a virtual environment with `python -m venv .venv`, activate it, and install the dependencies. Use matching PyTorch and torchvision builds from the PyTorch wheel index if you need a specific CUDA runtime. The commands select CUDA when available and accept `--device cpu` for CPU runs. The first model load downloads about 1.5 GB of pretrained weights.
+On a fresh checkout, create a virtual environment with `python -m venv .venv`, activate it, and install the dependencies. On Windows, `requirements.txt` installs the CPU build of PyTorch, which indexed the four assessment clips in 89 s on the test laptop. Its GPU took 43 s. For GPU use, install matching PyTorch and torchvision builds from the PyTorch wheel index. The commands select CUDA when available and accept `--device cpu` for CPU runs. The first model load downloads about 1.5 GB of pretrained weights.
 
 ```powershell
 python -m pip install -r requirements.txt

@@ -1,0 +1,12 @@
+{
+  "T01": {"ranges": [["V2", 28, 38]]},
+  "T02": {"evidence": "absent"},
+  "T03": {"ranges": [["V1", 18, 42]]},
+  "T04": {"evidence": "absent"},
+  "T05": {"evidence": "absent"},
+  "T06": {"ranges": [["V2", 0, 13], ["V2", 23, 60]]},
+  "T07": {"evidence": "absent"},
+  "T08": {"ranges": [["V3", 48, 53]]},
+  "T09": {"evidence": "absent"},
+  "T10": {"ranges": [["V1", 0, 60]]}
+}

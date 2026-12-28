@@ -1,0 +1,12 @@
+{
+  "T01": {"evidence": "present"},
+  "T02": {"evidence": "absent"},
+  "T03": {"evidence": "present"},
+  "T04": {"evidence": "absent"},
+  "T05": {"evidence": "absent"},
+  "T06": {"evidence": "present"},
+  "T07": {"evidence": "absent"},
+  "T08": {"evidence": "present"},
+  "T09": {"evidence": "absent"},
+  "T10": {"evidence": "present"}
+}

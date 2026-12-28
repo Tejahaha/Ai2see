@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 2
+
+- Ran the frozen Stage 1 code on all four videos and 13 queries before any change.
+- Indexed each frame as a center square plus overlapping tiles, and ranked it by its best view.
+- Replaced OpenAI CLIP ViT-B/32 with SigLIP2 ViT-B/32-256 and added `transformers` for its tokenizer.
+- Raised the index version. Rebuild any Stage 1 index.
+- Added a comparison script and a two-part test for the investigated miss, Q12, which is still a known failure.
+
 ## Stage 1
 
 - Added timestamp-based MP4 sampling and a reusable CLIP frame index.

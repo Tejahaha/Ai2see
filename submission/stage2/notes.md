@@ -1,6 +1,8 @@
 # Stage 2 · Search for details
 
-The explanation and prediction below were written after the frozen baseline run and before any Stage 2 code change. The baseline results are in [before/](before/).
+I made two changes, one at a time: overlapping tiles, then the SigLIP2 model on the same tiles. **Neither fixes Q12, the miss I investigated.** Tiles alone made its ranking worse. SigLIP2 finds the right person at the right table, but not during the reach I confirmed. It also fixes Q05 and probably Q08, and probably breaks Q10. I kept SigLIP2 provisionally, because seven of its answers still need my check.
+
+The next two sections were written after the frozen baseline run and before any code change.
 
 ## Investigated miss: Q12
 
@@ -45,3 +47,94 @@ Measured by the coding agent on the baseline index and the original footage, the
 | Both together | 370–541 | 464–693 | 171 × 229 | 35 × 47 before cropping | 53 × 71 |
 
 The center crop covers x from 420 to 1500, so it cuts off the left 50 of the table's 171 pixels. The table and drink dispensers hide his lower legs. The planned tile covering x 0–720 and y 0–720 contains the whole evidence box.
+
+## Results
+
+Correct and wrong are my verdicts, or follow from time ranges I confirmed. "Check" means a new frame outside those ranges that I have not judged yet. The note in brackets is the coding agent's reading of the frame.
+
+| Query | Baseline | Tiles, same model | Tiles + SigLIP2 (current) |
+| --- | --- | --- | --- |
+| Q01 | V1 47.0, correct | V1 47.0, correct | V1 51.0, correct |
+| Q02 | V2 18.5, correct | V2 16.0, correct | V2 16.5, correct |
+| Q03 | V2 35.5, correct | V2 34.0, check (looks right) | V2 32.5, check (borderline) |
+| Q04 | V1 8.5, correct | V1 7.0, correct | V1 28.5, correct |
+| Q05 | V2 19.0, wrong | V2 35.0, check (wrong, cyclist still there) | V2 49.5, correct |
+| Q06 | V1 39.5, correct | V1 1.5, correct | V1 2.0, correct |
+| Q07 | V2 55.0, correct by luck | V2 58.0, correct by luck | V2 47.0, correct by luck |
+| Q08 | V4 11.5, wrong | V3 25.0, check (looks right) | V3 34.0, check (looks right) |
+| Q09 | V4 21.0, correct | V4 5.5, check (looks right) | V4 12.0, check (looks right) |
+| Q10 | V3 0.0, correct | V3 44.5, check (looks wrong) | V3 36.0, check (looks wrong) |
+| Q11 | V1 4.0, check | V1 6.5, check (looks wrong) | V1 0.5, check (looks wrong) |
+| Q12 | V3 8.0, wrong | V3 35.0, check (wrong, empty table) | V3 53.0, check (at the table, not clearly reaching) |
+| Q13 | V4 58.0, correct | V4 51.5, check (looks wrong, standing) | V4 39.0, check (looks wrong, standing) |
+
+Ranks of the same frames before and after are in [tiles/comparison.json](tiles/comparison.json), [siglip2/comparison.json](siglip2/comparison.json) and [siglip2/comparison-with-tiles.json](siglip2/comparison-with-tiles.json). Contact sheets are in [before/](before/contact-sheet.jpg), [tiles/](tiles/contact-sheet.jpg) and [siglip2/](siglip2/contact-sheet.jpg).
+
+**Why SigLIP2 stays for now.** My rule was to keep it only if it fixes more queries than it breaks. Compared with tiles alone, it has one confirmed fix, Q05, and no confirmed break. If I judge Q12 at 53.0 s and Q03 at 32.5 s wrong, but the tiles answer for Q03 right, that becomes one fix and one break, and the tiles version should come back.
+
+**This is not a proven overall gain.** I marked nine baseline answers correct. The current version has six confirmed correct and seven waiting for my check. By the agent's reading it would end between eight and ten.
+
+## Prediction against outcome
+
+| Prediction | Outcome |
+| --- | --- |
+| Frames of him at the table rank higher | **Wrong for tiles.** The best confirmed frame fell from rank 91 to 110. With SigLIP2 it rose to 21. |
+| One of them may become the top result | Not for tiles. SigLIP2 returns him at the table at 53.0 s, outside the confirmed 43.0 to 46.5 s. |
+| It may pick a moment when he is standing there | Yes, with SigLIP2. |
+| Tiles may hurt Q10 | Probably, in both versions. |
+| About 42 s to index and 3,360 embeddings | 39.5 s and 3,360 embeddings |
+
+**My explanation was incomplete.** The crop does cut the table, and one tile now holds all of it. But the winning tile at 35.0 s shows the drinks table with **nobody in it** (score 0.319), and the same tile scores lower during the reach (0.294 at 43.5 s). The original model rewarded the table and bleachers and ignored the action.
+
+## Cost
+
+Median of three alternating rounds on an RTX 5050 Laptop GPU, with 130 searches per round. All values are in [timings.json](timings.json).
+
+| | Baseline | Tiles | Tiles + SigLIP2 |
+| --- | ---: | ---: | ---: |
+| Embeddings | 480 | 3,360 | 3,360 |
+| Index time | 24.7 s | 39.5 s | 43.2 s |
+| Index size | 0.99 MB | 6.94 MB | 10.38 MB |
+| Query time | 4.1 ms | 5.7 ms | 4.6 ms |
+| Model loading | 1.6 s | 1.5 s | 4.8 s |
+| Weight file | 0.6 GB | 0.6 GB | 1.5 GB |
+
+Query times varied by about 1 ms between rounds, so those differences mean little.
+
+## Known failures and limits
+
+- **Q12** is not fixed. The footage test is marked as an expected failure.
+- **Q10** probably regressed. The person in red is behind the chairs in both new answers, not to the left of the whole block.
+- **Q05** is right, but not because the search understands order. It still scores each frame alone.
+- **Q07** is still luck. The hydrant is near x = 139, and the winning view is a center crop that starts at x = 420.
+- **Q11** is still in the wrong video by the agent's reading. It suggests V4 from about 26.5 to 35 s.
+- **Q13:** the agent questions my baseline verdict. At 58.0 s the person is already standing. It suggests V4 from about 9 to 10.5 s.
+- I compared versions on the same 13 queries I report, with no separate test set.
+- Not tested: a new virtual environment installed from `requirements.txt`, a full download of the weights by this code, indexing on the CPU, and any Python other than 3.13.11 on Windows.
+
+## Reproduce
+
+```powershell
+python main.py index --videos videos --out index
+python main.py search --index index --queries submission/stage2/queries.json --out answers.json
+python -m unittest discover -s tests -v
+```
+
+The baseline is the tag `stage-1`, tiles alone are commit `f9f5ffb`, and SigLIP2 is commit `309bfd7`. To compare versions, run `scripts/stage2_compare.py rank` from a checkout of each, then `compare`. My verdicts are in [review.json](review.json), which only that script reads.
+
+## Agent log
+
+**Instruction:** run the frozen baseline first, then make one change at a time and compare all 13 queries after each. **Check:** the agent opened the winning tile for Q12 and found an empty table. **Decision:** record the tiles result as a failed prediction instead of a fix, and test the model separately.
+
+**My checks:** the baseline verdicts, the known time ranges, the Q12 miss and its 43.0 to 46.5 s range, and the evidence measurements.
+
+**The agent's checks:**
+- The two required commands ran exactly as written in a clean clone. Search ran with the videos removed, and the answers matched the committed file.
+- Renamed clips and new query IDs worked, and search on the CPU picked the same frames.
+- The video-free test failed when the tiles were removed. Without videos it still ran, and the footage test was skipped.
+- A Stage 1 index was rejected with a clear message.
+- The bracketed notes in the results table are its reading, not mine.
+
+Its Python environment crashed at first because Windows mixed two Python versions. That was worked around for each run without changing the code or the machine.
+
+Dataset attribution is in [CREDIT.txt](CREDIT.txt).

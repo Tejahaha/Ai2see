@@ -9,6 +9,7 @@ The two GPU runs made the same 233 checks of ranked moments. 0 scores differ, by
 | Device | Frames | Build, s | Model setup, s | Size, bytes |
 | --- | --- | --- | --- | --- |
 | cuda | 480 | 75.88 | 13.94 | 187,900,228 |
+| cpu | 480 | 436.87 | 13.91 | 187,900,228 |
 
 ## Speed
 

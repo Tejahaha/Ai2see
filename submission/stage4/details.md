@@ -9,7 +9,7 @@ The short report is in [notes.md](notes.md). This file has the method, the trial
 - **Warm** is one process that answers all requests once as a warm-up and then three more times. Median and p95 are taken over all timed requests. For the GPU that is 72.
 - Each time covers parsing, text encoding, ranking, reading images, feature extraction and checking. The GPU is synchronized at every reading.
 - **What is cached:** the loaded index, the models and the file system cache stay warm. With reuse on, full-frame features are kept within one request and then dropped. No answer, score or feature is carried from one request or pass to the next.
-- The CPU part uses Q01, Q06, Q09, Q18 and Q22: two easy matches, one that needs close-ups, one false request and one with event order.
+- **The CPU pair was not measured.** It was planned for Q01, Q06, Q09, Q18 and Q22. At 02:56 on 29 December it was stopped before the first answer, because the laptop ran low on memory. The three models need roughly 8.5 GB and 6.4 GB was free. I did not repeat it, because swapping to disk would distort the times. The CPU index build had already finished: 436.9 s, plus 13.9 s to load the models.
 - GPU memory is what PyTorch reserved. Host memory is the peak of the process.
 
 Machine: AMD Ryzen 9 8940HX, about 15 GB of RAM, NVIDIA GeForce RTX 5050 Laptop with 8 GB, Windows 11, Python 3.13, PyTorch 2.10.0 with CUDA 12.8, Transformers 4.57.3.
@@ -30,7 +30,7 @@ Four options were screened on three development requests:
 | Stop early at 0.99 | 38.27 | 351.04 | Saved no checks |
 | Smaller full frame | 24.83 | 226.63 | One answer moved to another moment |
 
-An unrelated GPU test overlapped part of the CPU run without reuse, so the CPU row is only a screening result. The official CPU pair was measured separately.
+An unrelated GPU test overlapped one request, C07, in the CPU run without reuse. The other two are clean: C24, a false request, went from 154.0 to 118.9 s, and C12, an easy match, from 48.5 to 48.0 s. This was before PE-Core-L was added, so it shows the effect of the switch and not the speed of the final version.
 
 ## Accuracy changes, in order
 
@@ -56,8 +56,8 @@ Counts are requests whose right moment is among the first five, on 21 located de
 | SigLIP2, seven views | 15 | 11 | Base |
 | PE-Core-B | 19 | 10 | Not measured |
 | PE-Core-L, seven views | 19 | 13 | 17 to 31 minutes |
-| PE-Core-L, two end squares | 18 | 11 | Under 10 minutes |
-| Two end squares averaged with SigLIP2 | 19 | 13 | Under 10 minutes |
+| PE-Core-L, two end squares | 18 | 11 | 7.3 minutes, with SigLIP2 |
+| Two end squares averaged with SigLIP2 | 19 | 13 | 7.3 minutes |
 
 The average looked best but lost Q06 and Q19 in the full run, so the two end squares only add candidates. I compared about 35 layouts and blends on few requests, so this choice may look better here than it is.
 
@@ -112,14 +112,14 @@ Commit `daee071` was cloned into a new folder and run with a new Python 3.13.0 e
 - Any video that does not come from the four public clips.
 - The locked requests, because I did not label them in time.
 - Linux, macOS and other GPUs.
-- The time of the clothing rule on a CPU.
+- The speed of the final search on a CPU, and all 24 answers on a CPU.
 
 ## Reproduce
 
 ```powershell
 python main.py index --videos videos --out artifacts/stage4/index --device cuda --metrics artifacts/stage4/benchmark/index.json
 python scripts/stage4_benchmark.py --part gpu --index artifacts/stage4/index --out artifacts/stage4/benchmark
-python scripts/stage4_benchmark.py --part cpu --timeout 7200 --index artifacts/stage4/index --out artifacts/stage4/benchmark
+python scripts/stage4_benchmark.py --part cpu --timeout 7200 --index artifacts/stage4/index --out artifacts/stage4/benchmark  # Not completed
 python scripts/stage4_report.py --raw submission/stage4/timings --screen submission/stage4/timings/screen --stage3 submission/stage4/timings/stage3-answers.json --out submission/stage4/measurements.md
 python scripts/stage4_compatibility.py --videos videos --out artifacts/stage4/other-videos
 ```

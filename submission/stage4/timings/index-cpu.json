@@ -1,0 +1,67 @@
+{
+  "profile": "stage4",
+  "model": "ViT-B-32-SigLIP2-256",
+  "weights": "webli",
+  "weight_revision": "cd1efb47643f2794413dd79ef24397c175032780",
+  "frame_model": "PE-Core-L-14-336",
+  "frame_weight_revision": "8eff41b3f687e50a323662c2dda5eb3588c6dd35",
+  "device": "cpu",
+  "device_name": "CPU",
+  "sample_hz": 2,
+  "batch_size": 32,
+  "videos": 4,
+  "videos_skipped": [],
+  "cache_hits": 0,
+  "frames_indexed": 480,
+  "embeddings": 3360,
+  "index_bytes": 187900228,
+  "index_seconds": 436.8687106000725,
+  "model_setup_seconds": 13.907081299927086,
+  "step_ms": {
+    "load_encoder": 13907.081299927086,
+    "decode": 23640.926400898024,
+    "prepare_index_images": 391326.75769831985,
+    "encode_images": 406944.6887013037,
+    "write_index": 227.13180002756417
+  },
+  "step_memory": {
+    "load_encoder": {
+      "process_peak_rss_bytes": 6004592640,
+      "cuda_allocated_bytes": null,
+      "cuda_reserved_bytes": null,
+      "cuda_high_water_bytes": null,
+      "cuda_peak_allocated_bytes": null
+    },
+    "decode": {
+      "process_peak_rss_bytes": 6004592640,
+      "cuda_allocated_bytes": null,
+      "cuda_reserved_bytes": null,
+      "cuda_high_water_bytes": null,
+      "cuda_peak_allocated_bytes": null
+    },
+    "prepare_index_images": {
+      "process_peak_rss_bytes": 6004592640,
+      "cuda_allocated_bytes": null,
+      "cuda_reserved_bytes": null,
+      "cuda_high_water_bytes": null,
+      "cuda_peak_allocated_bytes": null
+    },
+    "encode_images": {
+      "process_peak_rss_bytes": 6004592640,
+      "cuda_allocated_bytes": null,
+      "cuda_reserved_bytes": null,
+      "cuda_high_water_bytes": null,
+      "cuda_peak_allocated_bytes": null
+    },
+    "write_index": {
+      "process_peak_rss_bytes": 6004592640,
+      "cuda_allocated_bytes": null,
+      "cuda_reserved_bytes": null,
+      "cuda_high_water_bytes": null,
+      "cuda_peak_allocated_bytes": null
+    }
+  },
+  "images": 0,
+  "image_tokens": 0,
+  "reused_images": 0
+}

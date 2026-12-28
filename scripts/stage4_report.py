@@ -113,9 +113,11 @@ def main() -> None:
     if [row["id"] for row in stage3] != query_order[:20]:
         raise ValueError("the Stage 3 replay must contain Q01–Q20 in order")
     previous = {row["id"]: row for row in stage3}
-    index = read(raw / "index.json")
-    index_data = [(index["device"], index["frames_indexed"], f"{index['index_seconds']:.2f}",
-                   f"{index['model_setup_seconds']:.2f}", f"{index['index_bytes']:,}")]
+    index_data = [
+        (index["device"], index["frames_indexed"], f"{index['index_seconds']:.2f}",
+         f"{index['model_setup_seconds']:.2f}", f"{index['index_bytes']:,}")
+        for index in (read(raw / name) for name in ("index.json", "index-cpu.json") if (raw / name).exists())
+    ]
     speed, timings, drift = [], {}, {}
     cpu_order = ["Q01", "Q06", "Q09", "Q18", "Q22"]
     for setting in ("off", "on"):

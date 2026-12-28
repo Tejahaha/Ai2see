@@ -41,16 +41,13 @@ Same code, index, device, 24 queries and image sizes. Only the switch differs.
 | Warm p95 | 30.8 s | **25.8 s** |
 | Peak GPU memory | 6.64 GB | 6.77 GB |
 
-| CPU, five queries | Off | On |
-| --- | ---: | ---: |
-| Cold start to first answer | Being measured | Being measured |
-| Warm median | Being measured | Being measured |
-
 **No answer changed, and all 233 checker scores are identical.** Requests that need a second look became 14 to 20% faster (Q06, Q07, Q12, Q14, Q16, Q18 and Q20). The other 17 never check the same frame twice, or only once, so they and the median barely change. The cold start is one reading per setting, so 2.6 s more is likely noise.
 
 Warm means three full passes after one warm-up, each query timed on its own, with the GPU synchronized before every reading. That is 72 timed searches per setting on the GPU.
 
-**Index:** 480 frames, 75.9 s on the GPU plus 13.9 s to load the models, 188 MB. A first run downloads 8.5 GB of models.
+**CPU search was not benchmarked.** The run was stopped before its first answer because the laptop ran low on memory. The only CPU evidence is an earlier trial of the switch, before PE-Core-L was added: one false request went from 154 to 119 s, and one easy match stayed at 48 s.
+
+**Index:** 480 frames, 188 MB. It takes 75.9 s on the GPU and 7.3 minutes on the CPU, plus 14 s to load the models. A first run downloads 8.5 GB of models.
 
 **The trade-off:** reuse costs nothing in evidence quality. The accuracy changes do cost time. A false request now takes 18 to 25 s, against 14 to 18 s in Stage 3, because eight moments are checked instead of five.
 
@@ -62,12 +59,13 @@ Warm means three full passes after one warm-up, each query timed on its own, wit
 ## Tried and rejected
 
 - **A larger checker, Qwen3-VL-4B.** It is 8.9 GB alone, over my 9 GB limit for all models together. I never scored it.
-- **PE-Core-L as the only ranker.** The best ranking in the trial, but 17 to 31 minutes of indexing on a CPU. The version I kept needs about 6 minutes, estimated from one clip.
+- **PE-Core-L as the only ranker.** The best ranking in the trial, but 17 to 31 minutes of indexing on a CPU. The version I kept needs 7.3 minutes.
 - **Averaging both rankers.** It lost Q06 and Q19.
 - **Asking about each detail separately.** It accepted a wrong frame for Q12.
 
 ## Limits
 
+- Without a GPU, search takes minutes for some requests and needs roughly 8.5 GB of free memory, estimated from the model sizes.
 - Two frames per second can miss short actions.
 - Requests with more than one condition or unusual wording are less tested.
 - All evaluation videos are the same four clips. I also tested portrait, rotated, 4K and uneven frame rates, nine file formats, damaged files and a 10-minute clip. This found one bug: rotated phone videos were indexed sideways. It is fixed.

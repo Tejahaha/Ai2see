@@ -20,7 +20,9 @@ python main.py search --index index --queries queries.json --out answers.json
 python main.py contact-sheet --videos videos --answers answers.json --out contact-sheet.jpg
 ```
 
-The index samples at two frames per second by default and records the presentation timestamp of each selected frame relative to the start of the clip. Search reads the saved embeddings once the model weights are cached, even if the source MP4s are unavailable. It returns one answer per input query in the same order. The score is the cosine similarity between the unit-normalized frame and query embeddings. Stage 1 always returns the highest-scoring frame.
+The index samples at two frames per second by default and records the presentation timestamp of each selected frame relative to the start of the clip. OpenCLIP resizes the shorter side to 224 pixels with bicubic interpolation, then takes a centered 224 × 224 crop. Search reads the saved embeddings once the model weights are cached, even if the source MP4s are unavailable. It returns one answer per input query in the same order.
+
+The score is the cosine similarity between the unit-normalized frame and query embeddings. Use it to rank candidate frames within one query. It is not a confidence percentage or a measure of how well different queries were answered. Stage 1 always returns the highest-scoring frame.
 
 Both required commands print metrics and accept `--metrics PATH` to save them. Use `index --sample-hz 4` for a denser index or `search --top-matches PATH` to capture diagnostics for the top five matches per query. The contact-sheet command reads the local clips to render the exact selected timestamps.
 

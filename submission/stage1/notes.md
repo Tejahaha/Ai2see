@@ -1,6 +1,8 @@
 # Stage 1 · Find the moment
 
-The index samples two frames per second. A half-second interval gives short actions several chances to appear while keeping the two one-minute clips to 240 embeddings. The sampler selects the first decoded frame at or after each sampling boundary and saves its actual presentation timestamp from the beginning of the clip. Search ranks every indexed frame by cosine similarity to the query embedding.
+At two frames per second, a two-second action gets about four samples and a half-second action gets about one. A shorter action can fall entirely between samples. The two one-minute clips yield 240 embeddings. The sampler selects the first decoded frame at or after each sampling boundary and saves its presentation timestamp relative to the start of the clip.
+
+The score is cosine similarity between the unit-normalized frame and query embeddings. It ranks frames within a single query. It is not a confidence percentage.
 
 ## Reproduce the run
 
@@ -10,31 +12,58 @@ python main.py search --index artifacts/stage1/index --queries AI2SEE_Stage_1/qu
 python main.py contact-sheet --videos AI2SEE_Stage_1/videos --answers submission/stage1/answers.json --out submission/stage1/contact-sheet.jpg
 ```
 
-The run used OpenCLIP 3.2.0, `ViT-B-32-quickgelu` with the `openai` weights, float32 inference, and an image batch size of 32. The device was an NVIDIA GeForce RTX 5050 Laptop GPU with PyTorch 2.10.0+cu128. [Pinned weight revision](https://huggingface.co/timm/vit_base_patch32_clip_224.openai/tree/a6f597a30f7b82c51704746581f9a4e41421e878) · [OpenCLIP](https://github.com/mlfoundations/open_clip)
+The run used OpenCLIP 3.2.0, `ViT-B-32-quickgelu` with the `openai` weights, float32 inference, and an image batch size of 32. The device was an NVIDIA GeForce RTX 5050 Laptop GPU with PyTorch 2.10.0+cu128. The loader passes the pinned revision to `hf_hub_download` on a cache miss. This run reused a local weight file whose SHA-256 matched the published file at that revision. [Pinned weight revision](https://huggingface.co/timm/vit_base_patch32_clip_224.openai/tree/a6f597a30f7b82c51704746581f9a4e41421e878) · [OpenCLIP](https://github.com/mlfoundations/open_clip)
 
-| Sample rate | Frames indexed | Index bytes | Indexing | Warm query median | Warm query p95 |
+## Repeated timings
+
+| Sample rate | Frames indexed | Index bytes | Index time, median (range) | Warm median | Warm p95, median (range) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2 Hz | 240 | 497,644 | 14.79 s | 4.54 ms | 5.53 ms |
-| 4 Hz | 480 | 993,004 | 18.66 s | 4.34 ms | 4.82 ms |
+| 2 Hz | 240 | 497,644 | 13.97 s (13.92–13.99) | 4.39 ms | 6.39 ms (5.84–8.38) |
+| 4 Hz | 480 | 993,004 | 18.54 s (18.53–18.61) | 4.39 ms | 6.19 ms (5.90–6.22) |
 
-Indexing time includes decoding, embedding, and writing the index. Loading the cached model took 1.86 seconds for the baseline and is reported separately. Warm latency covers text encoding and ranking after a warmup query, measured across five queries. The small sample limits latency comparisons between runs.
+Each rate had three independent index builds and 120 individually encoded searches per run, cycling through the five questions. The rate order alternated. Index time includes decoding, preprocessing, embedding, and writing. Warm query time includes text encoding and ranking after model and index loading and one untimed query. The warm columns summarize the three within-run statistics. The p95 ranges overlap.
 
-## Visual review
+Doubling the sample rate added 4.57 seconds to the median index time, about 33%. Both rates decode all 3,600 native frames. Decoding and reading timestamps alone took a median 9.05 seconds across three passes (8.92–9.20 s), about 65% of the 2 Hz build. Those passes excluded RGB conversion, preprocessing, embeddings, and index writes. Batch size stayed at 32 for all runs.
 
-| Query | Top result | Evidence in the frame |
-| --- | --- | --- |
-| Q01 | V1 at 47.0 s | Several rows of benches in the waiting room. |
-| Q02 | V2 at 18.5 s | Large white bus crossing the foreground. |
-| Q03 | V2 at 35.5 s | Cyclist between parked vehicles. |
-| Q04 | V1 at 8.5 s | Person seated at the end of the pink bench near the windows. |
-| Q05 | V2 at 19.0 s | The bus is still crossing. The requested pedestrian appears later. |
+## Frame preprocessing and visual comparison
 
-For Q05, the timeline shows a pedestrian moving left across the foreground at about 52 s, after the bus and cyclist have left the scene. A testable explanation is that the frame scorer rewards the visible bus named in the query. By itself each frame lacks evidence about what happened earlier. At 2 Hz, the five highest-scoring frames for Q05 were all during the bus crossing. Doubling the sampling rate changed the top result from 19.0 s to 20.767 s, still during the crossing. The later pedestrian was already represented at 2 Hz, so denser sampling did not address this failure.
+The submitted OpenCLIP transform resizes the shorter side to 224 pixels with bicubic interpolation, then takes the center 224 × 224 crop. On these 1920 × 1080 clips, that keeps about 56% of the image width and removes the left and right edges. The padding experiment scales the longer side to 224 pixels with bicubic interpolation and adds black bars above and below the resulting 224 × 126 image. Both methods use the same normalization, weights, queries, and 2 Hz timestamps.
+
+| Query | Crop at 2 Hz | Crop at 4 Hz | Pad at 2 Hz | Visual comparison |
+| --- | --- | --- | --- | --- |
+| Q01 | V1 · 47.000 s | V1 · 46.267 s | V1 · 46.500 s | All show rows of waiting-room benches. |
+| Q02 | V2 · 18.500 s | V2 · 18.267 s | V2 · 19.000 s | All show the bus crossing the foreground. |
+| Q03 | V2 · 35.500 s | V2 · 33.767 s | V2 · 30.500 s | Both crops show the rider between parked vehicles. Padding finds the rider at the far left, where the relation to the parked cars is less clear. |
+| Q04 | V1 · 8.500 s | V1 · 8.500 s | V1 · 10.500 s | All show someone seated on the pink bench near the windows. |
+| Q05 | V2 · 19.000 s | V2 · 20.767 s | V2 · 17.500 s | All return the foreground bus pass, before the pedestrian crossing. |
+
+At 4 Hz, Q01–Q03 changed timestamps and still showed the requested evidence. Q04 was identical and Q05 still failed. The submitted answers use the smaller 2 Hz crop index.
+
+## Q05 prompt experiment
+
+The exact V2 frame at 52.0 seconds scored 0.2004 and ranked **27th of 240** for the original question. The top five frames were all from the foreground bus pass. I rescored the same frames with three prompt variants.
+
+| Prompt | Top result | Rank of V2 at 52.0 s |
+| --- | --- | ---: |
+| Original question | V2 · 19.0 s, foreground bus | 27 |
+| “Show a pedestrian walking left across the foreground after the bicycle is gone.” | V2 · 35.5 s, cyclist | 8 |
+| “Show a pedestrian walking left across the foreground.” | V2 · 56.5 s, pedestrian | 2 |
+| “a pedestrian walking left across the foreground” | V2 · 52.0 s, pedestrian | 1 |
+
+Both pedestrian-only prompts retrieved the intended crossing. With the bus reference removed and the bicycle reference retained, the top result moved from the bus to the cyclist. This supports the explanation that the named objects attract the frame scorer even when the question says they have gone. A distant bus is still visible in the background of the pedestrian frames. Q05 remains a known failure in the submitted baseline.
+
+Run the [review script](../../scripts/stage1_review.py) to reproduce the comparison and collect all per-run timings.
+
+```powershell
+python -m scripts.stage1_review --videos AI2SEE_Stage_1/videos --queries AI2SEE_Stage_1/queries.json --out artifacts/stage1-review --diagnostic-id Q05 --reference-video V2 --reference-time 52 --probe 'Show a pedestrian walking left across the foreground.' --probe 'Show a pedestrian walking left across the foreground after the bicycle is gone.' --probe 'a pedestrian walking left across the foreground'
+```
 
 ## Agent log
 
 Asked the coding agent to build a persistent index using clip-relative timestamps. Checked the decoded timestamps on both supplied clips and on a variable-frame-rate test clip with a delayed stream start. Kept presentation-time sampling and retained the 2 Hz baseline after inspecting the denser run. The [answers](answers.json) and [contact sheet](contact-sheet.jpg) show those baseline results.
 
 Verified CPU fallback on two renamed excerpts and two new queries, using separate processes for indexing and searching. Search ran from a directory without footage and returned both expected renamed clip IDs in query order.
+
+Ran `python main.py index --videos videos --out index` and `python main.py search --index index --queries queries.json --out answers.json` verbatim from the checkout root. Both passed, and the resulting answers were byte-identical to the submitted file. [CHANGELOG.md](../../CHANGELOG.md) is tracked.
 
 Dataset attribution is in [CREDIT.txt](CREDIT.txt).

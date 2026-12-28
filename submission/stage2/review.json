@@ -1,0 +1,15 @@
+{
+  "Q01": {"baseline": "correct", "ranges": [["V1", 0, 60]]},
+  "Q02": {"baseline": "correct", "ranges": [["V2", 13, 23]]},
+  "Q03": {"baseline": "correct", "ranges": []},
+  "Q04": {"baseline": "correct", "ranges": [["V1", 0, 60]]},
+  "Q05": {"baseline": "wrong", "ranges": [["V2", 39, 43], ["V2", 45, 60]]},
+  "Q06": {"baseline": "correct", "ranges": [["V1", 0, 60]]},
+  "Q07": {"baseline": "correct", "ranges": [["V2", 0, 60]]},
+  "Q08": {"baseline": "wrong", "ranges": []},
+  "Q09": {"baseline": "correct", "ranges": []},
+  "Q10": {"baseline": "correct", "ranges": []},
+  "Q11": {"baseline": "needs my check", "ranges": []},
+  "Q12": {"baseline": "wrong", "ranges": [["V3", 43, 46.5]]},
+  "Q13": {"baseline": "correct", "ranges": []}
+}

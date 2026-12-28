@@ -8,15 +8,17 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .clip import MODEL, WEIGHT_REVISION, WEIGHTS, ClipEncoder
-from .frames import sampled_frames, video_paths
+from .frames import sampled_frames, video_paths, view_boxes
 
 
 INDEX_FILE = "frames.npz"
-INDEX_VERSION = 1
+INDEX_VERSION = 2
 
 
 @dataclass
 class FrameIndex:
+    """One row per view. The views of a frame are adjacent and share its video ID and time."""
+
     video_ids: np.ndarray
     times: np.ndarray
     embeddings: np.ndarray
@@ -68,6 +70,11 @@ class FrameIndex:
             raise ValueError(f"invalid frame data in {path}")
         return index
 
+    def frame_rows(self) -> np.ndarray:
+        """Return the first row of each frame."""
+        changed = (self.video_ids[1:] != self.video_ids[:-1]) | (self.times[1:] != self.times[:-1])
+        return np.flatnonzero(np.concatenate(([True], changed)))
+
     def match(self, row: int, score: float) -> dict:
         return {
             "video_id": str(self.video_ids[row]),
@@ -83,15 +90,18 @@ def build_index(videos: Path, output: Path, rate: int, batch_size: int, device: 
     setup_seconds = perf_counter() - setup_start
     start = perf_counter()
     video_ids, times, images, vectors = [], [], [], []
+    frames = 0
     for path in paths:
         first_row = len(times)
         for timestamp, image in sampled_frames(path, rate):
-            video_ids.append(path.stem)
-            times.append(timestamp)
-            images.append(image)
-            if len(images) == batch_size:
-                vectors.append(encoder.encode_images(images))
-                images.clear()
+            frames += 1
+            for box in view_boxes(image.width, image.height):
+                video_ids.append(path.stem)
+                times.append(timestamp)
+                images.append(image.crop(box))
+                if len(images) == batch_size:
+                    vectors.append(encoder.encode_images(images))
+                    images.clear()
         if len(times) == first_row:
             raise ValueError(f"no timestamped frames decoded from {path}")
     if images:
@@ -108,7 +118,8 @@ def build_index(videos: Path, output: Path, rate: int, batch_size: int, device: 
         "sample_hz": rate,
         "batch_size": batch_size,
         "videos": len(paths),
-        "frames_indexed": len(times),
+        "frames_indexed": frames,
+        "embeddings": len(times),
         "index_bytes": target.stat().st_size,
         "index_seconds": perf_counter() - start,
         "model_setup_seconds": setup_seconds,
@@ -137,19 +148,25 @@ def search_index(
         return [], {"queries": 0, "warm_query_ms_median": None, "warm_query_ms_p95": None}, []
 
     encoder = ClipEncoder(device)
+    frame_rows = index.frame_rows()
     index.embeddings @ encoder.encode_text(queries[0]["text"])
     answers, timings, top_matches = [], [], []
     for query in queries:
         start = perf_counter()
-        scores = index.embeddings @ encoder.encode_text(query["text"])
-        # Rows are in video ID and timestamp order, so argmax breaks ties consistently.
+        view_scores = index.embeddings @ encoder.encode_text(query["text"])
+        # A frame scores as well as its best view.
+        scores = np.maximum.reduceat(view_scores, frame_rows)
+        # Frames are in video ID and timestamp order, so argmax breaks ties consistently.
         winner = int(np.argmax(scores))
-        answers.append({"id": query["id"], "status": "FOUND", **index.match(winner, scores[winner])})
+        answers.append({
+            "id": query["id"], "status": "FOUND", **index.match(frame_rows[winner], scores[winner]),
+        })
         timings.append((perf_counter() - start) * 1000)
         if include_top_matches:
-            rows = np.argsort(-scores, kind="stable")[:5]
+            best = np.argsort(-scores, kind="stable")[:5]
             top_matches.append({
-                "id": query["id"], "matches": [index.match(row, scores[row]) for row in rows],
+                "id": query["id"],
+                "matches": [index.match(frame_rows[frame], scores[frame]) for frame in best],
             })
 
     metrics = {

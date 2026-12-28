@@ -1,9 +1,28 @@
 from collections.abc import Iterator
 from fractions import Fraction
+from math import ceil
 from pathlib import Path
 
 import av
 from PIL import Image
+
+
+TILE_SCALE = 2 / 3
+MIN_OVERLAP = 0.15
+
+
+def view_boxes(width: int, height: int) -> list[tuple[int, int, int, int]]:
+    """Return square crops: the center square, then overlapping tiles that cover the whole frame."""
+    short = min(width, height)
+    left, top = (width - short) // 2, (height - short) // 2
+    side = round(short * TILE_SCALE)
+
+    def starts(length: int) -> list[int]:
+        steps = ceil((length - side) / (side * (1 - MIN_OVERLAP)))
+        return [round(step * (length - side) / steps) for step in range(steps + 1)]
+
+    tiles = [(x, y, x + side, y + side) for y in starts(height) for x in starts(width)]
+    return [(left, top, left + short, top + short), *tiles]
 
 
 def video_paths(directory: Path) -> list[Path]:

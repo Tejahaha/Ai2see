@@ -3,27 +3,27 @@
     "totals": {
       "always_found": {
         "absent, found": 5,
-        "correct": 2,
-        "needs my check": 3
+        "correct": 3,
+        "wrong": 2
       },
       "cutoff": {
         "absent, found": 5,
-        "correct": 1,
-        "needs my check": 3,
-        "not found": 1
+        "correct": 2,
+        "not found": 1,
+        "wrong": 2
       },
       "checker": {
         "absent, found": 1,
         "absent, not found": 4,
         "correct": 3,
-        "needs my check": 1,
-        "not found": 1
+        "not found": 1,
+        "wrong": 1
       },
       "evidence_exists_but_cutoff_says_not_found": {
         "T01": "correct"
       },
       "evidence_exists_but_checker_says_not_found": {
-        "T06": "needs my check"
+        "T06": "correct"
       }
     },
     "queries": {
@@ -61,12 +61,12 @@
         "always_found": {
           "video_id": "V1",
           "time_s": 44.0,
-          "outcome": "needs my check"
+          "outcome": "wrong"
         },
         "cutoff": {
           "video_id": "V1",
           "time_s": 44.0,
-          "outcome": "needs my check"
+          "outcome": "wrong"
         },
         "checker": {
           "video_id": "V1",
@@ -110,12 +110,12 @@
         "always_found": {
           "video_id": "V2",
           "time_s": 15.5,
-          "outcome": "needs my check"
+          "outcome": "correct"
         },
         "cutoff": {
           "video_id": "V2",
           "time_s": 15.5,
-          "outcome": "needs my check"
+          "outcome": "correct"
         },
         "checker": {
           "outcome": "not found"
@@ -140,17 +140,17 @@
         "always_found": {
           "video_id": "V3",
           "time_s": 7.5,
-          "outcome": "needs my check"
+          "outcome": "wrong"
         },
         "cutoff": {
           "video_id": "V3",
           "time_s": 7.5,
-          "outcome": "needs my check"
+          "outcome": "wrong"
         },
         "checker": {
           "video_id": "V3",
           "time_s": 7.5,
-          "outcome": "needs my check"
+          "outcome": "wrong"
         }
       },
       "T09": {

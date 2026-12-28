@@ -14,8 +14,8 @@
       "checker": {
         "borderline": 1,
         "correct": 5,
-        "needs my check": 1,
         "not found": 4,
+        "unclear": 1,
         "wrong": 2
       },
       "evidence_exists_but_cutoff_says_not_found": {},
@@ -188,7 +188,7 @@
         "checker": {
           "video_id": "V3",
           "time_s": 31.0,
-          "outcome": "needs my check"
+          "outcome": "unclear"
         }
       },
       "Q11": {

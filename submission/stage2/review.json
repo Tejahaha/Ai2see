@@ -8,7 +8,7 @@
   "Q07": {"ranges": [["V2", 0, 60]]},
   "Q08": {"frames": [["V4", 11.5, "wrong"], ["V3", 25, "correct"], ["V3", 34, "correct"]]},
   "Q09": {"frames": [["V4", 21, "correct"], ["V4", 5.5, "correct"], ["V4", 12, "correct"]]},
-  "Q10": {"frames": [["V3", 0, "correct"], ["V3", 44.5, "wrong"], ["V3", 36, "wrong"]]},
+  "Q10": {"frames": [["V3", 0, "correct"], ["V3", 44.5, "wrong"], ["V3", 36, "wrong"], ["V3", 31, "unclear"]]},
   "Q11": {"ranges": [["V4", 26.5, 35]], "elsewhere": "wrong"},
   "Q12": {"ranges": [["V3", 43, 46.5]], "elsewhere": "wrong"},
   "Q13": {"ranges": [["V4", 9, 10.5]], "elsewhere": "wrong"}

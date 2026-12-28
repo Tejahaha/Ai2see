@@ -1,0 +1,14 @@
+{
+  "C29": {"frames": [["V4", 30.5, "wrong"], ["V1", 3.5, "correct"], ["V4", 29.5, "wrong"]]},
+  "C30": {"frames": [["V1", 46.0, "correct"], ["V1", 47.0, "correct"], ["V1", 46.5, "correct"]]},
+  "C31": {"frames": [["V2", 13.0, "correct"], ["V2", 12.5, "correct"], ["V2", 11.5, "correct"]]},
+  "C32": {"frames": [["V3", 9.5, "correct"], ["V3", 35.5, "correct"], ["V3", 52.0, "correct"]]},
+  "C33": {"frames": [["V4", 11.5, "correct"], ["V4", 12.5, "correct"], ["V4", 31.5, "correct"]]},
+  "C34": {"frames": [["V4", 10.5, "correct"], ["V4", 10.0, "correct"], ["V4", 20.0, "correct"]]},
+  "C35": {"evidence": "absent"},
+  "C36": {"evidence": "absent"},
+  "C37": {"evidence": "absent"},
+  "C38": {"evidence": "absent"},
+  "C39": {"evidence": "absent"},
+  "C40": {"evidence": "absent"}
+}

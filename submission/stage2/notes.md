@@ -1,12 +1,12 @@
 # Stage 2 · Search for details
 
-I made two changes, one at a time: overlapping tiles, then the SigLIP2 model on the same tiles.
+I made two changes, one at a time: overlapping tiles, then the SigLIP2 model on the same tiles. **Every SigLIP2 result below includes the tiles.** SigLIP2 on the center crop alone was not tested.
 
 | Version | Correct | Borderline | Wrong |
 | --- | ---: | ---: | ---: |
-| Baseline | 8 of 13 | 0 | 5 |
-| Tiles, same model | 8 of 13 | 0 | 5 |
-| Tiles + SigLIP2 (current) | 8 of 13 | 1 | 4 |
+| Baseline: CLIP, center crop only | 8 of 13 | 0 | 5 |
+| CLIP + tiles | 8 of 13 | 0 | 5 |
+| SigLIP2 + tiles (current) | 8 of 13 | 1 | 4 |
 
 **Accuracy is about level with the baseline, and Q12, the miss I investigated, is still wrong.** The current version fixes Q05 and Q08, breaks Q10 and leaves Q03 borderline. Compared with the baseline, it takes 18.5 s longer to index the four minutes of video (43.2 s against 24.7 s), its index is about ten times larger (10.38 MB against 0.99 MB), and its weight file is 0.9 GB larger.
 
@@ -60,7 +60,7 @@ The center crop covers x from 420 to 1500, so it cuts off the left 50 of the tab
 
 I judged the frames by eye. For Q05, Q11, Q12 and Q13, any frame outside the moments I confirmed counts as wrong.
 
-| Query | Baseline | Tiles, same model | Tiles + SigLIP2 (current) |
+| Query | Baseline | CLIP + tiles | SigLIP2 + tiles (current) |
 | --- | --- | --- | --- |
 | Q01 | V1 47.0, correct | V1 47.0, correct | V1 51.0, correct |
 | Q02 | V2 18.5, correct | V2 16.0, correct | V2 16.5, correct |
@@ -76,11 +76,19 @@ I judged the frames by eye. For Q05, Q11, Q12 and Q13, any frame outside the mom
 | Q12 | V3 8.0, wrong | V3 35.0, wrong | V3 53.0, wrong |
 | Q13 | V4 58.0, wrong | V4 51.5, wrong | V4 39.0, wrong |
 
-Ranks of the same frames before and after are in [tiles/comparison.json](tiles/comparison.json), [siglip2/comparison.json](siglip2/comparison.json) and [siglip2/comparison-with-tiles.json](siglip2/comparison-with-tiles.json). Contact sheets are in [before/](before/contact-sheet.jpg), [tiles/](tiles/contact-sheet.jpg) and [siglip2/](siglip2/contact-sheet.jpg).
+Each comparison file lists the same frames in two versions, with their ranks and my verdicts:
 
-**Tiles alone made no net difference.** They fixed Q08 and broke Q10.
+| File | Before | After |
+| --- | --- | --- |
+| [clip-with-tiles/compared-with-baseline.json](clip-with-tiles/compared-with-baseline.json) | Baseline | CLIP + tiles |
+| [siglip2-with-tiles/compared-with-baseline.json](siglip2-with-tiles/compared-with-baseline.json) | Baseline | SigLIP2 + tiles |
+| [siglip2-with-tiles/compared-with-clip-with-tiles.json](siglip2-with-tiles/compared-with-clip-with-tiles.json) | CLIP + tiles | SigLIP2 + tiles |
 
-**SigLIP2 stays.** Compared with tiles alone, it fixes Q05, and Q03 drops from correct to borderline. Compared with the baseline, it fixes Q05 and Q08, breaks Q10, and Q03 drops to borderline. I kept it because it covers the whole frame, which the baseline does not, and because it ranks the right Q12 moment higher: 21st, against 91st for the baseline and 110th for tiles alone. A benefit on unseen videos is not proven.
+Contact sheets: [baseline](baseline/contact-sheet.jpg), [CLIP + tiles](clip-with-tiles/contact-sheet.jpg) and [SigLIP2 + tiles](siglip2-with-tiles/contact-sheet.jpg).
+
+**CLIP + tiles made no net difference.** They fixed Q08 and broke Q10.
+
+**SigLIP2 + tiles stays.** Compared with CLIP + tiles, it fixes Q05, and Q03 drops from correct to borderline. Compared with the baseline, it fixes Q05 and Q08, breaks Q10, and Q03 drops to borderline. I kept it because it covers the whole frame, which the baseline does not, and because it ranks the right Q12 moment higher: 21st, against 91st for the baseline and 110th for CLIP + tiles. A benefit on unseen videos is not proven.
 
 **Q10 is wrong at both 36.0 s and 44.5 s.** The person in red stands behind the chairs, with chairs still to their left. "Left" is read from the camera's view for every query.
 
@@ -88,9 +96,9 @@ Ranks of the same frames before and after are in [tiles/comparison.json](tiles/c
 
 | Prediction | Outcome |
 | --- | --- |
-| Frames of him at the table rank higher | **Wrong for tiles.** The best confirmed frame fell from rank 91 to 110. With SigLIP2 it rose to 21. |
-| One of them may become the top result | No. SigLIP2 returns him at the table at 53.0 s, outside the confirmed 43.0 to 46.5 s. |
-| It may pick a moment when he is standing there | Close. SigLIP2 picks a moment when he is at the table but reaching toward the dustbin. |
+| Frames of him at the table rank higher | **Wrong for CLIP + tiles.** The best confirmed frame fell from rank 91 to 110. With SigLIP2 + tiles it rose to 21. |
+| One of them may become the top result | No. SigLIP2 + tiles returns him at the table at 53.0 s, outside the confirmed 43.0 to 46.5 s. |
+| It may pick a moment when he is standing there | Close. SigLIP2 + tiles picks a moment when he is at the table but reaching toward the dustbin. |
 | Tiles may hurt Q10 | Yes, in both versions. |
 | About 42 s to index and 3,360 embeddings | 39.5 s and 3,360 embeddings |
 
@@ -100,7 +108,7 @@ Ranks of the same frames before and after are in [tiles/comparison.json](tiles/c
 
 Median of three alternating rounds on an RTX 5050 Laptop GPU, with 130 searches per round. All values are in [timings.json](timings.json).
 
-| | Baseline | Tiles | Tiles + SigLIP2 |
+| | Baseline | CLIP + tiles | SigLIP2 + tiles |
 | --- | ---: | ---: | ---: |
 | Embeddings | 480 | 3,360 | 3,360 |
 | Index time | 24.7 s | 39.5 s | 43.2 s |
@@ -122,6 +130,7 @@ Query times varied by about 1 ms between rounds, so those differences mean littl
 - **Q07** is still luck. The hydrant is near x = 139, and the winning view is a center crop that starts at x = 420.
 - Every query returns `FOUND`, even if the evidence is not in any video.
 - I compared versions on the same 13 queries I report, with no separate test set.
+- Not tested: SigLIP2 without tiles, so I cannot say how much of its result depends on them.
 - Not tested: Python versions other than 3.13, systems other than Windows, and a fresh install with the GPU build of PyTorch.
 
 ## Reproduce
@@ -132,7 +141,7 @@ python main.py search --index index --queries submission/stage2/queries.json --o
 python -m unittest discover -s tests -v
 ```
 
-The baseline is the tag `stage-1`, tiles alone are commit `f9f5ffb`, and SigLIP2 is commit `309bfd7`. To compare versions, run `scripts/stage2_compare.py rank` from a checkout of each, then `compare`. My verdicts are in [review.json](review.json), which only that script reads.
+The baseline is the tag `stage-1`, CLIP + tiles is commit `f9f5ffb`, and SigLIP2 + tiles is commit `309bfd7`. To compare versions, run `scripts/stage2_compare.py rank` from a checkout of each, then `compare`. My verdicts are in [review.json](review.json), which only that script reads.
 
 ## Agent log
 

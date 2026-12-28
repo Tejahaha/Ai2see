@@ -28,7 +28,7 @@
         7.24
       ]
     },
-    "tiles": {
+    "clip-with-tiles": {
       "index_seconds": [
         40.0,
         39.47,
@@ -54,7 +54,7 @@
         6.91
       ]
     },
-    "siglip2": {
+    "siglip2-with-tiles": {
       "index_seconds": [
         45.82,
         43.16,

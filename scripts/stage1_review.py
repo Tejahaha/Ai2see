@@ -15,18 +15,18 @@ from video_retrieval.frames import sampled_frames, timed_frames, video_paths
 from video_retrieval.retrieval import FrameIndex, build_index, read_queries, search_index
 
 
-def pad_index(videos: Path, encoder: ClipEncoder) -> FrameIndex:
+def pad_index(videos: Path, encoder: ClipEncoder, rate: int) -> FrameIndex:
     config = get_model_preprocess_cfg(encoder.model)
     config.update(resize_mode="longest", fill_color=0)
     encoder.preprocess = image_transform_v2(PreprocessCfg(**config), is_train=False)
     video_ids, times, vectors = [], [], []
     for path in video_paths(videos):
-        for batch in batched(sampled_frames(path, 2), 32):
+        for batch in batched(sampled_frames(path, rate), 32):
             timestamps, images = zip(*batch)
             video_ids.extend([path.stem] * len(batch))
             times.extend(timestamps)
             vectors.append(encoder.encode_images(list(images)))
-    return FrameIndex(np.asarray(video_ids), np.asarray(times), np.concatenate(vectors), 2)
+    return FrameIndex(np.asarray(video_ids), np.asarray(times), np.concatenate(vectors), rate)
 
 
 def rank(index: FrameIndex, encoder: ClipEncoder, query: dict, reference: int | None = None) -> dict:
@@ -41,6 +41,18 @@ def rank(index: FrameIndex, encoder: ClipEncoder, query: dict, reference: int | 
             "candidate_count": len(order),
         }
     return result
+
+
+def compare_padding(videos: Path, output: Path, queries: list[dict], encoder: ClipEncoder) -> dict[int, list[dict]]:
+    answers = {}
+    for rate, filename in ((2, "pad-answers.json"), (4, "pad-4-answers.json")):
+        crop = FrameIndex.load(output / f"crop-{rate}")
+        padded = pad_index(videos, encoder, rate)
+        if not np.array_equal(crop.times, padded.times) or not np.array_equal(crop.video_ids, padded.video_ids):
+            raise RuntimeError(f"crop and pad must contain the same frame timestamps at {rate} Hz")
+        answers[rate] = [rank(padded, encoder, query) for query in queries]
+        write_json(output / filename, answers[rate])
+    return answers
 
 
 def main() -> None:
@@ -85,12 +97,11 @@ def main() -> None:
         {"text": text, **rank(crop, encoder, {"id": diagnostic["id"], "text": text}, reference)}
         for text in [diagnostic["text"], *args.probe]
     ]
-    padded = pad_index(args.videos, encoder)
-    if not np.array_equal(crop.times, padded.times) or not np.array_equal(crop.video_ids, padded.video_ids):
-        raise RuntimeError("crop and pad indexes must contain the same frame timestamps")
-    pad_answers = [rank(padded, encoder, query) for query in queries]
-    write_json(args.out / "pad-answers.json", pad_answers)
-    results = {"builds": builds, "decode_only": decodes, "crop": crop_answers, "pad": pad_answers, "probes": probes}
+    padded = compare_padding(args.videos, args.out, queries, encoder)
+    results = {
+        "builds": builds, "decode_only": decodes, "crop": crop_answers,
+        "pad": padded[2], "pad_4": padded[4], "probes": probes,
+    }
     write_json(args.out / "review.json", results)
 
 

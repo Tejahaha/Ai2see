@@ -14,7 +14,7 @@ python main.py contact-sheet --videos AI2SEE_Stage_1/videos --answers submission
 
 The run used OpenCLIP 3.2.0, `ViT-B-32-quickgelu` with the `openai` weights, float32 inference, and an image batch size of 32. The device was an NVIDIA GeForce RTX 5050 Laptop GPU with PyTorch 2.10.0+cu128. The loader passes the pinned revision to `hf_hub_download` on a cache miss. This run reused a local weight file whose SHA-256 matched the published file at that revision. [Pinned weight revision](https://huggingface.co/timm/vit_base_patch32_clip_224.openai/tree/a6f597a30f7b82c51704746581f9a4e41421e878) · [OpenCLIP](https://github.com/mlfoundations/open_clip)
 
-## Repeated timings
+## Repeated center-crop timings
 
 | Sample rate | Frames indexed | Index bytes | Index time, median (range) | Warm median | Warm p95, median (range) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -27,17 +27,17 @@ Doubling the sample rate added 4.57 seconds to the median index time, about 33%.
 
 ## Frame preprocessing and visual comparison
 
-The submitted OpenCLIP transform resizes the shorter side to 224 pixels with bicubic interpolation, then takes the center 224 × 224 crop. On these 1920 × 1080 clips, that keeps about 56% of the image width. Events at the left and right edges can be cropped out and missed. The padding experiment scales the longer side to 224 pixels with bicubic interpolation and adds black bars above and below the resulting 224 × 126 image. Both methods use the same normalization, weights, queries, and 2 Hz timestamps.
+The submitted OpenCLIP transform resizes the shorter side to 224 pixels with bicubic interpolation, then takes the center 224 × 224 crop. On these 1920 × 1080 clips, that keeps about 56% of the image width. Events at the left and right edges can be cropped out and missed. The padding experiment scales the longer side to 224 pixels with bicubic interpolation and adds black bars above and below the resulting 224 × 126 image. Crop and pad use the same normalization, weights, and queries. At each sampling rate, both modes score the same frame timestamps.
 
-| Query | Crop at 2 Hz | Crop at 4 Hz | Pad at 2 Hz | Visual comparison |
-| --- | --- | --- | --- | --- |
-| Q01 | V1 · 47.000 s | V1 · 46.267 s | V1 · 46.500 s | All show rows of waiting-room benches. |
-| Q02 | V2 · 18.500 s | V2 · 18.267 s | V2 · 19.000 s | All show the bus crossing the foreground. |
-| Q03 | V2 · 35.500 s | V2 · 33.767 s | V2 · 30.500 s | Both crops show the rider between parked vehicles. Padding finds the rider at the far left, where the relation to the parked cars is less clear. |
-| Q04 | V1 · 8.500 s | V1 · 8.500 s | V1 · 10.500 s | All show someone seated on the pink bench near the windows. |
-| Q05 | V2 · 19.000 s | V2 · 20.767 s | V2 · 17.500 s | All return the foreground bus pass, before the pedestrian crossing. |
+| Query | Crop at 2 Hz | Crop at 4 Hz | Pad at 2 Hz | Pad at 4 Hz | Visual comparison |
+| --- | --- | --- | --- | --- | --- |
+| Q01 | V1 · 47.000 s | V1 · 46.267 s | V1 · 46.500 s | V1 · 46.267 s | All show rows of waiting-room benches. |
+| Q02 | V2 · 18.500 s | V2 · 18.267 s | V2 · 19.000 s | V2 · 18.767 s | All show the bus crossing the foreground. |
+| Q03 | V2 · 35.500 s | V2 · 33.767 s | V2 · 30.500 s | V2 · 30.267 s | Both crops show the rider between parked vehicles. Both padded runs find the rider at the far left, where the relation to the parked cars is less clear. |
+| Q04 | V1 · 8.500 s | V1 · 8.500 s | V1 · 10.500 s | V1 · 10.500 s | All show someone seated on the pink bench near the windows. |
+| Q05 | V2 · 19.000 s | V2 · 20.767 s | V2 · 17.500 s | V2 · 17.500 s | All return the foreground bus pass, before the pedestrian crossing. |
 
-I kept the center crop because padding produced no improvement on the five supplied queries, and the crop made it clearer that the cyclist in Q03 was between parked vehicles. At 4 Hz, Q01–Q03 changed timestamps and still showed the requested evidence. Q04 was identical and Q05 still failed. The submitted answers use the smaller 2 Hz crop index.
+The initial comparison varied one factor at a time: 2 Hz crop versus 2 Hz pad tested resizing, and 2 Hz crop versus 4 Hz crop tested sampling. The 4 Hz padded run completes the comparison and leads to the same visual judgments as 2 Hz padding. I kept the center crop because padding produced no improvement on the five supplied queries, and the crop made it clearer that the cyclist in Q03 was between parked vehicles. With the 4 Hz crop, Q01–Q03 changed timestamps and still showed the requested evidence. Q04 was identical and Q05 still failed. The submitted answers use the smaller 2 Hz crop index.
 
 I judged four of the five submitted answers correct by eye. This review used the supplied queries only, with no separate test set.
 
@@ -51,7 +51,7 @@ V2 at 18.5 s shows the bus near the middle of the frame. It crosses the foregrou
 
 ### Q03 · Cyclist and crop coverage
 
-V2 at 35.5 s shows the cyclist riding between parked cars. At the padded result of 30.5 s, the cyclist is in the open lane with a parked car close on one side, so the requested relation is borderline. Around 30 s, the cyclist is at the far left, outside the center crop. The cyclist moves into the crop later and the baseline finds that later moment. A short action that stays outside the crop can be missed altogether.
+V2 at 35.5 s shows the cyclist riding between parked cars. At both padded results, 30.5 s and 30.267 s, the cyclist is in the open lane with a parked car close on one side, so the requested relation is borderline. Around 30 s, the cyclist is at the far left, outside the center crop. The cyclist moves into the crop later and the baseline finds that later moment. A short action that stays outside the crop can be missed altogether.
 
 ### Q04 · Seated person
 

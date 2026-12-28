@@ -209,7 +209,7 @@ def search_index(
     start = perf_counter()
     checker = Checker(device)
     setup_seconds = perf_counter() - start
-    show_progress(f"Checking up to {CHECKED_FRAMES} frames per query on the {checker.device.upper()}.")
+    show_progress(f"Checking up to {CHECKED_FRAMES} frames per query on the {'GPU' if checker.device == 'cuda' else 'CPU'}.")
     answers, timings, top_matches, checked = [], [], [], 0
     for place, (query, best) in enumerate(zip(queries, ranked), start=1):
         start = perf_counter()

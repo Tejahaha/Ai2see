@@ -57,8 +57,8 @@
     "id": "Q10",
     "status": "FOUND",
     "video_id": "V3",
-    "time_s": 31.0,
-    "score": 0.1978708654642105
+    "time_s": 36.0,
+    "score": 0.1990196853876114
   },
   {
     "id": "Q11",
@@ -66,10 +66,7 @@
   },
   {
     "id": "Q12",
-    "status": "FOUND",
-    "video_id": "V3",
-    "time_s": 53.0,
-    "score": 0.1621643304824829
+    "status": "NOT_FOUND"
   },
   {
     "id": "Q13",

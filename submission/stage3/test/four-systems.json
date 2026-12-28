@@ -12,15 +12,25 @@
         "not found": 1,
         "wrong": 2
       },
-      "checker": {
+      "first_checker": {
         "absent, found": 1,
         "absent, not found": 4,
         "correct": 3,
         "not found": 1,
         "wrong": 1
       },
+      "checker": {
+        "absent, found": 1,
+        "absent, not found": 4,
+        "correct": 2,
+        "not found": 1,
+        "wrong": 2
+      },
       "evidence_exists_but_cutoff_says_not_found": {
         "T01": "correct"
+      },
+      "evidence_exists_but_first_checker_says_not_found": {
+        "T06": "correct"
       },
       "evidence_exists_but_checker_says_not_found": {
         "T06": "correct"
@@ -35,6 +45,11 @@
         },
         "cutoff": {
           "outcome": "not found"
+        },
+        "first_checker": {
+          "video_id": "V2",
+          "time_s": 35.0,
+          "outcome": "correct"
         },
         "checker": {
           "video_id": "V2",
@@ -53,6 +68,9 @@
           "time_s": 18.0,
           "outcome": "absent, found"
         },
+        "first_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -68,10 +86,15 @@
           "time_s": 44.0,
           "outcome": "wrong"
         },
-        "checker": {
+        "first_checker": {
           "video_id": "V1",
           "time_s": 25.0,
           "outcome": "correct"
+        },
+        "checker": {
+          "video_id": "V1",
+          "time_s": 44.0,
+          "outcome": "wrong"
         }
       },
       "T04": {
@@ -81,6 +104,11 @@
           "outcome": "absent, found"
         },
         "cutoff": {
+          "video_id": "V4",
+          "time_s": 1.0,
+          "outcome": "absent, found"
+        },
+        "first_checker": {
           "video_id": "V4",
           "time_s": 1.0,
           "outcome": "absent, found"
@@ -102,6 +130,9 @@
           "time_s": 7.5,
           "outcome": "absent, found"
         },
+        "first_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -116,6 +147,9 @@
           "video_id": "V2",
           "time_s": 15.5,
           "outcome": "correct"
+        },
+        "first_checker": {
+          "outcome": "not found"
         },
         "checker": {
           "outcome": "not found"
@@ -132,6 +166,9 @@
           "time_s": 1.5,
           "outcome": "absent, found"
         },
+        "first_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -143,6 +180,11 @@
           "outcome": "wrong"
         },
         "cutoff": {
+          "video_id": "V3",
+          "time_s": 7.5,
+          "outcome": "wrong"
+        },
+        "first_checker": {
           "video_id": "V3",
           "time_s": 7.5,
           "outcome": "wrong"
@@ -164,6 +206,9 @@
           "time_s": 32.5,
           "outcome": "absent, found"
         },
+        "first_checker": {
+          "outcome": "absent, not found"
+        },
         "checker": {
           "outcome": "absent, not found"
         }
@@ -175,6 +220,11 @@
           "outcome": "correct"
         },
         "cutoff": {
+          "video_id": "V1",
+          "time_s": 59.0,
+          "outcome": "correct"
+        },
+        "first_checker": {
           "video_id": "V1",
           "time_s": 59.0,
           "outcome": "correct"

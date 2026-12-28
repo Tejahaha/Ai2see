@@ -9,7 +9,7 @@
   "videos": 4,
   "frames_indexed": 480,
   "embeddings": 3360,
-  "index_bytes": 99457287,
-  "index_seconds": 56.10048979986459,
-  "model_setup_seconds": 6.464421400101855
+  "index_bytes": 183967070,
+  "index_seconds": 44.24324769992381,
+  "model_setup_seconds": 5.987342400010675
 }

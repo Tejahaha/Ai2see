@@ -1,4 +1,4 @@
-"""Choose the checker's threshold on the calibration queries, then compare three systems.
+"""Choose the checker's first threshold on the calibration queries, then compare four systems.
 
 `calibrate` belongs to the first round. Run it at commit 7f08c30. It scores the frames that the search would check, with the search's own code and stored images.
 The rule is the one from the trial, fixed before scoring: the threshold may lose at most one genuine match
@@ -6,7 +6,8 @@ and then rejects as many false requests as possible. Fewer lost matches break a 
 between two neighboring scores. Go only if at least 9 of 14 false requests are rejected and at most 1
 genuine match is lost.
 
-`compare` judges always answering FOUND, the old score cutoff and the checker on the same frames.
+`compare` judges always answering FOUND, the old score cutoff, the first checker settings and the final ones.
+With --labels it also counts the pairs in which both answers are right.
 The human reviews are used here and never by the search.
 """
 
@@ -23,6 +24,7 @@ from stage2_compare import read, verdict
 
 
 OLD_CUTOFF = 0.1085
+SYSTEMS = ("always_found", "cutoff", "first_checker", "checker")
 
 
 def returned(matches: list[dict], threshold: float) -> dict | None:
@@ -75,13 +77,14 @@ def judge(review: dict, answer: dict | None) -> str:
     return verdict(review, answer["video_id"], answer["time_s"])
 
 
-def compare(answers: list[dict], top_matches: list[dict], reviews: dict) -> dict:
-    checked = {answer["id"]: answer for answer in answers}
+def compare(answers: list[dict], first: list[dict], top_matches: list[dict], reviews: dict, labels: dict) -> dict:
+    checked, earlier = ({answer["id"]: answer for answer in one} for one in (answers, first))
     rows = {}
     for query in (query for query in top_matches if query["id"] in reviews):
         name, best = query["id"], query["matches"][0]
         systems = {
-            "always_found": best, "cutoff": best if best["score"] >= OLD_CUTOFF else None, "checker": checked[name],
+            "always_found": best, "cutoff": best if best["score"] >= OLD_CUTOFF else None,
+            "first_checker": earlier[name], "checker": checked[name],
         }
         rows[name] = {
             system: {**({key: match[key] for key in ("video_id", "time_s")} if match and "time_s" in match else {}),
@@ -90,11 +93,18 @@ def compare(answers: list[dict], top_matches: list[dict], reviews: dict) -> dict
         }
     totals = {
         system: dict(sorted(Counter(row[system]["outcome"] for row in rows.values()).items()))
-        for system in ("always_found", "cutoff", "checker")
+        for system in SYSTEMS
     }
-    for system in ("cutoff", "checker"):
+    for system in SYSTEMS[1:]:
         lost = {name: row["always_found"]["outcome"] for name, row in rows.items() if row[system]["outcome"] == "not found"}
         totals[f"evidence_exists_but_{system}_says_not_found"] = lost
+    if labels:
+        pairs = {}
+        for name, row in rows.items():
+            for system in SYSTEMS:
+                right = row[system]["outcome"] in ("correct", "absent, not found")
+                pairs.setdefault(labels[name]["pair"], {}).setdefault(system, []).append(right)
+        totals["pairs_right"] = {system: [pair for pair in pairs if all(pairs[pair][system])] for system in SYSTEMS}
     return {"totals": totals, "queries": rows}
 
 
@@ -102,11 +112,12 @@ def main() -> None:
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     calibration, comparison = commands.add_parser("calibrate"), commands.add_parser("compare")
-    for command, names in ((calibration, ("index", "queries", "review")), (comparison, ("answers", "top-matches"))):
+    for command, names in ((calibration, ("index", "queries", "review")), (comparison, ("answers", "first", "top-matches"))):
         for name in (*names, "out"):
             command.add_argument(f"--{name}", type=Path, required=True)
     calibration.add_argument("--device", default="auto")
     comparison.add_argument("--review", type=Path, nargs="+", required=True, help="One file per group.")
+    comparison.add_argument("--labels", type=Path, help="Labels with a pair number for each request.")
     args = parser.parse_args()
 
     if args.command == "calibrate":
@@ -114,7 +125,10 @@ def main() -> None:
         print(json.dumps(result["chosen"]))
     else:
         result = {
-            path.as_posix(): compare(read(args.answers), read(args.top_matches), read(path)) for path in args.review
+            path.as_posix(): compare(
+                read(args.answers), read(args.first), read(args.top_matches), read(path),
+                read(args.labels) if args.labels else {},
+            ) for path in args.review
         }
         for name, group in result.items():
             print(name, json.dumps(group["totals"], indent=1))

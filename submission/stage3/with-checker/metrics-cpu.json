@@ -3,11 +3,11 @@
   "device_name": "CPU",
   "checker_device": "cpu",
   "checker_peak_gpu_gb": null,
-  "queries": 20,
-  "frames_checked": 39,
-  "checker_setup_seconds": 0.8171093000564724,
-  "ranking_ms_median": 36.937850061804056,
-  "query_ms_median": 13206.490200012922,
-  "query_ms_p95": 26547.71969023859,
-  "query_ms_max": 28218.587099807337
+  "queries": 5,
+  "frames_checked": 9,
+  "checker_setup_seconds": 0.7350449999794364,
+  "ranking_ms_median": 34.68909999355674,
+  "query_ms_median": 16606.822200119495,
+  "query_ms_p95": 42935.97293989733,
+  "query_ms_max": 43267.651399830356
 }

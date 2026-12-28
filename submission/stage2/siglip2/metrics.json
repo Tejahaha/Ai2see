@@ -1,0 +1,24 @@
+{
+  "index": {
+    "model": "ViT-B-32-SigLIP2-256",
+    "weights": "webli",
+    "weight_revision": "cd1efb47643f2794413dd79ef24397c175032780",
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "sample_hz": 2,
+    "batch_size": 32,
+    "videos": 4,
+    "frames_indexed": 480,
+    "embeddings": 3360,
+    "index_bytes": 10377968,
+    "index_seconds": 44.01839560014196,
+    "model_setup_seconds": 5.142334199976176
+  },
+  "search": {
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "queries": 13,
+    "warm_query_ms_median": 5.156700033694506,
+    "warm_query_ms_p95": 5.724140116944909
+  }
+}

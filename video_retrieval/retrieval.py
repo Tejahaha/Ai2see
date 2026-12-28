@@ -7,7 +7,7 @@ from zipfile import BadZipFile
 
 import numpy as np
 
-from .clip import MODEL, WEIGHT_REVISION, WEIGHTS, ClipEncoder
+from .clip import EMBEDDING_SIZE, MODEL, WEIGHT_REVISION, WEIGHTS, ClipEncoder
 from .frames import sampled_frames, video_paths, view_boxes
 
 
@@ -63,7 +63,7 @@ class FrameIndex:
         if (
             count == 0 or index.video_ids.shape != (count,) or index.video_ids.dtype.kind != "U"
             or index.times.shape != (count,) or index.times.dtype.kind != "f"
-            or index.embeddings.shape != (count, 512) or index.embeddings.dtype != np.float32
+            or index.embeddings.shape != (count, EMBEDDING_SIZE) or index.embeddings.dtype != np.float32
             or not np.isfinite(index.times).all() or np.any(index.times < 0)
             or not np.isfinite(index.embeddings).all() or index.sample_hz < 1
         ):

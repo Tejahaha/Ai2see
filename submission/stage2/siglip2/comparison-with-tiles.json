@@ -1,0 +1,1139 @@
+[
+  {
+    "id": "Q01",
+    "before": {
+      "video_id": "V1",
+      "time_s": 47.0,
+      "rank_before": 1,
+      "rank_after": 33,
+      "verdict": "correct"
+    },
+    "after": {
+      "video_id": "V1",
+      "time_s": 51.0,
+      "rank_before": 143,
+      "rank_after": 1,
+      "verdict": "correct"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V1",
+        "time_s": 47.0,
+        "rank_before": 1,
+        "rank_after": 33
+      },
+      {
+        "video_id": "V1",
+        "time_s": 39.0,
+        "rank_before": 2,
+        "rank_after": 88
+      },
+      {
+        "video_id": "V1",
+        "time_s": 44.0,
+        "rank_before": 3,
+        "rank_after": 58
+      },
+      {
+        "video_id": "V3",
+        "time_s": 5.0,
+        "rank_before": 4,
+        "rank_after": 182
+      },
+      {
+        "video_id": "V3",
+        "time_s": 18.0,
+        "rank_before": 5,
+        "rank_after": 270
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V1",
+        "time_s": 51.0,
+        "rank_before": 143,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V1",
+        "time_s": 48.5,
+        "rank_before": 109,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V1",
+        "time_s": 50.0,
+        "rank_before": 26,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V1",
+        "time_s": 50.5,
+        "rank_before": 32,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V1",
+        "time_s": 51.5,
+        "rank_before": 312,
+        "rank_after": 5
+      }
+    ],
+    "best_correct_frame_before": {
+      "video_id": "V1",
+      "time_s": 47.0,
+      "rank_before": 1,
+      "rank_after": 33
+    },
+    "best_correct_frame_after": {
+      "video_id": "V1",
+      "time_s": 51.0,
+      "rank_before": 143,
+      "rank_after": 1
+    }
+  },
+  {
+    "id": "Q02",
+    "before": {
+      "video_id": "V2",
+      "time_s": 16.0,
+      "rank_before": 1,
+      "rank_after": 13,
+      "verdict": "correct"
+    },
+    "after": {
+      "video_id": "V2",
+      "time_s": 16.5,
+      "rank_before": 8,
+      "rank_after": 1,
+      "verdict": "correct"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V2",
+        "time_s": 16.0,
+        "rank_before": 1,
+        "rank_after": 13
+      },
+      {
+        "video_id": "V2",
+        "time_s": 18.5,
+        "rank_before": 2,
+        "rank_after": 9
+      },
+      {
+        "video_id": "V2",
+        "time_s": 20.0,
+        "rank_before": 3,
+        "rank_after": 18
+      },
+      {
+        "video_id": "V2",
+        "time_s": 18.0,
+        "rank_before": 4,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V2",
+        "time_s": 19.0,
+        "rank_before": 5,
+        "rank_after": 4
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V2",
+        "time_s": 16.5,
+        "rank_before": 8,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V2",
+        "time_s": 18.0,
+        "rank_before": 4,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V2",
+        "time_s": 21.5,
+        "rank_before": 13,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V2",
+        "time_s": 19.0,
+        "rank_before": 5,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V2",
+        "time_s": 19.5,
+        "rank_before": 7,
+        "rank_after": 5
+      }
+    ],
+    "best_correct_frame_before": {
+      "video_id": "V2",
+      "time_s": 16.0,
+      "rank_before": 1,
+      "rank_after": 13
+    },
+    "best_correct_frame_after": {
+      "video_id": "V2",
+      "time_s": 16.5,
+      "rank_before": 8,
+      "rank_after": 1
+    }
+  },
+  {
+    "id": "Q03",
+    "before": {
+      "video_id": "V2",
+      "time_s": 34.0,
+      "rank_before": 1,
+      "rank_after": 7,
+      "verdict": "needs my check"
+    },
+    "after": {
+      "video_id": "V2",
+      "time_s": 32.5,
+      "rank_before": 10,
+      "rank_after": 1,
+      "verdict": "needs my check"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V2",
+        "time_s": 34.0,
+        "rank_before": 1,
+        "rank_after": 7
+      },
+      {
+        "video_id": "V2",
+        "time_s": 33.5,
+        "rank_before": 2,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V2",
+        "time_s": 33.0,
+        "rank_before": 3,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V2",
+        "time_s": 34.5,
+        "rank_before": 4,
+        "rank_after": 5
+      },
+      {
+        "video_id": "V2",
+        "time_s": 32.0,
+        "rank_before": 5,
+        "rank_after": 13
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V2",
+        "time_s": 32.5,
+        "rank_before": 10,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V2",
+        "time_s": 33.0,
+        "rank_before": 3,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V2",
+        "time_s": 33.5,
+        "rank_before": 2,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V2",
+        "time_s": 35.5,
+        "rank_before": 9,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V2",
+        "time_s": 34.5,
+        "rank_before": 4,
+        "rank_after": 5
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "before": {
+      "video_id": "V1",
+      "time_s": 7.0,
+      "rank_before": 1,
+      "rank_after": 89,
+      "verdict": "correct"
+    },
+    "after": {
+      "video_id": "V1",
+      "time_s": 28.5,
+      "rank_before": 196,
+      "rank_after": 1,
+      "verdict": "correct"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V1",
+        "time_s": 7.0,
+        "rank_before": 1,
+        "rank_after": 89
+      },
+      {
+        "video_id": "V3",
+        "time_s": 5.0,
+        "rank_before": 2,
+        "rank_after": 141
+      },
+      {
+        "video_id": "V3",
+        "time_s": 10.0,
+        "rank_before": 3,
+        "rank_after": 123
+      },
+      {
+        "video_id": "V3",
+        "time_s": 11.0,
+        "rank_before": 4,
+        "rank_after": 156
+      },
+      {
+        "video_id": "V3",
+        "time_s": 4.5,
+        "rank_before": 5,
+        "rank_after": 136
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V1",
+        "time_s": 28.5,
+        "rank_before": 196,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V1",
+        "time_s": 36.5,
+        "rank_before": 158,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V1",
+        "time_s": 38.5,
+        "rank_before": 95,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V1",
+        "time_s": 37.0,
+        "rank_before": 139,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V1",
+        "time_s": 27.5,
+        "rank_before": 169,
+        "rank_after": 5
+      }
+    ],
+    "best_correct_frame_before": {
+      "video_id": "V1",
+      "time_s": 7.0,
+      "rank_before": 1,
+      "rank_after": 89
+    },
+    "best_correct_frame_after": {
+      "video_id": "V1",
+      "time_s": 28.5,
+      "rank_before": 196,
+      "rank_after": 1
+    }
+  },
+  {
+    "id": "Q05",
+    "before": {
+      "video_id": "V2",
+      "time_s": 35.0,
+      "rank_before": 1,
+      "rank_after": 79,
+      "verdict": "needs my check"
+    },
+    "after": {
+      "video_id": "V2",
+      "time_s": 49.5,
+      "rank_before": 20,
+      "rank_after": 1,
+      "verdict": "correct"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V2",
+        "time_s": 35.0,
+        "rank_before": 1,
+        "rank_after": 79
+      },
+      {
+        "video_id": "V2",
+        "time_s": 35.5,
+        "rank_before": 2,
+        "rank_after": 68
+      },
+      {
+        "video_id": "V2",
+        "time_s": 21.5,
+        "rank_before": 3,
+        "rank_after": 48
+      },
+      {
+        "video_id": "V2",
+        "time_s": 34.5,
+        "rank_before": 4,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V2",
+        "time_s": 19.0,
+        "rank_before": 5,
+        "rank_after": 80
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V2",
+        "time_s": 49.5,
+        "rank_before": 20,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V2",
+        "time_s": 51.0,
+        "rank_before": 27,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V2",
+        "time_s": 34.5,
+        "rank_before": 4,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V2",
+        "time_s": 49.0,
+        "rank_before": 16,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V2",
+        "time_s": 17.0,
+        "rank_before": 32,
+        "rank_after": 5
+      }
+    ],
+    "best_correct_frame_before": {
+      "video_id": "V2",
+      "time_s": 52.5,
+      "rank_before": 8,
+      "rank_after": 7
+    },
+    "best_correct_frame_after": {
+      "video_id": "V2",
+      "time_s": 49.5,
+      "rank_before": 20,
+      "rank_after": 1
+    }
+  },
+  {
+    "id": "Q06",
+    "before": {
+      "video_id": "V1",
+      "time_s": 1.5,
+      "rank_before": 1,
+      "rank_after": 2,
+      "verdict": "correct"
+    },
+    "after": {
+      "video_id": "V1",
+      "time_s": 2.0,
+      "rank_before": 16,
+      "rank_after": 1,
+      "verdict": "correct"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V1",
+        "time_s": 1.5,
+        "rank_before": 1,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V1",
+        "time_s": 5.5,
+        "rank_before": 2,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V1",
+        "time_s": 4.5,
+        "rank_before": 3,
+        "rank_after": 21
+      },
+      {
+        "video_id": "V1",
+        "time_s": 0.0,
+        "rank_before": 4,
+        "rank_after": 23
+      },
+      {
+        "video_id": "V1",
+        "time_s": 6.5,
+        "rank_before": 5,
+        "rank_after": 8
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V1",
+        "time_s": 2.0,
+        "rank_before": 16,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V1",
+        "time_s": 1.5,
+        "rank_before": 1,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V1",
+        "time_s": 3.0,
+        "rank_before": 33,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V1",
+        "time_s": 5.5,
+        "rank_before": 2,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V1",
+        "time_s": 8.0,
+        "rank_before": 58,
+        "rank_after": 5
+      }
+    ],
+    "best_correct_frame_before": {
+      "video_id": "V1",
+      "time_s": 1.5,
+      "rank_before": 1,
+      "rank_after": 2
+    },
+    "best_correct_frame_after": {
+      "video_id": "V1",
+      "time_s": 2.0,
+      "rank_before": 16,
+      "rank_after": 1
+    }
+  },
+  {
+    "id": "Q07",
+    "before": {
+      "video_id": "V2",
+      "time_s": 58.0,
+      "rank_before": 1,
+      "rank_after": 49,
+      "verdict": "correct"
+    },
+    "after": {
+      "video_id": "V2",
+      "time_s": 47.0,
+      "rank_before": 101,
+      "rank_after": 1,
+      "verdict": "correct"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V2",
+        "time_s": 58.0,
+        "rank_before": 1,
+        "rank_after": 49
+      },
+      {
+        "video_id": "V2",
+        "time_s": 57.0,
+        "rank_before": 2,
+        "rank_after": 75
+      },
+      {
+        "video_id": "V2",
+        "time_s": 57.5,
+        "rank_before": 3,
+        "rank_after": 36
+      },
+      {
+        "video_id": "V2",
+        "time_s": 56.5,
+        "rank_before": 4,
+        "rank_after": 67
+      },
+      {
+        "video_id": "V2",
+        "time_s": 55.0,
+        "rank_before": 5,
+        "rank_after": 43
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V2",
+        "time_s": 47.0,
+        "rank_before": 101,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V2",
+        "time_s": 27.0,
+        "rank_before": 38,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V2",
+        "time_s": 5.5,
+        "rank_before": 27,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V2",
+        "time_s": 56.0,
+        "rank_before": 7,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V2",
+        "time_s": 3.5,
+        "rank_before": 24,
+        "rank_after": 5
+      }
+    ],
+    "best_correct_frame_before": {
+      "video_id": "V2",
+      "time_s": 58.0,
+      "rank_before": 1,
+      "rank_after": 49
+    },
+    "best_correct_frame_after": {
+      "video_id": "V2",
+      "time_s": 47.0,
+      "rank_before": 101,
+      "rank_after": 1
+    }
+  },
+  {
+    "id": "Q08",
+    "before": {
+      "video_id": "V3",
+      "time_s": 25.0,
+      "rank_before": 1,
+      "rank_after": 83,
+      "verdict": "needs my check"
+    },
+    "after": {
+      "video_id": "V3",
+      "time_s": 34.0,
+      "rank_before": 25,
+      "rank_after": 1,
+      "verdict": "needs my check"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V3",
+        "time_s": 25.0,
+        "rank_before": 1,
+        "rank_after": 83
+      },
+      {
+        "video_id": "V3",
+        "time_s": 8.5,
+        "rank_before": 2,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V3",
+        "time_s": 14.5,
+        "rank_before": 3,
+        "rank_after": 46
+      },
+      {
+        "video_id": "V3",
+        "time_s": 50.0,
+        "rank_before": 4,
+        "rank_after": 110
+      },
+      {
+        "video_id": "V3",
+        "time_s": 9.0,
+        "rank_before": 5,
+        "rank_after": 36
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V3",
+        "time_s": 34.0,
+        "rank_before": 25,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V3",
+        "time_s": 33.5,
+        "rank_before": 20,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V3",
+        "time_s": 8.5,
+        "rank_before": 2,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V3",
+        "time_s": 13.0,
+        "rank_before": 31,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V3",
+        "time_s": 12.5,
+        "rank_before": 7,
+        "rank_after": 5
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "before": {
+      "video_id": "V4",
+      "time_s": 5.5,
+      "rank_before": 1,
+      "rank_after": 53,
+      "verdict": "needs my check"
+    },
+    "after": {
+      "video_id": "V4",
+      "time_s": 12.0,
+      "rank_before": 67,
+      "rank_after": 1,
+      "verdict": "needs my check"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V4",
+        "time_s": 5.5,
+        "rank_before": 1,
+        "rank_after": 53
+      },
+      {
+        "video_id": "V4",
+        "time_s": 9.5,
+        "rank_before": 2,
+        "rank_after": 21
+      },
+      {
+        "video_id": "V4",
+        "time_s": 6.5,
+        "rank_before": 3,
+        "rank_after": 96
+      },
+      {
+        "video_id": "V4",
+        "time_s": 6.0,
+        "rank_before": 4,
+        "rank_after": 62
+      },
+      {
+        "video_id": "V4",
+        "time_s": 8.0,
+        "rank_before": 5,
+        "rank_after": 27
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V4",
+        "time_s": 12.0,
+        "rank_before": 67,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V4",
+        "time_s": 52.5,
+        "rank_before": 8,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V4",
+        "time_s": 12.5,
+        "rank_before": 88,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V4",
+        "time_s": 11.5,
+        "rank_before": 40,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V4",
+        "time_s": 2.5,
+        "rank_before": 56,
+        "rank_after": 5
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "before": {
+      "video_id": "V3",
+      "time_s": 44.5,
+      "rank_before": 1,
+      "rank_after": 73,
+      "verdict": "needs my check"
+    },
+    "after": {
+      "video_id": "V3",
+      "time_s": 36.0,
+      "rank_before": 3,
+      "rank_after": 1,
+      "verdict": "needs my check"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V3",
+        "time_s": 44.5,
+        "rank_before": 1,
+        "rank_after": 73
+      },
+      {
+        "video_id": "V3",
+        "time_s": 56.0,
+        "rank_before": 2,
+        "rank_after": 115
+      },
+      {
+        "video_id": "V3",
+        "time_s": 36.0,
+        "rank_before": 3,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V3",
+        "time_s": 10.0,
+        "rank_before": 4,
+        "rank_after": 9
+      },
+      {
+        "video_id": "V3",
+        "time_s": 40.0,
+        "rank_before": 5,
+        "rank_after": 45
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V3",
+        "time_s": 36.0,
+        "rank_before": 3,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V3",
+        "time_s": 31.0,
+        "rank_before": 32,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V3",
+        "time_s": 35.5,
+        "rank_before": 21,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V3",
+        "time_s": 7.5,
+        "rank_before": 72,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V3",
+        "time_s": 37.0,
+        "rank_before": 59,
+        "rank_after": 5
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "before": {
+      "video_id": "V1",
+      "time_s": 6.5,
+      "rank_before": 1,
+      "rank_after": 29,
+      "verdict": "needs my check"
+    },
+    "after": {
+      "video_id": "V1",
+      "time_s": 0.5,
+      "rank_before": 10,
+      "rank_after": 1,
+      "verdict": "needs my check"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V1",
+        "time_s": 6.5,
+        "rank_before": 1,
+        "rank_after": 29
+      },
+      {
+        "video_id": "V1",
+        "time_s": 7.0,
+        "rank_before": 2,
+        "rank_after": 10
+      },
+      {
+        "video_id": "V1",
+        "time_s": 4.0,
+        "rank_before": 3,
+        "rank_after": 7
+      },
+      {
+        "video_id": "V1",
+        "time_s": 6.0,
+        "rank_before": 4,
+        "rank_after": 76
+      },
+      {
+        "video_id": "V1",
+        "time_s": 11.5,
+        "rank_before": 5,
+        "rank_after": 28
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V1",
+        "time_s": 0.5,
+        "rank_before": 10,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V1",
+        "time_s": 10.0,
+        "rank_before": 85,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V1",
+        "time_s": 0.0,
+        "rank_before": 6,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V1",
+        "time_s": 9.5,
+        "rank_before": 52,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V1",
+        "time_s": 46.5,
+        "rank_before": 102,
+        "rank_after": 5
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "before": {
+      "video_id": "V3",
+      "time_s": 35.0,
+      "rank_before": 1,
+      "rank_after": 40,
+      "verdict": "needs my check"
+    },
+    "after": {
+      "video_id": "V3",
+      "time_s": 53.0,
+      "rank_before": 101,
+      "rank_after": 1,
+      "verdict": "needs my check"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V3",
+        "time_s": 35.0,
+        "rank_before": 1,
+        "rank_after": 40
+      },
+      {
+        "video_id": "V3",
+        "time_s": 9.0,
+        "rank_before": 2,
+        "rank_after": 82
+      },
+      {
+        "video_id": "V3",
+        "time_s": 34.5,
+        "rank_before": 3,
+        "rank_after": 49
+      },
+      {
+        "video_id": "V3",
+        "time_s": 17.0,
+        "rank_before": 4,
+        "rank_after": 121
+      },
+      {
+        "video_id": "V3",
+        "time_s": 8.5,
+        "rank_before": 5,
+        "rank_after": 55
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V3",
+        "time_s": 53.0,
+        "rank_before": 101,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V3",
+        "time_s": 51.5,
+        "rank_before": 108,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V3",
+        "time_s": 54.5,
+        "rank_before": 114,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V3",
+        "time_s": 59.0,
+        "rank_before": 99,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V3",
+        "time_s": 49.5,
+        "rank_before": 85,
+        "rank_after": 5
+      }
+    ],
+    "best_correct_frame_before": {
+      "video_id": "V3",
+      "time_s": 43.0,
+      "rank_before": 110,
+      "rank_after": 62
+    },
+    "best_correct_frame_after": {
+      "video_id": "V3",
+      "time_s": 45.5,
+      "rank_before": 118,
+      "rank_after": 21
+    }
+  },
+  {
+    "id": "Q13",
+    "before": {
+      "video_id": "V4",
+      "time_s": 51.5,
+      "rank_before": 1,
+      "rank_after": 101,
+      "verdict": "needs my check"
+    },
+    "after": {
+      "video_id": "V4",
+      "time_s": 39.0,
+      "rank_before": 9,
+      "rank_after": 1,
+      "verdict": "needs my check"
+    },
+    "top_five_before": [
+      {
+        "video_id": "V4",
+        "time_s": 51.5,
+        "rank_before": 1,
+        "rank_after": 101
+      },
+      {
+        "video_id": "V4",
+        "time_s": 53.5,
+        "rank_before": 2,
+        "rank_after": 82
+      },
+      {
+        "video_id": "V4",
+        "time_s": 43.0,
+        "rank_before": 3,
+        "rank_after": 79
+      },
+      {
+        "video_id": "V4",
+        "time_s": 52.0,
+        "rank_before": 4,
+        "rank_after": 106
+      },
+      {
+        "video_id": "V4",
+        "time_s": 51.0,
+        "rank_before": 5,
+        "rank_after": 52
+      }
+    ],
+    "top_five_after": [
+      {
+        "video_id": "V4",
+        "time_s": 39.0,
+        "rank_before": 9,
+        "rank_after": 1
+      },
+      {
+        "video_id": "V4",
+        "time_s": 13.0,
+        "rank_before": 43,
+        "rank_after": 2
+      },
+      {
+        "video_id": "V4",
+        "time_s": 40.0,
+        "rank_before": 14,
+        "rank_after": 3
+      },
+      {
+        "video_id": "V4",
+        "time_s": 12.0,
+        "rank_before": 89,
+        "rank_after": 4
+      },
+      {
+        "video_id": "V4",
+        "time_s": 38.5,
+        "rank_before": 7,
+        "rank_after": 5
+      }
+    ]
+  }
+]
